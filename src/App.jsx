@@ -426,6 +426,7 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .lbl{font-size:11px;color:${C.muted};font-weight:700;letter-spacing:.2px}
 .inp{background:${C.input};border:1.5px solid ${C.border};border-radius:8px;padding:9px 11px;color:${C.text};font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:border .2s,background .2s;width:100%}
 .inp:focus{border-color:${C.accent};background:#fff}
+@media (hover:none) and (pointer:coarse){input,select,textarea,.inp{font-size:16px !important}}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
