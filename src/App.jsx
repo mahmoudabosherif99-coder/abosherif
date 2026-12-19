@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 // ========== CONSTANTS ==========
 const SITES = [
@@ -16,12 +16,18 @@ const BREED_WEIGHT_MULTIPLIERS = {
   "كب": { 1: 4.8, 2: 13.6, 3: 26.6, 4: 42.5, 5: 60 },
   "اربو": { 1: 4.75, 2: 12, 3: 22.9, 4: 36.6, 5: 52 },
 };
+// المعامل بيمثل الوزن في نهاية كل أسبوع (يوم 7، 14، 21، 28، 35)
+// للأيام اللي في النص، بنحسب الوزن بالتدريج بين نهاية الأسبوع اللي فات ونهاية الأسبوع الجاي
 const breedExpectedWeight = (breed, ageDays, receiveWeight) => {
   const table = BREED_WEIGHT_MULTIPLIERS[breed];
-  if (!table || !ageDays || !receiveWeight) return null;
-  const week = Math.ceil(num(ageDays) / 7);
-  const mult = table[week];
-  if (!mult) return null;
+  const day = num(ageDays);
+  if (!table || !day || !receiveWeight) return null;
+  const lastWeek = Math.max(...Object.keys(table).map(Number));
+  if (day > lastWeek * 7) return null;
+  const w0 = Math.floor(day / 7);
+  const m0 = w0 === 0 ? 1 : table[w0];
+  const m1 = table[w0 + 1] ?? table[w0];
+  const mult = m0 + (m1 - m0) * ((day - w0 * 7) / 7);
   return num(receiveWeight) * mult;
 };
 
@@ -583,17 +589,47 @@ function Login({ onLogin }) {
   );
 }
 
-// ========== DAILY TAB ==========
+// يعرض أدوية اليوم مجمّعة حسب "الخلطة" — الأدوية اللي اتحطت مع بعض في نفس الخزان بتظهر جوا إطار واحد
+const groupMedsByMix = (meds) => {
+  const groups = [];
+  (meds || []).forEach((m, i) => {
+    const key = m.mixId || m.id || `solo-${i}`;
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) last.items.push({ m, i });
+    else groups.push({ key, items: [{ m, i }] });
+  });
+  return groups;
+};
+
+function MedMixList({ meds, onRemove }) {
+  return groupMedsByMix(meds).map((g, gi) => {
+    const isMix = g.items.length > 1;
+    return (
+      <div key={g.key + gi} style={isMix ? { border: `1.5px dashed ${C.blue}`, borderRadius: 8, padding: "6px 6px 2px", marginTop: 8, background: `rgba(${hexToRgb(C.blue)},.05)` } : {}}>
+        {isMix && <div style={{ fontSize: 10, fontWeight: 800, color: C.blue, marginBottom: 2 }}>🔗 على بعض في نفس الخزان</div>}
+        {g.items.map(({ m, i }) => (
+          <div key={m.id || i} style={{ display: "flex", gap: 8, padding: "5px 10px", background: C.input, borderRadius: 6, marginTop: isMix ? 4 : 6, marginBottom: isMix ? 4 : 0, fontSize: 11, alignItems: "center", flexWrap: "wrap" }}>
+            <span style={{ fontWeight: 700 }}>💊 {m.name}</span>
+            {m.conc && <span className="badge bb">🧪 {m.conc}</span>}
+            {m.hours && <span className="badge by">⏱️ {m.hours} ساعة</span>}
+            {onRemove && <button style={{ marginRight: "auto", background: "none", border: "none", color: C.red, cursor: "pointer", fontSize: 13 }} onClick={() => onRemove(i)}>✕</button>}
+          </div>
+        ))}
+      </div>
+    );
+  });
+}
+
 // ========== DAILY TAB ==========
 function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord, onEditRecord, onDeleteRecord, isAdmin }) {
   const canEdit = !!onUpdate;
   const today = new Date().toISOString().split("T")[0];
   const hideFeed = siteId === "qatour"; // عنبر قطور: بدون تسجيل علف في الشفتين
   const [form, setForm] = useState({ id: genId(), date: today, night: emptyShift(), day: emptyShift(), medicines: [] });
-  const [medForm, setMedForm] = useState({ name: "", hours: "", conc: "" });
+  const [medForm, setMedForm] = useState({ name: "", hours: "", conc: "", withPrev: false });
   const [saved, setSaved] = useState(false);
   const [editRec, setEditRec] = useState(null);
-  const [editMedForm, setEditMedForm] = useState({ name: "", hours: "", conc: "" });
+  const [editMedForm, setEditMedForm] = useState({ name: "", hours: "", conc: "", withPrev: false });
   const [confirm, setConfirm] = useState(null);
   const [err, setErr] = useState("");
   const [editErr, setEditErr] = useState("");
@@ -602,8 +638,14 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
 
   const addMed = () => {
     if (!medForm.name.trim()) return;
-    setForm(p => ({ ...p, medicines: [...p.medicines, { id: genId(), name: medForm.name.trim(), hours: medForm.hours, conc: medForm.conc }] }));
-    setMedForm({ name: "", hours: "", conc: "" });
+    setForm(p => {
+      const prev = p.medicines[p.medicines.length - 1];
+      const id = genId();
+      const mixId = medForm.withPrev && prev ? (prev.mixId || prev.id) : id;
+      const medicines = prev && medForm.withPrev && !prev.mixId ? p.medicines.map((m, j) => j === p.medicines.length - 1 ? { ...m, mixId } : m) : p.medicines;
+      return { ...p, medicines: [...medicines, { id, mixId, name: medForm.name.trim(), hours: medForm.hours, conc: medForm.conc }] };
+    });
+    setMedForm(f => ({ name: "", hours: "", conc: "", withPrev: f.withPrev }));
   };
 
   const save = () => {
@@ -627,8 +669,15 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
 
   const addEditMed = () => {
     if (!editMedForm.name.trim()) return;
-    setEditRec(p => ({ ...p, medicines: [...(p.medicines || []), { id: genId(), name: editMedForm.name.trim(), hours: editMedForm.hours, conc: editMedForm.conc }] }));
-    setEditMedForm({ name: "", hours: "", conc: "" });
+    setEditRec(p => {
+      const list = p.medicines || [];
+      const prev = list[list.length - 1];
+      const id = genId();
+      const mixId = editMedForm.withPrev && prev ? (prev.mixId || prev.id) : id;
+      const medicines = prev && editMedForm.withPrev && !prev.mixId ? list.map((m, j) => j === list.length - 1 ? { ...m, mixId } : m) : list;
+      return { ...p, medicines: [...medicines, { id, mixId, name: editMedForm.name.trim(), hours: editMedForm.hours, conc: editMedForm.conc }] };
+    });
+    setEditMedForm(f => ({ name: "", hours: "", conc: "", withPrev: f.withPrev }));
   };
 
   const deleteRec = (id) => {
@@ -666,15 +715,14 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
                 <div className="fg"><input className="inp" placeholder="التركيز" value={editMedForm.conc} onChange={e => setEditMedForm(p => ({ ...p, conc: e.target.value }))} onKeyDown={e => e.key === "Enter" && addEditMed()} /></div>
                 <div className="fg"><input className="inp" type="number" placeholder="عدد الساعات" value={editMedForm.hours} onChange={e => setEditMedForm(p => ({ ...p, hours: e.target.value }))} onKeyDown={e => e.key === "Enter" && addEditMed()} /></div>
               </div>
+              {(editRec.medicines || []).length > 0 && (
+                <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, marginBottom: 8, cursor: "pointer" }}>
+                  <input type="checkbox" checked={editMedForm.withPrev} onChange={e => setEditMedForm(p => ({ ...p, withPrev: e.target.checked }))} />
+                  🔗 الدواء ده على بعض مع اللي قبله (نفس الخزان)
+                </label>
+              )}
               <button className="btn btn-n btn-sm" onClick={addEditMed}>+ إضافة دواء</button>
-              {(editRec.medicines || []).map((m, i) => (
-                <div key={m.id || i} style={{ display: "flex", gap: 8, padding: "5px 10px", background: C.input, borderRadius: 6, marginTop: 6, fontSize: 11, alignItems: "center", flexWrap: "wrap" }}>
-                  <span style={{ fontWeight: 700 }}>💊 {m.name}</span>
-                  {m.conc && <span className="badge bb">🧪 {m.conc}</span>}
-                  {m.hours && <span className="badge by">⏱️ {m.hours} ساعة</span>}
-                  <button style={{ marginRight: "auto", background: "none", border: "none", color: C.red, cursor: "pointer", fontSize: 13 }} onClick={() => setEditRec(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))}>✕</button>
-                </div>
-              ))}
+              <MedMixList meds={editRec.medicines || []} onRemove={i => setEditRec(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))} />
             </div>
 
             <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
@@ -727,15 +775,14 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
             <input className="inp" type="number" value={medForm.hours} onChange={e => setMedForm(p => ({ ...p, hours: e.target.value }))} onKeyDown={e => e.key === "Enter" && addMed()} placeholder="مثال: 6" />
           </div>
         </div>
+        {form.medicines.length > 0 && (
+          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, marginBottom: 8, cursor: "pointer" }}>
+            <input type="checkbox" checked={medForm.withPrev} onChange={e => setMedForm(p => ({ ...p, withPrev: e.target.checked }))} />
+            🔗 الدواء ده على بعض مع اللي قبله (نفس الخزان)
+          </label>
+        )}
         <button className="btn btn-n btn-sm" onClick={addMed}>+ إضافة دواء</button>
-        {form.medicines.map((m, i) => (
-          <div key={i} style={{ display: "flex", gap: 8, padding: "5px 10px", background: C.input, borderRadius: 6, marginTop: 6, fontSize: 11, alignItems: "center", flexWrap: "wrap" }}>
-            <span style={{ fontWeight: 700 }}>💊 {m.name}</span>
-            {m.conc && <span className="badge bb">🧪 {m.conc}</span>}
-            {m.hours && <span className="badge by">⏱️ {m.hours} ساعة</span>}
-            <button style={{ marginRight: "auto", background: "none", border: "none", color: C.red, cursor: "pointer", fontSize: 13 }} onClick={() => setForm(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))}>✕</button>
-          </div>
-        ))}
+        <MedMixList meds={form.medicines} onRemove={i => setForm(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))} />
       </div>
 
       {canEdit && <button className="btn btn-p" style={{ fontSize: 13, padding: "10px 24px", marginBottom: 18 }} onClick={save}>💾 حفظ اليوم</button>}
@@ -1096,7 +1143,12 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
                       <tr key={m.id || `${date}-${j}`}>
                         {j === 0 && <td rowSpan={meds.length}>{date}</td>}
                         {j === 0 && <td rowSpan={meds.length}><span className="badge by">{meds[0].age} يوم</span></td>}
-                        <td style={{ color: "#7b2d8b", fontWeight: 700 }}>💊 {m.name}</td>
+                        <td style={{ color: "#7b2d8b", fontWeight: 700 }}>
+                          💊 {m.name}
+                          {m.mixId && meds.filter(x => x.mixId === m.mixId).length > 1 && (
+                            <div style={{ fontSize: 10, color: C.blue, fontWeight: 700 }}>🔗 على بعض مع: {meds.filter(x => x.mixId === m.mixId && x !== m).map(x => x.name).join(" + ")}</div>
+                          )}
+                        </td>
                         <td>{m.conc || "-"}</td>
                         <td>{m.hours ? `${m.hours} ساعة` : "-"}</td>
                         {(onEditMed || onDeleteMed) && (
@@ -2917,7 +2969,7 @@ function SiteReport({ siteId, data, currentUser, onClose }) {
     const totalMort = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).mortality, 0);
     const totalFeed = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).feed, 0);
     const remaining = num(session.birdCount) - totalMort;
-    return { barn, hasSession: true, birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, startDate: session.startDate, age: calcAge(session.startDate) };
+    return { barn, hasSession: true, age: session.startDate ? calcAge(session.startDate, session.endDate) : "-", birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, startDate: session.startDate, age: calcAge(session.startDate) };
   });
 
   const totalBirdsStart = barnStats.reduce((s, b) => s + b.birdsStart, 0);
@@ -3409,6 +3461,39 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
     return { barn, hasSession: true, birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, lastWeight: lastW?.avgWeight ? num(lastW.avgWeight) : null };
   });
 
+  // سجل يوم بيوم: التاريخ + عمر كل عنبر في اليوم ده (السجلات بتقف عند الأرشفة)
+  const activeBarnNames = site.barns.filter(b => siteData?.sessions?.[b]);
+  const dailyDates = [...new Set(activeBarnNames.flatMap(b => (siteData.sessions[b].dailyRecords || []).map(r => r.date)))].filter(Boolean).sort();
+  const dailyRows = dailyDates.map(date => ({
+    date,
+    cells: activeBarnNames.map(b => {
+      const ses = siteData.sessions[b];
+      const rec = (ses.dailyRecords || []).find(r => r.date === date);
+      if (!rec) return null;
+      const st = calcDayStats(rec);
+      const age = ses.startDate ? Math.floor((new Date(date) - new Date(ses.startDate)) / 86400000) : "-";
+      return { age, mort: st.mortality, feed: st.feed };
+    }),
+  }));
+  const dailyHead = (cls) => (
+    <thead>
+      <tr><th rowSpan={2}>التاريخ</th>{activeBarnNames.map(b => <th key={b} colSpan={3}>{b}</th>)}</tr>
+      <tr>{activeBarnNames.map(b => <React.Fragment key={b}><th>العمر</th><th>نافق</th><th>علف</th></React.Fragment>)}</tr>
+    </thead>
+  );
+  const dailyBody = (
+    <tbody>
+      {dailyRows.map((r, i) => (
+        <tr key={i}>
+          <td>{r.date}</td>
+          {r.cells.map((c, j) => c
+            ? <React.Fragment key={j}><td>{c.age}</td><td>{c.mort}</td><td>{c.feed.toFixed(0)}</td></React.Fragment>
+            : <React.Fragment key={j}><td>-</td><td>-</td><td>-</td></React.Fragment>)}
+        </tr>
+      ))}
+    </tbody>
+  );
+
   const totalBirdsStart = barnStats.reduce((s, b) => s + (b.birdsStart || 0), 0);
   const totalBirdsNow = barnStats.reduce((s, b) => s + (b.birds || 0), 0);
   const totalMortAll = barnStats.reduce((s, b) => s + (b.mortality || 0), 0);
@@ -3456,12 +3541,13 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
               </table>
               <div className="a4sechead">تفاصيل العنابر</div>
               <table className="a4tbl">
-                <thead><tr><th>العنبر</th><th>الحالة</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
+                <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
                 <tbody>
                   {barnStats.map((b, i) => (
                     <tr key={i}>
                       <td>{b.barn}</td>
                       <td>{b.hasSession ? "نشط" : "فارغ"}</td>
+                      <td>{b.hasSession ? `${b.age} يوم` : "-"}</td>
                       <td>{b.hasSession ? b.birdsStart.toLocaleString() : "-"}</td>
                       <td>{b.hasSession ? b.birds.toLocaleString() : "-"}</td>
                       <td>{b.hasSession ? b.mortality : "-"}</td>
@@ -3472,6 +3558,10 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                   ))}
                 </tbody>
               </table>
+              {dailyRows.length > 0 && <>
+                <div className="a4sechead">السجل اليومي (يوم بيوم)</div>
+                <table className="a4tbl">{dailyHead()}{dailyBody}</table>
+              </>}
             </>
           }
         />
@@ -3499,12 +3589,13 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         <div className="card-t">🐔 تفاصيل العنابر</div>
         <div style={{ overflowX: "auto" }}>
           <table className="tbl">
-            <thead><tr><th>العنبر</th><th>الحالة</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
+            <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
             <tbody>
               {barnStats.map((b, i) => (
                 <tr key={i}>
                   <td><strong>{b.barn}</strong></td>
                   <td>{b.hasSession ? <span className="badge bg">نشط</span> : <span className="badge">فارغ</span>}</td>
+                  <td>{b.hasSession ? `${b.age} يوم` : "-"}</td>
                   <td>{b.hasSession ? b.birdsStart.toLocaleString() : "-"}</td>
                   <td>{b.hasSession ? b.birds.toLocaleString() : "-"}</td>
                   <td>{b.hasSession ? b.mortality : "-"}</td>
@@ -3517,6 +3608,15 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
           </table>
         </div>
       </div>
+
+      {dailyRows.length > 0 && (
+        <div className="card" style={{ marginTop: 16 }}>
+          <div className="card-t">📅 السجل اليومي (التاريخ والعمر يوم بيوم)</div>
+          <div style={{ overflowX: "auto" }}>
+            <table className="tbl">{dailyHead()}{dailyBody}</table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -3547,14 +3647,6 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
   const [confirm, setConfirm] = useState(null);
   const [showReport, setShowReport] = useState(false);
   const [showReportsPage, setShowReportsPage] = useState(false);
-  const [editingInfo, setEditingInfo] = useState(false);
-  const [infoForm, setInfoForm] = useState({ breed: siteData.breed || "", receiveWeight: siteData.receiveWeight || "" });
-
-  const saveInfo = () => {
-    onUpdateSiteInfo(siteId, infoForm);
-    setEditingInfo(false);
-  };
-
   const activeBarns = site.barns.filter(b => siteData?.sessions?.[b]);
   const totalBirdsNow = activeBarns.reduce((sum, b) => {
     const ses = siteData.sessions[b];
@@ -3589,34 +3681,11 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
       )}
 
       <div className="card" style={{ marginBottom: 12 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div className="card-t" style={{ margin: 0 }}>🧬 بيانات السلالة</div>
-          {onUpdateSiteInfo && !editingInfo && <button className="btn btn-n btn-xs" onClick={() => { setInfoForm({ breed: siteData.breed || "", receiveWeight: siteData.receiveWeight || "" }); setEditingInfo(true); }}>✏️ تعديل</button>}
+        <div className="card-t" style={{ margin: 0 }}>🧬 بيانات السلالة</div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
+          {siteData.breed ? <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 20px", fontSize: 15 }}>🧬 السلالة: <strong>{siteData.breed}</strong></div> : <span style={{ fontSize: 13, color: C.muted }}>لم يتم تحديد السلالة بعد</span>}
+          {siteData.receiveWeight && <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 20px", fontSize: 15 }}>⚖️ وزن الاستلام: <strong>{siteData.receiveWeight} جم</strong></div>}
         </div>
-        {editingInfo ? (
-          <div className="g2" style={{ marginTop: 10 }}>
-            <div className="fg">
-              <label className="lbl">نوع السلالة</label>
-              <select className="inp" value={infoForm.breed} onChange={e => setInfoForm(p => ({ ...p, breed: e.target.value }))}>
-                <option value="">اختر السلالة</option>
-                {BREEDS.map(b => <option key={b} value={b}>{b}</option>)}
-              </select>
-            </div>
-            <div className="fg">
-              <label className="lbl">وزن الاستلام (جم)</label>
-              <input className="inp" type="number" placeholder="مثال: 42" value={infoForm.receiveWeight} onChange={e => setInfoForm(p => ({ ...p, receiveWeight: e.target.value }))} />
-            </div>
-            <div style={{ display: "flex", gap: 8, gridColumn: "1 / -1" }}>
-              <button className="btn btn-n btn-sm" style={{ flex: 1 }} onClick={() => setEditingInfo(false)}>إلغاء</button>
-              <button className="btn btn-p btn-sm" style={{ flex: 1 }} onClick={saveInfo}>💾 حفظ</button>
-            </div>
-          </div>
-        ) : (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
-            {siteData.breed ? <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 7, padding: "5px 12px", fontSize: 11 }}>🧬 السلالة: <strong>{siteData.breed}</strong></div> : <span style={{ fontSize: 11, color: C.muted }}>لم يتم تحديد السلالة بعد</span>}
-            {siteData.receiveWeight && <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 7, padding: "5px 12px", fontSize: 11 }}>⚖️ وزن الاستلام: <strong>{siteData.receiveWeight} جم</strong></div>}
-          </div>
-        )}
       </div>
 
       {(onArchiveSite || onDeleteSite) && (
@@ -3818,8 +3887,8 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
       })}
 
       <div style={{ display: "flex", justifyContent: "space-around", borderTop: `1px solid ${C.border}`, paddingTop: 7, marginTop: 3 }}>
-        <div onClick={onOpenSettings} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: "pointer", color: C.muted, fontSize: 8 }}>
-          <span style={{ fontSize: 15 }}>⚙️</span>الإعدادات
+        <div onClick={() => alerts.length && setShowAlertsList(v => !v)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: alerts.length ? "pointer" : "default", color: alerts.length ? C.red : C.muted, fontSize: 8, position: "relative" }}>
+          <span style={{ fontSize: 15 }}>🔔</span>التنبيهات{alerts.length > 0 ? ` (${alerts.length})` : ""}
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: C.green, fontSize: 8, fontWeight: 700 }}>
           <span style={{ fontSize: 15 }}>🏠</span>الرئيسية
