@@ -1977,9 +1977,11 @@ function PrintReport({ session, siteName, barnName, currentUser, onClose, siteBr
 
 
 // ========== START SESSION ==========
-function StartSession({ barnName, siteName, onStart, onBack }) {
+function StartSession({ barnName, siteName, onStart, onBack, defaultBreed, defaultReceiveWeight }) {
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [birds, setBirds] = useState("");
+  const [breed, setBreed] = useState(defaultBreed || "");
+  const [receiveWeight, setReceiveWeight] = useState(defaultReceiveWeight || "");
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
@@ -1996,8 +1998,15 @@ function StartSession({ barnName, siteName, onStart, onBack }) {
             <div className="g2" style={{ marginBottom: 12 }}>
               <div className="fg"><label className="lbl">تاريخ البداية</label><input className="inp" type="date" value={date} onChange={e => setDate(e.target.value)} /></div>
               <div className="fg"><label className="lbl">عدد الطيور</label><input className="inp" type="number" placeholder="25000" value={birds} onChange={e => setBirds(e.target.value)} /></div>
+              <div className="fg"><label className="lbl">السلالة</label>
+                <select className="inp" value={breed} onChange={e => setBreed(e.target.value)}>
+                  <option value="">اختر السلالة</option>
+                  {BREEDS.map(b => <option key={b} value={b}>{b}</option>)}
+                </select>
+              </div>
+              <div className="fg"><label className="lbl">وزن الاستلام (جم)</label><input className="inp" type="number" inputMode="decimal" placeholder="39" value={receiveWeight} onChange={e => setReceiveWeight(e.target.value)} /></div>
             </div>
-            <button className="btn btn-s" onClick={() => { if (date && birds) onStart(date, birds); }}>✅ بدء الدورة</button>
+            <button className="btn btn-s" onClick={() => { if (date && birds) onStart(date, birds, breed, receiveWeight); }}>✅ بدء الدورة</button>
           </div>
         ) : (
           <p style={{ color: C.muted, fontSize: 13 }}>ليس لديك صلاحية بدء دورة جديدة</p>
@@ -2026,10 +2035,18 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
     onUpdate(d);
   };
 
-  const startSession = (date, birds) => {
+  const startSession = (date, birds, breed, receiveWeight) => {
+    if (!onUpdate) return;
     const s = emptySession(barnName);
     s.startDate = date; s.birdCount = birds;
-    deepUpdateSession(s);
+    const d = JSON.parse(JSON.stringify(data));
+    if (!d.sites) d.sites = {};
+    if (!d.sites[siteId]) d.sites[siteId] = { sessions: {}, archive: [], feedStore: { received: [], dispatched: [] } };
+    if (!d.sites[siteId].sessions) d.sites[siteId].sessions = {};
+    d.sites[siteId].sessions[barnName] = s;
+    if (breed) d.sites[siteId].breed = breed;
+    if (receiveWeight) d.sites[siteId].receiveWeight = receiveWeight;
+    onUpdate(d);
   };
 
   // Saves a daily record AND atomically deducts feed/medicine stock in a single update
@@ -2144,7 +2161,7 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
     onUpdate(d);
   };
 
-  if (!session) return <StartSession barnName={barnName} siteName={siteName} onStart={isAdmin ? startSession : null} onBack={onBack} />;
+  if (!session) return <StartSession barnName={barnName} siteName={siteName} onStart={isAdmin ? startSession : null} onBack={onBack} defaultBreed={siteData.breed} defaultReceiveWeight={siteData.receiveWeight} />;
 
 
   return (
@@ -2969,7 +2986,7 @@ function SiteReport({ siteId, data, currentUser, onClose }) {
     const totalMort = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).mortality, 0);
     const totalFeed = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).feed, 0);
     const remaining = num(session.birdCount) - totalMort;
-    return { barn, hasSession: true, age: session.startDate ? calcAge(session.startDate, session.endDate) : "-", birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, startDate: session.startDate, age: calcAge(session.startDate) };
+    return { barn, hasSession: true, birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, startDate: session.startDate, age: calcAge(session.startDate) };
   });
 
   const totalBirdsStart = barnStats.reduce((s, b) => s + b.birdsStart, 0);
@@ -3458,41 +3475,8 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
     const totalFeed = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).feed, 0);
     const remaining = num(session.birdCount) - totalMort;
     const lastW = (session.weeklyWeights || []).slice(-1)[0];
-    return { barn, hasSession: true, birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, lastWeight: lastW?.avgWeight ? num(lastW.avgWeight) : null };
+    return { barn, hasSession: true, age: session.startDate ? calcAge(session.startDate) : 0, birds: remaining, birdsStart: num(session.birdCount), feed: totalFeed, mortality: totalMort, lastWeight: lastW?.avgWeight ? num(lastW.avgWeight) : null };
   });
-
-  // سجل يوم بيوم: التاريخ + عمر كل عنبر في اليوم ده (السجلات بتقف عند الأرشفة)
-  const activeBarnNames = site.barns.filter(b => siteData?.sessions?.[b]);
-  const dailyDates = [...new Set(activeBarnNames.flatMap(b => (siteData.sessions[b].dailyRecords || []).map(r => r.date)))].filter(Boolean).sort();
-  const dailyRows = dailyDates.map(date => ({
-    date,
-    cells: activeBarnNames.map(b => {
-      const ses = siteData.sessions[b];
-      const rec = (ses.dailyRecords || []).find(r => r.date === date);
-      if (!rec) return null;
-      const st = calcDayStats(rec);
-      const age = ses.startDate ? Math.floor((new Date(date) - new Date(ses.startDate)) / 86400000) : "-";
-      return { age, mort: st.mortality, feed: st.feed };
-    }),
-  }));
-  const dailyHead = (cls) => (
-    <thead>
-      <tr><th rowSpan={2}>التاريخ</th>{activeBarnNames.map(b => <th key={b} colSpan={3}>{b}</th>)}</tr>
-      <tr>{activeBarnNames.map(b => <React.Fragment key={b}><th>العمر</th><th>نافق</th><th>علف</th></React.Fragment>)}</tr>
-    </thead>
-  );
-  const dailyBody = (
-    <tbody>
-      {dailyRows.map((r, i) => (
-        <tr key={i}>
-          <td>{r.date}</td>
-          {r.cells.map((c, j) => c
-            ? <React.Fragment key={j}><td>{c.age}</td><td>{c.mort}</td><td>{c.feed.toFixed(0)}</td></React.Fragment>
-            : <React.Fragment key={j}><td>-</td><td>-</td><td>-</td></React.Fragment>)}
-        </tr>
-      ))}
-    </tbody>
-  );
 
   const siteAge = barnStats.reduce((m, b) => (b.hasSession && typeof b.age === "number" && b.age > m ? b.age : m), 0);
   const todayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
@@ -3562,10 +3546,6 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                   ))}
                 </tbody>
               </table>
-              {dailyRows.length > 0 && <>
-                <div className="a4sechead">السجل اليومي (يوم بيوم)</div>
-                <table className="a4tbl">{dailyHead()}{dailyBody}</table>
-              </>}
             </>
           }
         />
@@ -3615,14 +3595,6 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         </div>
       </div>
 
-      {dailyRows.length > 0 && (
-        <div className="card" style={{ marginTop: 16 }}>
-          <div className="card-t">📅 السجل اليومي (التاريخ والعمر يوم بيوم)</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">{dailyHead()}{dailyBody}</table>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
