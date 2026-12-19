@@ -3494,6 +3494,8 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
     </tbody>
   );
 
+  const siteAge = barnStats.reduce((m, b) => (b.hasSession && typeof b.age === "number" && b.age > m ? b.age : m), 0);
+  const todayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
   const totalBirdsStart = barnStats.reduce((s, b) => s + (b.birdsStart || 0), 0);
   const totalBirdsNow = barnStats.reduce((s, b) => s + (b.birds || 0), 0);
   const totalMortAll = barnStats.reduce((s, b) => s + (b.mortality || 0), 0);
@@ -3526,6 +3528,8 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
               <table className="a4tbl">
                 <thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead>
                 <tbody>
+                  <tr><td>عمر الموقع</td><td>{siteAge} يوم</td></tr>
+                  <tr><td>التاريخ</td><td>{todayStr}</td></tr>
                   <tr><td>عدد الطيور في البداية</td><td>{totalBirdsStart.toLocaleString()}</td></tr>
                   <tr><td>عدد الطيور الحالية</td><td>{totalBirdsNow.toLocaleString()}</td></tr>
                   <tr><td>إجمالي النافق</td><td>{totalMortAll.toLocaleString()}</td></tr>
@@ -3572,6 +3576,8 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         <button className="btn btn-n btn-sm" style={{ marginRight: "auto" }} onClick={() => setShowReport(true)}>🖨️ طباعة</button>
       </div>
       <div className="stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}>
+        <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteAge} يوم</div><div className="sl">🐥 عمر الموقع</div></div>
+        <div className="stat"><div className="sv" style={{ color: C.accentD, fontSize: 16 }}>{todayStr}</div><div className="sl">📅 التاريخ</div></div>
         <div className="stat"><div className="sv cy">{totalBirdsStart.toLocaleString()}</div><div className="sl">🐣 عدد الطيور في البداية</div></div>
         <div className="stat"><div className="sv cg">{totalBirdsNow.toLocaleString()}</div><div className="sl">🐔 عدد الطيور الحالية</div></div>
         <div className="stat"><div className="sv cr">{totalMortAll.toLocaleString()}</div><div className="sl">💀 إجمالي النافق</div></div>
