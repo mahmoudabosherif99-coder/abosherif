@@ -2218,6 +2218,8 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
               ...session,
               endDate: endDateStr,
               archivedAt: new Date().toISOString(),
+              breed: d.sites[siteId]?.breed || "",
+              receiveWeight: d.sites[siteId]?.receiveWeight || "",
               feedSnapshot: feedDispatchedForBarn,
               feedStoreSnapshot,
               medStoreSnapshot,
@@ -2254,6 +2256,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
   const [selectedArchive, setSelectedArchive] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
   const [groupView, setGroupView] = useState(null);
+  const [medSearch, setMedSearch] = useState("");
   const [confirm, setConfirm] = useState(null);
   const [showReport, setShowReport] = useState(false);
   const [showGroupReport, setShowGroupReport] = useState(false);
@@ -2328,7 +2331,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
     return (
       <div>
         {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
-        {showReport && <PrintReport session={s} siteName={s.siteName} barnName={s.barnName} currentUser={currentUser} onClose={() => setShowReport(false)} siteBreed={data?.sites?.[siteId]?.breed} siteReceiveWeight={data?.sites?.[siteId]?.receiveWeight} />}
+        {showReport && <PrintReport session={s} siteName={s.siteName} barnName={s.barnName} currentUser={currentUser} onClose={() => setShowReport(false)} siteBreed={s.breed} siteReceiveWeight={s.receiveWeight} />}
         <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
           <button className="btn btn-back btn-sm" onClick={() => setSelectedArchive(null)}>← رجوع</button>
           <div className="pg-title" style={{ margin: 0 }}>📦 {s.barnName} — {s.siteName}</div>
@@ -2416,6 +2419,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
         const totalIn = feedSnap.received.reduce((s, r) => s + num(r.qty), 0);
         const totalOut = feedSnap.dispatched.reduce((s, r) => s + num(r.qty), 0);
         const totalRet = feedSnap.returned.reduce((s, r) => s + num(r.qty), 0);
+        const perBarn = g.items.map(it => ({ barn: it.barnName, total: feedSnap.dispatched.filter(r => r.barn === it.barnName).reduce((x, r) => x + num(r.qty), 0) }));
         return (
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>{backBtn}<div className="pg-title" style={{ margin: 0 }}>🌾 مخزن العلف — دورة {g.startDate}</div></div>
@@ -2423,34 +2427,39 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
               <div className="stat"><div className="sv cg">{totalIn.toFixed(0)} كجم</div><div className="sl">إجمالي الوارد</div></div>
               <div className="stat"><div className="sv cr">{totalOut.toFixed(0)} كجم</div><div className="sl">إجمالي الصادر</div></div>
               <div className="stat"><div className="sv cy">{(totalIn - totalOut - totalRet).toFixed(0)} كجم</div><div className="sl">الرصيد المتبقي</div></div>
+              {perBarn.map(b => (
+                <div className="stat" key={b.barn}><div className="sv" style={{ color: C.accent }}>{b.total.toFixed(0)} كجم</div><div className="sl">{b.barn} — إجمالي الأكل</div></div>
+              ))}
             </div>
-            <div className="card"><div className="card-t">📋 سجل الحركة</div><div style={{ overflowX: "auto" }}>
-              <table className="tbl"><thead><tr><th>التاريخ</th><th>النوع</th><th>العنبر</th><th>الكمية</th></tr></thead>
-                <tbody>
-                  {[...feedSnap.received.map(r => ({ ...r, _t: "وارد" })), ...feedSnap.dispatched.map(r => ({ ...r, _t: "صرف" })), ...feedSnap.returned.map(r => ({ ...r, _t: "مرتجع" }))].sort((a, b) => a.date > b.date ? 1 : -1).map((r, i) => (
-                    <tr key={i}><td>{r.date}</td><td>{r._t}</td><td>{r.barn || "-"}</td><td>{r._t === "وارد" ? "+" : "-"}{r.qty}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div></div>
           </div>
         );
       }
       if (groupView === "med") {
-        const totalIn = medSnap.received.reduce((s, r) => s + num(r.qty), 0);
-        const totalRet = medSnap.returned.reduce((s, r) => s + num(r.qty), 0);
+        const q = medSearch.trim();
+        const match = (r) => !q || [r.name, r.notes, r.date, r.unit].some(v => String(v || "").includes(q));
+        const rows = [...medSnap.received.map(r => ({ ...r, _t: "received" })), ...medSnap.returned.map(r => ({ ...r, _t: "returned" }))];
+        const groupsMap = [];
+        rows.forEach(r => {
+          const key = r._t + "|" + (r.invoiceId || r.date);
+          let grp = groupsMap.find(x => x.key === key);
+          if (!grp) { grp = { key, date: r.date, type: r._t, rows: [] }; groupsMap.push(grp); }
+          grp.rows.push(r);
+        });
+        const shown = groupsMap.map(x => ({ ...x, rows: x.rows.filter(match) })).filter(x => x.rows.length).sort((a, b) => a.date > b.date ? 1 : -1);
         return (
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>{backBtn}<div className="pg-title" style={{ margin: 0 }}>💊 مخزن الدواء — دورة {g.startDate}</div></div>
-            <div className="card"><div className="card-t">📋 سجل الوارد والمرتجع</div><div style={{ overflowX: "auto" }}>
-              <table className="tbl"><thead><tr><th>التاريخ</th><th>النوع</th><th>الدواء</th><th>الكمية</th><th>الوحدة</th></tr></thead>
-                <tbody>
-                  {[...medSnap.received.map(r => ({ ...r, _t: "وارد" })), ...medSnap.returned.map(r => ({ ...r, _t: "مرتجع" }))].sort((a, b) => a.date > b.date ? 1 : -1).map((r, i) => (
-                    <tr key={i}><td>{r.date}</td><td>{r._t}</td><td>{r.name}</td><td>{r._t === "وارد" ? "+" : "-"}{r.qty}</td><td>{r.unit}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div></div>
+            <input className="inp" style={{ marginBottom: 12 }} placeholder="🔍 بحث باسم الدواء أو التاريخ أو الملاحظة" value={medSearch} onChange={e => setMedSearch(e.target.value)} />
+            {shown.length === 0 ? <div className="empty"><div className="ico">📭</div><p>لا توجد فواتير</p></div> : shown.map((grp, gi) => (
+              <div className="card" key={gi} style={{ marginBottom: 10 }}>
+                <div className="card-t" style={{ margin: 0 }}>🧾 {grp.type === "received" ? "فاتورة" : "مرتجع للمكتب"} — {grp.date}</div>
+                <div style={{ overflowX: "auto", marginTop: 8 }}>
+                  <table className="tbl"><thead><tr><th>الدواء</th><th>الكمية</th><th>الوحدة</th><th>ملاحظات</th></tr></thead>
+                    <tbody>{grp.rows.map((r, i) => (<tr key={i}><td>{r.name}</td><td>{grp.type === "received" ? "+" : "-"}{r.qty}</td><td>{r.unit}</td><td>{r.notes || "-"}</td></tr>))}</tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
           </div>
         );
       }
@@ -2490,8 +2499,11 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
           const tf = (s.dailyRecords || []).reduce((x, r) => x + calcDayStats(r).feed, 0);
           const remaining = num(s.birdCount) - tm;
           const lastW = (s.weeklyWeights || []).slice(-1)[0];
-          return { barn: s.barnName, birdsStart: num(s.birdCount), birds: remaining, mortality: tm, feed: tf, lastWeight: lastW?.avgWeight ? num(lastW.avgWeight) : null };
+          return { barn: s.barnName, age: calcAge(s.startDate, s.endDate), birdsStart: num(s.birdCount), birds: remaining, mortality: tm, feed: tf, lastWeight: lastW?.avgWeight ? num(lastW.avgWeight) : null };
         });
+        const siteAge = barnStats.reduce((m, b) => (b.age > m ? b.age : m), 0);
+        const gBreed = (g.items.find(x => x.breed) || {}).breed || "";
+        const gReceiveW = (g.items.find(x => x.receiveWeight) || {}).receiveWeight || "";
         const totalBirdsStart = barnStats.reduce((s, b) => s + b.birdsStart, 0);
         const totalBirdsNow = barnStats.reduce((s, b) => s + b.birds, 0);
         const totalMortAll = barnStats.reduce((s, b) => s + b.mortality, 0);
@@ -2517,6 +2529,8 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                     <table className="a4tbl">
                       <thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead>
                       <tbody>
+                        <tr><td>عمر الموقع</td><td>{siteAge} يوم</td></tr>
+                        <tr><td>التاريخ</td><td>{g.endDate || "-"}</td></tr>
                         <tr><td>عدد الطيور في البداية</td><td>{totalBirdsStart.toLocaleString()}</td></tr>
                         <tr><td>عدد الطيور عند الأرشفة</td><td>{totalBirdsNow.toLocaleString()}</td></tr>
                         <tr><td>إجمالي النافق</td><td>{totalMortAll.toLocaleString()}</td></tr>
@@ -2526,14 +2540,16 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                         <tr><td>إجمالي العلف الواصل</td><td>{totalFeedIn.toFixed(0)} كجم</td></tr>
                         <tr><td>إجمالي العلف المستهلك</td><td>{totalFeedConsumed.toFixed(0)} كجم</td></tr>
                         <tr><td>إجمالي الجاز الواصل</td><td>{totalGasIn.toFixed(0)} لتر</td></tr>
+                        {gBreed && <tr><td>السلالة</td><td>{gBreed}</td></tr>}
+                        {gReceiveW && <tr><td>وزن الاستلام</td><td>{gReceiveW} جم</td></tr>}
                       </tbody>
                     </table>
                     <div className="a4sechead">تفاصيل العنابر</div>
                     <table className="a4tbl">
-                      <thead><tr><th>العنبر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>العلف</th><th>آخر وزن</th></tr></thead>
+                      <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
                       <tbody>
                         {barnStats.map((b, i) => (
-                          <tr key={i}><td>{b.barn}</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.feed.toFixed(0)} كجم</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
+                          <tr key={i}><td>{b.barn}</td><td>منتهية</td><td>{b.age} يوم</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td><td>{b.feed.toFixed(0)} كجم</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
                         ))}
                       </tbody>
                     </table>
@@ -2543,6 +2559,8 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
             )}
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>{backBtn}<div className="pg-title" style={{ margin: 0 }}>📊 تقارير الموقع — دورة {g.startDate}</div><button className="btn btn-n btn-sm" style={{ marginRight: "auto" }} onClick={() => setShowGroupReport(true)}>🖨️ طباعة</button></div>
             <div className="stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}>
+              <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteAge} يوم</div><div className="sl">🐥 عمر الموقع</div></div>
+              <div className="stat"><div className="sv" style={{ color: C.accentD, fontSize: 16 }}>{g.endDate || "-"}</div><div className="sl">📅 التاريخ</div></div>
               <div className="stat"><div className="sv cy">{totalBirdsStart.toLocaleString()}</div><div className="sl">🐣 عدد الطيور في البداية</div></div>
               <div className="stat"><div className="sv cg">{totalBirdsNow.toLocaleString()}</div><div className="sl">🐔 عدد الطيور عند الأرشفة</div></div>
               <div className="stat"><div className="sv cr">{totalMortAll.toLocaleString()}</div><div className="sl">💀 إجمالي النافق</div></div>
@@ -2552,6 +2570,31 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
               <div className="stat"><div className="sv cy">{totalFeedIn.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف الواصل</div></div>
               <div className="stat"><div className="sv" style={{ color: C.accent }}>{totalFeedConsumed.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف المستهلك</div></div>
               <div className="stat"><div className="sv" style={{ color: C.orange }}>{totalGasIn.toFixed(0)} لتر</div><div className="sl">🔥 إجمالي الجاز الواصل</div></div>
+              {gBreed && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{gBreed}</div><div className="sl">🧬 السلالة</div></div>}
+              {gReceiveW && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{gReceiveW} جم</div><div className="sl">⚖️ وزن الاستلام</div></div>}
+            </div>
+            <div className="card" style={{ marginTop: 16 }}>
+              <div className="card-t">🐔 تفاصيل العنابر</div>
+              <div style={{ overflowX: "auto" }}>
+                <table className="tbl">
+                  <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>آخر وزن</th></tr></thead>
+                  <tbody>
+                    {barnStats.map((b, i) => (
+                      <tr key={i}>
+                        <td><strong>{b.barn}</strong></td>
+                        <td><span className="badge by">منتهية</span></td>
+                        <td>{b.age} يوم</td>
+                        <td>{b.birdsStart.toLocaleString()}</td>
+                        <td>{b.birds.toLocaleString()}</td>
+                        <td>{b.mortality}</td>
+                        <td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
+                        <td>{b.feed.toFixed(0)} كجم</td>
+                        <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         );
@@ -4115,6 +4158,8 @@ export default function App() {
         ...session,
         endDate: endDateStr,
         archivedAt: new Date().toISOString(),
+              breed: d.sites[siteId]?.breed || "",
+              receiveWeight: d.sites[siteId]?.receiveWeight || "",
         feedSnapshot: feedDispatchedForBarn,
         feedStoreSnapshot,
         medStoreSnapshot,
