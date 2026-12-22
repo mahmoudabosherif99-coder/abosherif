@@ -757,6 +757,12 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
           <div className="stat"><div className="sv cr">{tot.mortality}</div><div className="sl">إجمالي النافق</div></div>
           {!hideFeed && <div className="stat"><div className="sv cy">{tot.feed} كجم</div><div className="sl">إجمالي العلف</div></div>}
           {!hideFeed && <div className="stat"><div className="sv" style={{color: feedBalance >= tot.feed ? C.green : C.red}}>{feedBalance.toFixed(0)} كجم</div><div className="sl">رصيد المخزن المتاح</div></div>}
+          {!hideFeed && (() => {
+            const prevMort = (session.dailyRecords || []).filter(r => r.date < form.date).reduce((x, r) => x + calcDayStats(r).mortality, 0);
+            const birdsToday = num(session.birdCount) - prevMort - num(tot.mortality);
+            const g = feedPerBirdG(tot.feed, birdsToday);
+            return <div className="stat"><div className="sv cp">{fmtG(g)}</div><div className="sl">متوسط الاستهلاك للطائر اليوم</div></div>;
+          })()}
         </div>
       </div>
 
@@ -1252,12 +1258,12 @@ function FeedPerBirdTab({ session }) {
   });
   const totalFeed = rows.reduce((x, r) => x + r.feed, 0);
   const birdsNow = rows.length ? rows[rows.length - 1].birds : num(session.birdCount);
-  const cycleAvg = feedPerBirdG(totalFeed, birdsNow);
+  const cycleAvg = feedPerBirdG(totalFeed, session.birdCount);
   return (
     <div className="card">
       <div className="card-t">🐔 متوسط استهلاك العلف للطائر (يوم بيوم)</div>
       <div className="stats" style={{ marginBottom: 12 }}>
-        <div className="stat"><div className="sv cy">{fmtG(cycleAvg)}</div><div className="sl">متوسط الدورة (إجمالي العلف ÷ الطيور الحية)</div></div>
+        <div className="stat"><div className="sv cy">{fmtG(cycleAvg)}</div><div className="sl">متوسط الدورة من أول يوم (إجمالي العلف ÷ طيور البداية)</div></div>
         <div className="stat"><div className="sv cg">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
         <div className="stat"><div className="sv cp">{birdsNow.toLocaleString()}</div><div className="sl">الطيور الحية</div></div>
       </div>
@@ -1307,7 +1313,7 @@ function SummaryTab({ session }) {
         <div className="stat"><div className="sv cr">{mortRate}%</div><div className="sl">نسبة النفق</div></div>
         <div className="stat"><div className="sv cy">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
         <div className="stat"><div className="sv cp">{fcr}</div><div className="sl">FCR</div></div>
-        <div className="stat"><div className="sv cy">{fmtG(feedPerBirdG(totalFeed, remaining))}</div><div className="sl">متوسط استهلاك الطائر</div></div>
+        <div className="stat"><div className="sv cy">{fmtG(feedPerBirdG(totalFeed, num(session.birdCount)))}</div><div className="sl">متوسط استهلاك الطائر</div></div>
         {lastW && <div className="stat"><div className="sv cg">{lastW.avgWeight} جم</div><div className="sl">آخر متوسط وزن</div></div>}
       </div>
     </div>
@@ -1963,7 +1969,7 @@ function PrintReport({ session, siteName, barnName, currentUser, onClose, siteBr
           <div className="a4box"><div className="v">{totalMort.toLocaleString()}</div><div className="l">إجمالي النافق</div></div>
           <div className="a4box"><div className="v">{mortRate}%</div><div className="l">نسبة النفوق</div></div>
           <div className="a4box"><div className="v">{totalFeed.toFixed(0)} كجم</div><div className="l">إجمالي العلف</div></div>
-          <div className="a4box"><div className="v">{fmtG(feedPerBirdG(totalFeed, remaining))}</div><div className="l">متوسط استهلاك الطائر</div></div>
+          <div className="a4box"><div className="v">{fmtG(feedPerBirdG(totalFeed, num(session.birdCount)))}</div><div className="l">متوسط استهلاك الطائر</div></div>
           {lastW && <div className="a4box"><div className="v">{lastW.avgWeight} جم</div><div className="l">آخر متوسط وزن</div></div>}
           <div className="a4box"><div className="v">{fcr}</div><div className="l">FCR</div></div>
           <div className="a4box"><div className="v">{age} يوم</div><div className="l">عمر الدورة</div></div>
@@ -2567,7 +2573,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
         const mortRateAll = totalBirdsStart ? ((totalMortAll / totalBirdsStart) * 100).toFixed(2) : "0.00";
         const totalFeedConsumed = barnStats.reduce((s, b) => s + b.feed, 0);
         const totalFeedIn = feedSnap.received.reduce((s, r) => s + num(r.qty), 0);
-        const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsNow);
+        const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsStart);
         const totalGasIn = gasSnap.reduce((s, r) => s + num(r.qty), 0);
         let totalMeatKg = 0, birdsWithWeight = 0;
         barnStats.forEach(b => { if (b.lastWeight) { totalMeatKg += (b.lastWeight / 1000) * b.birds; birdsWithWeight += b.birds; } });
@@ -2608,7 +2614,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                       <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>جم / طائر</th><th>آخر وزن</th></tr></thead>
                       <tbody>
                         {barnStats.map((b, i) => (
-                          <tr key={i}><td>{b.barn}</td><td>منتهية</td><td>{b.age} يوم</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td><td>{b.feed.toFixed(0)} كجم</td><td>{fmtG(feedPerBirdG(b.feed, b.birds))}</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
+                          <tr key={i}><td>{b.barn}</td><td>منتهية</td><td>{b.age} يوم</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td><td>{b.feed.toFixed(0)} كجم</td><td>{fmtG(feedPerBirdG(b.feed, b.birdsStart))}</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
                         ))}
                       </tbody>
                     </table>
@@ -2649,7 +2655,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                         <td>{b.mortality}</td>
                         <td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                         <td>{b.feed.toFixed(0)} كجم</td>
-                        <td>{fmtG(feedPerBirdG(b.feed, b.birds))}</td>
+                        <td>{fmtG(feedPerBirdG(b.feed, b.birdsStart))}</td>
                         <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                       </tr>
                     ))}
@@ -3590,7 +3596,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
   const totalMortAll = barnStats.reduce((s, b) => s + (b.mortality || 0), 0);
   const mortRateAll = totalBirdsStart ? ((totalMortAll / totalBirdsStart) * 100).toFixed(2) : "0.00";
   const totalFeedConsumed = barnStats.reduce((s, b) => s + (b.feed || 0), 0);
-  const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsNow);
+  const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsStart);
   const totalFeedIn = (siteData.feedStore?.received || []).reduce((s, r) => s + num(r.qty), 0);
   const totalGasIn = (siteData.gasStore?.received || []).reduce((s, r) => s + num(r.qty), 0);
 
@@ -3648,7 +3654,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                       <td>{b.hasSession ? b.mortality : "-"}</td>
                       <td>{b.hasSession && b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                       <td>{b.hasSession ? `${b.feed.toFixed(0)} كجم` : "-"}</td>
-                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birds)) : "-"}</td>
+                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birdsStart)) : "-"}</td>
                       <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                     </tr>
                   ))}
@@ -3696,7 +3702,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                   <td>{b.hasSession ? b.mortality : "-"}</td>
                   <td>{b.hasSession && b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                   <td>{b.hasSession ? `${b.feed.toFixed(0)} كجم` : "-"}</td>
-                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birds)) : "-"}</td>
+                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birdsStart)) : "-"}</td>
                   <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                 </tr>
               ))}
