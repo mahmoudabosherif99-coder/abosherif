@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 // ========== CONSTANTS ==========
 const SITES = [
@@ -176,19 +176,24 @@ const supaCall = async (path, query = "", method = "GET", body = null, prefer = 
     const h = { ...SUPA_HDR };
     if (prefer) h["Prefer"] = prefer;
     const url = `${SUPA_URL}/rest/v1/${path}${query ? "?" + query : ""}`;
-    const res = await fetch(url, { method, headers: h, body: body ? JSON.stringify(body) : null });
+    const res = await fetch(url, { method, headers: h, body: body ? JSON.stringify(body) : null, cache: "no-store" });
     if (!res.ok) return null;
     const txt = await res.text();
     return txt ? JSON.parse(txt) : null;
   } catch { return null; }
 };
 
+// آخر وقت تحديث اتزامن مع السيرفر (من حفظنا أو من تحميلنا) — بنستخدمه لاكتشاف تعديلات الأجهزة التانية
+let lastSyncedAt = 0;
+
 const saveToSupa = async (data) => {
   try {
+    const ts = new Date().toISOString();
+    lastSyncedAt = new Date(ts).getTime();
     await fetch(`${SUPA_URL}/rest/v1/farm_data`, {
       method: "POST",
       headers: { ...SUPA_HDR, "Prefer": "resolution=merge-duplicates" },
-      body: JSON.stringify({ id: "main", data, updated_at: new Date().toISOString() })
+      body: JSON.stringify({ id: "main", data, updated_at: ts })
     });
   } catch {}
 };
@@ -196,7 +201,22 @@ const saveToSupa = async (data) => {
 const loadFromSupa = async () => {
   try {
     const rows = await supaCall("farm_data", "id=eq.main&select=*");
+    if (rows?.[0]?.updated_at) lastSyncedAt = new Date(rows[0].updated_at).getTime();
     return rows?.[0]?.data || null;
+  } catch { return null; }
+};
+
+// بيرجع البيانات الجديدة لو جهاز تاني عدّل بعد آخر مزامنة، وإلا null
+const fetchIfRemoteChanged = async () => {
+  try {
+    const head = await supaCall("farm_data", "id=eq.main&select=updated_at");
+    const ts = head?.[0]?.updated_at ? new Date(head[0].updated_at).getTime() : 0;
+    if (!ts || ts <= lastSyncedAt) return null;
+    const rows = await supaCall("farm_data", "id=eq.main&select=*");
+    const row = rows?.[0];
+    if (!row?.data) return null;
+    lastSyncedAt = new Date(row.updated_at).getTime();
+    return row.data;
   } catch { return null; }
 };
 
@@ -4111,6 +4131,8 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [syncStatus, setSyncStatus] = useState("");
   const [notifStatus, setNotifStatus] = useState("default");
+  const skipSaveRef = useRef(false);
+  const savingRef = useRef(false);
   const [connOk, setConnOk] = useState(null); // null=لسه بيتأكد, true=متصل, false=مقطوع
 
   // فحص دوري للاتصال بـ Supabase (كل 20 ثانية) + متابعة حالة النت في الجهاز
@@ -4146,10 +4168,35 @@ export default function App() {
     } catch {}
   }, []);
 
+  // مزامنة فورية: كل 4 ثواني بنسأل السيرفر لو جهاز تاني عدّل، ولو فيه تعديل بنحدّث الشاشة من غير ما المستخدم يعمل حاجة
   useEffect(() => {
     if (!currentUser || loading) return;
+    let busy = false;
+    const poll = async () => {
+      if (busy || savingRef.current || document.hidden || !navigator.onLine) return;
+      busy = true;
+      try {
+        const remote = await fetchIfRemoteChanged();
+        if (remote && !savingRef.current) {
+          try { localStorage.setItem("poultry_data", JSON.stringify(remote)); } catch {}
+          skipSaveRef.current = true; // التحديث جاي من السيرفر، مفيش داعي نحفظه تاني
+          setData(mergeData(remote));
+        }
+      } finally { busy = false; }
+    };
+    const iv = setInterval(poll, 4000);
+    const onVis = () => { if (!document.hidden) poll(); };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("online", poll);
+    return () => { clearInterval(iv); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("online", poll); };
+  }, [currentUser, loading]);
+
+  useEffect(() => {
+    if (skipSaveRef.current) { skipSaveRef.current = false; return; }
+    if (!currentUser || loading) return;
     setSyncStatus("saving");
-    saveData(data).then(() => { setSyncStatus("saved"); setConnOk(true); setTimeout(() => setSyncStatus(""), 3000); }).catch(() => { setSyncStatus("error"); setConnOk(false); });
+    savingRef.current = true;
+    saveData(data).finally(() => { savingRef.current = false; }).then(() => { setSyncStatus("saved"); setConnOk(true); setTimeout(() => setSyncStatus(""), 3000); }).catch(() => { setSyncStatus("error"); setConnOk(false); });
   }, [data]);
 
   const handleLogin = async (user) => {
