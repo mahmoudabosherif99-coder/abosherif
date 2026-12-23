@@ -473,6 +473,12 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .tbl td{padding:8px 8px;text-align:center;border-bottom:1px solid ${C.border};color:${C.text}}
 .tbl tr:nth-child(even) td{background:rgba(${hexToRgb(C.accent)},.025)}
 .tbl tr:hover td{background:rgba(${hexToRgb(C.accent)},.06)}
+.tbl-grid{border-collapse:collapse;border-radius:0;overflow:visible}
+.tbl-grid th,.tbl-grid td{border:1px solid ${C.border};padding:7px 8px;text-align:center;vertical-align:middle}
+.tbl-grid th{border-bottom:2px solid ${C.border}}
+.tbl-grid .fit{width:1%;white-space:nowrap}
+.tbl-grid .nm{text-align:right;font-weight:700;min-width:90px}
+.tbl-grid .nt{min-width:70px;white-space:normal;word-break:break-word}
 
 .tabs{display:flex;gap:3px;margin-bottom:16px;background:${C.cardAlt};padding:3px;border-radius:10px;width:fit-content;flex-wrap:wrap}
 .tab{padding:7px 14px;border-radius:7px;border:none;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;background:none;color:${C.muted}}
@@ -1278,12 +1284,12 @@ function FeedPerBirdTab({ session }) {
   });
   const totalFeed = rows.reduce((x, r) => x + r.feed, 0);
   const birdsNow = rows.length ? rows[rows.length - 1].birds : num(session.birdCount);
-  const cycleAvg = feedPerBirdG(totalFeed, session.birdCount);
+  const cycleAvg = feedPerBirdG(totalFeed, birdsNow);
   return (
     <div className="card">
       <div className="card-t">🐔 متوسط استهلاك العلف للطائر (يوم بيوم)</div>
       <div className="stats" style={{ marginBottom: 12 }}>
-        <div className="stat"><div className="sv cy">{fmtG(cycleAvg)}</div><div className="sl">متوسط الدورة من أول يوم (إجمالي العلف ÷ طيور البداية)</div></div>
+        <div className="stat"><div className="sv cy">{fmtG(cycleAvg)}</div><div className="sl">متوسط الدورة حتى اليوم (إجمالي العلف ÷ الطيور الحية)</div></div>
         <div className="stat"><div className="sv cg">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
         <div className="stat"><div className="sv cp">{birdsNow.toLocaleString()}</div><div className="sl">الطيور الحية</div></div>
       </div>
@@ -1333,7 +1339,7 @@ function SummaryTab({ session }) {
         <div className="stat"><div className="sv cr">{mortRate}%</div><div className="sl">نسبة النفق</div></div>
         <div className="stat"><div className="sv cy">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
         <div className="stat"><div className="sv cp">{fcr}</div><div className="sl">FCR</div></div>
-        <div className="stat"><div className="sv cy">{fmtG(feedPerBirdG(totalFeed, num(session.birdCount)))}</div><div className="sl">متوسط استهلاك الطائر</div></div>
+        <div className="stat"><div className="sv cy">{fmtG(feedPerBirdG(totalFeed, remaining))}</div><div className="sl">متوسط استهلاك الطائر</div></div>
         {lastW && <div className="stat"><div className="sv cg">{lastW.avgWeight} جم</div><div className="sl">آخر متوسط وزن</div></div>}
       </div>
     </div>
@@ -1552,19 +1558,19 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
         <div className="card">
           <div className="card-t">📋 سجل المخزن</div>
           <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>التاريخ</th><th>النوع</th><th>العنبر</th><th>الصنف</th><th>وارد</th><th>صادر</th><th>مرتجع للمكتب</th>{canEdit && <th>إجراء</th>}</tr></thead>
+            <table className="tbl tbl-grid">
+              <thead><tr><th className="fit">التاريخ</th><th className="fit">النوع</th><th className="fit">العنبر</th><th className="nt">الصنف</th><th className="fit">وارد</th><th className="fit">صادر</th><th className="fit">مرتجع للمكتب</th>{canEdit && <th className="fit">إجراء</th>}</tr></thead>
               <tbody>
                 {allRows.map(r => (
                   <tr key={r.id}>
-                    <td>{r.date}</td>
-                    <td>{r._type === "received" ? <span className="badge bg">وارد</span> : r._type === "dispatched" ? <span className="badge br">صرف</span> : <span className="badge br">مرتجع للمكتب</span>}</td>
-                    <td>{r.barn || "-"}</td>
-                    <td>{r.item || "-"}</td>
-                    <td style={{ color: C.green }}>{r._type === "received" ? `+${r.qty}` : ""}</td>
-                    <td style={{ color: C.red }}>{r._type === "dispatched" ? `-${r.qty}` : ""}</td>
-                    <td style={{ color: C.red }}>{r._type === "returned" ? `-${r.qty}` : ""}</td>
-                    {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r._type, r.id)}>🗑️</button>}</div></td>}
+                    <td className="fit">{r.date}</td>
+                    <td className="fit">{r._type === "received" ? <span className="badge bg">وارد</span> : r._type === "dispatched" ? <span className="badge br">صرف</span> : <span className="badge br">مرتجع للمكتب</span>}</td>
+                    <td className="fit">{r.barn || "-"}</td>
+                    <td className="nt">{r.item || "-"}</td>
+                    <td className="fit" style={{ color: C.green, fontWeight: 700 }}>{r._type === "received" ? `+${r.qty}` : "-"}</td>
+                    <td className="fit" style={{ color: C.red, fontWeight: 700 }}>{r._type === "dispatched" ? `-${r.qty}` : "-"}</td>
+                    <td className="fit" style={{ color: C.red, fontWeight: 700 }}>{r._type === "returned" ? `-${r.qty}` : "-"}</td>
+                    {canEdit && <td className="fit"><div style={{ display: "flex", gap: 3, justifyContent: "center" }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r._type, r.id)}>🗑️</button>}</div></td>}
                   </tr>
                 ))}
               </tbody>
@@ -1783,42 +1789,51 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
         )}
       </div>
 
-      {filteredRows.length > 0 && (
-        <div className="card">
-          <div className="card-t">📋 سجل المخزن</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>التاريخ</th><th>النوع</th><th>الدواء</th><th>الكمية</th><th>الوحدة</th><th>ملاحظات</th>{canEdit && <th>إجراء</th>}</tr></thead>
-              <tbody>
-                {(() => {
-                  // نجمع الأصناف اللي جاية من نفس الفاتورة (نفس invoiceId) تحت خانة تاريخ واحدة
-                  const groups = [];
-                  filteredRows.forEach(r => {
-                    const key = `${r.invoiceId || r.id}-${r._type}`;
-                    const last = groups[groups.length - 1];
-                    if (last && last.key === key) last.rows.push(r);
-                    else groups.push({ key, date: r.date, type: r._type, rows: [r] });
-                  });
-                  return groups.flatMap((g, gi) => g.rows.map((r, ri) => {
-                    const isSel = selectedRec === r.id;
-                    return (
-                      <tr key={r.id} onClick={() => setSelectedRec(isSel ? null : r.id)} style={{ cursor: "pointer", background: isSel ? `rgba(${hexToRgb(C.accent)},.2)` : undefined, outline: isSel ? `2px solid ${C.accent}` : "none", outlineOffset: -2, transition: "background .15s" }}>
-                        {ri === 0 && <td rowSpan={g.rows.length}>{g.date}</td>}
-                        {ri === 0 && <td rowSpan={g.rows.length}>{g.type === "received" ? <span className="badge bg">وارد</span> : <span className="badge br">مرتجع للمكتب</span>}</td>}
-                        <td style={{ fontWeight: 700 }}>💊 {r.name}</td>
-                        <td style={{ color: r._type === "received" ? C.green : C.red }}>{r._type === "received" ? "+" : "-"}{r.qty}</td>
-                        <td>{r.unit}</td>
-                        <td>{r.notes || "-"}</td>
-                        {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={e => { e.stopPropagation(); setEditRec({ ...r }); }}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={e => { e.stopPropagation(); deleteEntry(r._type, r.id); }}>🗑️</button>}</div></td>}
-                      </tr>
-                    );
-                  }));
-                })()}
-              </tbody>
-            </table>
+      {filteredRows.length > 0 && (() => {
+        // كل فاتورة في بطاقة لوحدها: نجمع الأصناف اللي ليها نفس invoiceId (ونفس النوع)
+        const invoices = [];
+        const byKey = {};
+        filteredRows.forEach(r => {
+          const key = `${r.invoiceId || r.id}-${r._type}`;
+          if (!byKey[key]) { byKey[key] = { key, date: r.date, type: r._type, rows: [] }; invoices.push(byKey[key]); }
+          byKey[key].rows.push(r);
+        });
+        return (
+          <div>
+            <div className="card-t" style={{ margin: "14px 2px 8px" }}>🧾 الفواتير</div>
+            {invoices.map(inv => (
+              <div className="card" key={inv.key} style={{ marginBottom: 10, borderRight: `4px solid ${inv.type === "received" ? C.green : C.red}` }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    {inv.type === "received" ? <span className="badge bg">فاتورة وارد</span> : <span className="badge br">مرتجع للمكتب</span>}
+                    <strong style={{ fontSize: 14 }}>📅 {inv.date}</strong>
+                  </div>
+                  <span style={{ fontSize: 11, color: C.muted }}>{inv.rows.length} صنف</span>
+                </div>
+                <div style={{ overflowX: "auto" }}>
+                  <table className="tbl">
+                    <thead><tr><th>الدواء</th><th>الكمية</th><th>الوحدة</th><th>ملاحظات</th>{canEdit && <th>إجراء</th>}</tr></thead>
+                    <tbody>
+                      {inv.rows.map(r => {
+                        const isSel = selectedRec === r.id;
+                        return (
+                          <tr key={r.id} onClick={() => setSelectedRec(isSel ? null : r.id)} style={{ cursor: "pointer", background: isSel ? `rgba(${hexToRgb(C.accent)},.2)` : undefined }}>
+                            <td style={{ fontWeight: 700 }}>💊 {r.name}</td>
+                            <td style={{ color: r._type === "received" ? C.green : C.red }}>{r._type === "received" ? "+" : "-"}{r.qty}</td>
+                            <td>{r.unit}</td>
+                            <td>{r.notes || "-"}</td>
+                            {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={e => { e.stopPropagation(); setEditRec({ ...r }); }}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={e => { e.stopPropagation(); deleteEntry(r._type, r.id); }}>🗑️</button>}</div></td>}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
@@ -1989,7 +2004,7 @@ function PrintReport({ session, siteName, barnName, currentUser, onClose, siteBr
           <div className="a4box"><div className="v">{totalMort.toLocaleString()}</div><div className="l">إجمالي النافق</div></div>
           <div className="a4box"><div className="v">{mortRate}%</div><div className="l">نسبة النفوق</div></div>
           <div className="a4box"><div className="v">{totalFeed.toFixed(0)} كجم</div><div className="l">إجمالي العلف</div></div>
-          <div className="a4box"><div className="v">{fmtG(feedPerBirdG(totalFeed, num(session.birdCount)))}</div><div className="l">متوسط استهلاك الطائر</div></div>
+          <div className="a4box"><div className="v">{fmtG(feedPerBirdG(totalFeed, remaining))}</div><div className="l">متوسط استهلاك الطائر</div></div>
           {lastW && <div className="a4box"><div className="v">{lastW.avgWeight} جم</div><div className="l">آخر متوسط وزن</div></div>}
           <div className="a4box"><div className="v">{fcr}</div><div className="l">FCR</div></div>
           <div className="a4box"><div className="v">{age} يوم</div><div className="l">عمر الدورة</div></div>
@@ -2593,7 +2608,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
         const mortRateAll = totalBirdsStart ? ((totalMortAll / totalBirdsStart) * 100).toFixed(2) : "0.00";
         const totalFeedConsumed = barnStats.reduce((s, b) => s + b.feed, 0);
         const totalFeedIn = feedSnap.received.reduce((s, r) => s + num(r.qty), 0);
-        const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsStart);
+        const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsNow);
         const totalGasIn = gasSnap.reduce((s, r) => s + num(r.qty), 0);
         let totalMeatKg = 0, birdsWithWeight = 0;
         barnStats.forEach(b => { if (b.lastWeight) { totalMeatKg += (b.lastWeight / 1000) * b.birds; birdsWithWeight += b.birds; } });
@@ -2623,7 +2638,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                         <tr><td>متوسط الوزن ككل</td><td>{siteAvgWeight}{siteAvgWeight !== "-" ? " جم" : ""}</td></tr>
                         <tr><td>إجمالي العلف الواصل</td><td>{totalFeedIn.toFixed(0)} كجم</td></tr>
                         <tr><td>إجمالي العلف المستهلك</td><td>{totalFeedConsumed.toFixed(0)} كجم</td></tr>
-                        <tr><td>متوسط استهلاك الطائر</td><td>{fmtG(siteFeedPerBird)}</td></tr>
+                        <tr><td>متوسط استهلاك الطائر حتى اليوم</td><td>{fmtG(siteFeedPerBird)}</td></tr>
                         <tr><td>إجمالي الجاز الواصل</td><td>{totalGasIn.toFixed(0)} لتر</td></tr>
                         {gBreed && <tr><td>السلالة</td><td>{gBreed}</td></tr>}
                         {gReceiveW && <tr><td>وزن الاستلام</td><td>{gReceiveW} جم</td></tr>}
@@ -2634,7 +2649,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                       <thead><tr><th>العنبر</th><th>الحالة</th><th>العمر</th><th>طيور البداية</th><th>الحالية</th><th>النافق</th><th>نسبة النافق</th><th>العلف المستهلك</th><th>جم / طائر</th><th>آخر وزن</th></tr></thead>
                       <tbody>
                         {barnStats.map((b, i) => (
-                          <tr key={i}><td>{b.barn}</td><td>منتهية</td><td>{b.age} يوم</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td><td>{b.feed.toFixed(0)} كجم</td><td>{fmtG(feedPerBirdG(b.feed, b.birdsStart))}</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
+                          <tr key={i}><td>{b.barn}</td><td>منتهية</td><td>{b.age} يوم</td><td>{b.birdsStart.toLocaleString()}</td><td>{b.birds.toLocaleString()}</td><td>{b.mortality}</td><td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td><td>{b.feed.toFixed(0)} كجم</td><td>{fmtG(feedPerBirdG(b.feed, b.birds))}</td><td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td></tr>
                         ))}
                       </tbody>
                     </table>
@@ -2654,7 +2669,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
               <div className="stat"><div className="sv" style={{ color: C.purple }}>{siteAvgWeight}{siteAvgWeight !== "-" ? " جم" : ""}</div><div className="sl">⚖️ متوسط الوزن ككل</div></div>
               <div className="stat"><div className="sv cy">{totalFeedIn.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف الواصل</div></div>
               <div className="stat"><div className="sv" style={{ color: C.accent }}>{totalFeedConsumed.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف المستهلك</div></div>
-              <div className="stat"><div className="sv" style={{ color: C.accent }}>{fmtG(siteFeedPerBird)}</div><div className="sl">🐔 متوسط استهلاك الطائر</div></div>
+              <div className="stat"><div className="sv" style={{ color: C.accent }}>{fmtG(siteFeedPerBird)}</div><div className="sl">🐔 متوسط استهلاك الطائر حتى اليوم</div></div>
               <div className="stat"><div className="sv" style={{ color: C.orange }}>{totalGasIn.toFixed(0)} لتر</div><div className="sl">🔥 إجمالي الجاز الواصل</div></div>
               {gBreed && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{gBreed}</div><div className="sl">🧬 السلالة</div></div>}
               {gReceiveW && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{gReceiveW} جم</div><div className="sl">⚖️ وزن الاستلام</div></div>}
@@ -2675,7 +2690,7 @@ function ArchivePage({ data, onUpdate, siteId, onBack, currentUser, isAdmin }) {
                         <td>{b.mortality}</td>
                         <td>{b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                         <td>{b.feed.toFixed(0)} كجم</td>
-                        <td>{fmtG(feedPerBirdG(b.feed, b.birdsStart))}</td>
+                        <td>{fmtG(feedPerBirdG(b.feed, b.birds))}</td>
                         <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                       </tr>
                     ))}
@@ -3616,7 +3631,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
   const totalMortAll = barnStats.reduce((s, b) => s + (b.mortality || 0), 0);
   const mortRateAll = totalBirdsStart ? ((totalMortAll / totalBirdsStart) * 100).toFixed(2) : "0.00";
   const totalFeedConsumed = barnStats.reduce((s, b) => s + (b.feed || 0), 0);
-  const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsStart);
+  const siteFeedPerBird = feedPerBirdG(totalFeedConsumed, totalBirdsNow);
   const totalFeedIn = (siteData.feedStore?.received || []).reduce((s, r) => s + num(r.qty), 0);
   const totalGasIn = (siteData.gasStore?.received || []).reduce((s, r) => s + num(r.qty), 0);
 
@@ -3654,7 +3669,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                   <tr><td>متوسط وزن الموقع ككل</td><td>{siteAvgWeight}{siteAvgWeight !== "-" ? " جم" : ""}</td></tr>
                   <tr><td>إجمالي العلف الواصل</td><td>{totalFeedIn.toFixed(0)} كجم</td></tr>
                   <tr><td>إجمالي العلف المستهلك</td><td>{totalFeedConsumed.toFixed(0)} كجم</td></tr>
-                  <tr><td>متوسط استهلاك الطائر</td><td>{fmtG(siteFeedPerBird)}</td></tr>
+                  <tr><td>متوسط استهلاك الطائر حتى اليوم</td><td>{fmtG(siteFeedPerBird)}</td></tr>
                   <tr><td>إجمالي الجاز الواصل</td><td>{totalGasIn.toFixed(0)} لتر</td></tr>
                   {siteData.breed && <tr><td>السلالة</td><td>{siteData.breed}</td></tr>}
                   {siteData.receiveWeight && <tr><td>وزن الاستلام</td><td>{siteData.receiveWeight} جم</td></tr>}
@@ -3674,7 +3689,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                       <td>{b.hasSession ? b.mortality : "-"}</td>
                       <td>{b.hasSession && b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                       <td>{b.hasSession ? `${b.feed.toFixed(0)} كجم` : "-"}</td>
-                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birdsStart)) : "-"}</td>
+                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birds)) : "-"}</td>
                       <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                     </tr>
                   ))}
@@ -3700,7 +3715,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         <div className="stat"><div className="sv" style={{ color: C.purple }}>{siteAvgWeight}{siteAvgWeight !== "-" ? " جم" : ""}</div><div className="sl">⚖️ متوسط وزن الموقع ككل</div></div>
         <div className="stat"><div className="sv cy">{totalFeedIn.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف الواصل</div></div>
         <div className="stat"><div className="sv" style={{ color: C.accent }}>{totalFeedConsumed.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف المستهلك</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.accent }}>{fmtG(siteFeedPerBird)}</div><div className="sl">🐔 متوسط استهلاك الطائر</div></div>
+        <div className="stat"><div className="sv" style={{ color: C.accent }}>{fmtG(siteFeedPerBird)}</div><div className="sl">🐔 متوسط استهلاك الطائر حتى اليوم</div></div>
         <div className="stat"><div className="sv" style={{ color: C.orange }}>{totalGasIn.toFixed(0)} لتر</div><div className="sl">🔥 إجمالي الجاز الواصل</div></div>
         {siteData.breed && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteData.breed}</div><div className="sl">🧬 السلالة</div></div>}
         {siteData.receiveWeight && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteData.receiveWeight} جم</div><div className="sl">⚖️ وزن الاستلام</div></div>}
@@ -3722,7 +3737,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
                   <td>{b.hasSession ? b.mortality : "-"}</td>
                   <td>{b.hasSession && b.birdsStart ? `${((b.mortality / b.birdsStart) * 100).toFixed(2)}%` : "-"}</td>
                   <td>{b.hasSession ? `${b.feed.toFixed(0)} كجم` : "-"}</td>
-                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birdsStart)) : "-"}</td>
+                      <td>{b.hasSession ? fmtG(feedPerBirdG(b.feed, b.birds)) : "-"}</td>
                   <td>{b.lastWeight ? `${b.lastWeight} جم` : "-"}</td>
                 </tr>
               ))}
