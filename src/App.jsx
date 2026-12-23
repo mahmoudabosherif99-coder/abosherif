@@ -4094,7 +4094,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
       </div>
 
       <div style={{ fontSize: 13, fontWeight: 900, margin: "8px 4px", color: C.accentD }}>اختر العنبر</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
         {site.barns.map(barn => {
           const session = siteData?.sessions?.[barn];
           const hasSession = !!session;
@@ -4105,7 +4105,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           const mortPct = startBirds ? ((totalMort / startBirds) * 100).toFixed(1) : "0";
           if (!hasSession) {
             return (
-              <div key={barn} onClick={() => onSelectBarn(siteId, barn)} style={{ gridColumn: "span 2", background: C.card, border: `1.5px dashed ${C.border}`, borderRadius: 18, padding: "14px 12px", cursor: "pointer", textAlign: "center", color: C.muted, fontSize: 13, fontWeight: 800 }}>
+              <div key={barn} onClick={() => onSelectBarn(siteId, barn)} style={{ gridColumn: "span 3", background: C.card, border: `1.5px dashed ${C.border}`, borderRadius: 14, padding: "10px 12px", cursor: "pointer", textAlign: "center", color: C.muted, fontSize: 13, fontWeight: 800 }}>
                 + {barn} فاضي، ابدأ دورة
               </div>
             );
@@ -4114,16 +4114,18 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           const circ = 2 * Math.PI * 34;
           return (
             <div key={barn} onClick={() => onSelectBarn(siteId, barn)}
-              style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 20, padding: "12px 10px", cursor: "pointer", textAlign: "center", boxShadow: `0 4px 14px rgba(${hexToRgb(C.accentD)},.1)` }}>
-              <div style={{ fontSize: 14, fontWeight: 900, color: C.accentD }}>{barn}</div>
-              <svg width="88" height="88" viewBox="0 0 84 84" style={{ margin: "6px auto", display: "block" }}>
-                <circle cx="42" cy="42" r="34" fill="none" stroke={C.cardAlt} strokeWidth="8" />
-                <circle cx="42" cy="42" r="34" fill="none" stroke={C.green} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${circ * pct} ${circ}`} transform="rotate(-90 42 42)" />
-                <text x="42" y="44" textAnchor="middle" fontSize="20" fontWeight="900" fill={C.accentD}>{age}</text>
-                <text x="42" y="59" textAnchor="middle" fontSize="11" fill={C.muted}>يوم</text>
+              style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "8px 8px 9px", cursor: "pointer", textAlign: "center", boxShadow: `0 3px 10px rgba(${hexToRgb(C.accentD)},.1)` }}>
+              <div style={{ fontSize: 12, fontWeight: 900, color: C.accentD }}>{barn}</div>
+              <svg width="58" height="58" viewBox="0 0 84 84" style={{ margin: "4px auto", display: "block" }}>
+                <circle cx="42" cy="42" r="34" fill="none" stroke={C.cardAlt} strokeWidth="9" />
+                <circle cx="42" cy="42" r="34" fill="none" stroke={C.green} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${circ * pct} ${circ}`} transform="rotate(-90 42 42)" />
+                <text x="42" y="50" textAnchor="middle" fontSize="26" fontWeight="900" fill={C.accentD}>{age}</text>
               </svg>
-              <div style={{ fontSize: 11, fontWeight: 800, color: C.text }}>🐔 {remaining.toLocaleString()}</div>
-              <div style={{ fontSize: 10, color: num(mortPct) > 3 ? C.red : C.muted, fontWeight: 700, marginTop: 2 }}>نافق {mortPct}%</div>
+              <div style={{ fontSize: 9, color: C.muted, fontWeight: 700, marginTop: -2 }}>يوم</div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4, marginTop: 6 }}>
+                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "3px 2px" }}><div style={{ fontSize: 11, fontWeight: 900, color: C.text }}>{remaining.toLocaleString()}</div><div style={{ fontSize: 8, color: C.muted }}>طائر</div></div>
+                <div style={{ background: num(mortPct) > 3 ? "rgba(180,55,43,.1)" : C.cardAlt, borderRadius: 8, padding: "3px 2px" }}><div style={{ fontSize: 11, fontWeight: 900, color: num(mortPct) > 3 ? C.red : C.text }}>{mortPct}%</div><div style={{ fontSize: 8, color: C.muted }}>نافق</div></div>
+              </div>
             </div>
           );
         })}
