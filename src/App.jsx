@@ -1361,6 +1361,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
   const [saved, setSaved] = useState("");
   const [showReport, setShowReport] = useState(false);
   const [logFilter, setLogFilter] = useState("all");
+  const [openForm, setOpenForm] = useState(null);
 
   const totalIn = store.received.reduce((s, r) => s + num(r.qty), 0);
   const totalOut = store.dispatched.reduce((s, r) => s + num(r.qty), 0);
@@ -1477,44 +1478,30 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
       </div>
       <div className="pg-sub">مخزن مشترك لكل العنابر — يُسحب منه تلقائياً عند تسجيل العلف اليومي</div>
 
-      <div className="stats">
-        <div className="stat"><div className="sv cg">+{totalIn.toFixed(0)}</div><div className="sl">إجمالي الوارد</div></div>
-        <div className="stat"><div className="sv cr">-{totalOut.toFixed(0)}</div><div className="sl">إجمالي الصادر</div></div>
-        <div className="stat"><div className="sv cr">-{totalReturned.toFixed(0)}</div><div className="sl">مرتجع للمكتب</div></div>
-        <div className="stat"><div className="sv" style={{ color: balance >= 0 ? C.green : C.red }}>{balance.toFixed(0)}</div><div className="sl">الرصيد</div></div>
-      </div>
-
       <div className="card">
-        <div className="card-t">📦 صرف على العنابر</div>
-        <div className="stats" style={{ marginBottom: 0 }}>
-          {barnBalance.map(b => <div className="stat" key={b.barn}><div className="sv cr">{b.total.toFixed(0)}</div><div className="sl">{b.barn}</div></div>)}
+        <div style={{ fontSize: 12, color: C.muted }}>الرصيد المتاح</div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 6, margin: "2px 0 10px" }}>
+          <span style={{ fontSize: 32, fontWeight: 800, color: balance >= 0 ? C.green : C.red }}>{balance.toLocaleString()}</span>
+          <span style={{ fontSize: 13, color: C.muted }}>كجم</span>
+        </div>
+        <div style={{ height: 8, background: C.cardAlt, borderRadius: 4, overflow: "hidden", marginBottom: 6 }}>
+          <div style={{ width: `${totalIn > 0 ? Math.min(100, ((totalOut + totalReturned) / totalIn) * 100) : 0}%`, height: "100%", background: C.red, borderRadius: 4 }} />
+        </div>
+        <div style={{ fontSize: 11, color: C.muted, marginBottom: 12 }}>تم صرف {totalIn > 0 ? Math.min(100, Math.round(((totalOut + totalReturned) / totalIn) * 100)) : 0}% من الوارد</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, textAlign: "center" }}>
+          <div><div style={{ fontSize: 15, fontWeight: 800, color: C.green }}>{totalIn.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>وارد</div></div>
+          <div><div style={{ fontSize: 15, fontWeight: 800, color: C.red }}>{totalOut.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>صادر</div></div>
+          <div><div style={{ fontSize: 15, fontWeight: 800, color: C.red }}>{totalReturned.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>مرتجع</div></div>
         </div>
       </div>
-
-      {itemTotalsList.length > 0 && (
-        <div className="card">
-          <div className="card-t">🧮 إجمالي الأصناف المتشابهة</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>الصنف</th><th>إجمالي الوارد</th><th>إجمالي الصادر</th><th>مرتجع للمكتب</th><th>الرصيد</th></tr></thead>
-              <tbody>
-                {itemTotalsList.map((it, i) => (
-                  <tr key={i}>
-                    <td style={{ fontWeight: 700 }}>{it.name}</td>
-                    <td style={{ color: C.green }}>+{it.in.toFixed(0)}</td>
-                    <td style={{ color: C.red }}>-{it.out.toFixed(0)}</td>
-                    <td style={{ color: C.red }}>-{it.ret.toFixed(0)}</td>
-                    <td><span className="badge by">{it.balance.toFixed(0)} كجم</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
 
       {canEdit && (
         <>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
+            <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: openForm === "received" ? C.green : "rgba(47,107,58,.12)", color: openForm === "received" ? "#fff" : C.green, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>⬇️ إضافة وارد</button>
+            <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: openForm === "returned" ? C.red : "rgba(156,51,39,.12)", color: openForm === "returned" ? "#fff" : C.red, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>↩️ مرتجع للمكتب</button>
+          </div>
+          {openForm === "received" && (
           <div className="card">
             <div className="card-t">📥 إضافة وارد</div>
             {saved === "received" && <div className="alert alert-ok">✅ تم</div>}
@@ -1527,20 +1514,8 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
             <button className="btn btn-s btn-sm" style={{ marginTop: 10 }} onClick={() => addRec("received", recForm, () => setRecForm(p => ({ ...p, item: "", qty: "", notes: "" })))}>+ وارد</button>
           </div>
 
-          {!["sayari", "elwad", "taha"].includes(siteId) && (
-            <div className="card">
-              <div className="card-t">📤 صرف لعنبر (يدوي)</div>
-              {saved === "dispatched" && <div className="alert alert-ok">✅ تم الصرف</div>}
-              <div className="g4">
-                <div className="fg"><label className="lbl">التاريخ</label><input className="inp" type="date" value={dispForm.date} onChange={e => setDispForm(p => ({ ...p, date: e.target.value }))} /></div>
-                <div className="fg"><label className="lbl">العنبر</label><select className="inp" value={dispForm.barn} onChange={e => setDispForm(p => ({ ...p, barn: e.target.value }))}>{site.barns.map(b => <option key={b}>{b}</option>)}</select></div>
-                <div className="fg"><label className="lbl">الصنف</label><input className="inp" value={dispForm.item} onChange={e => setDispForm(p => ({ ...p, item: e.target.value }))} /></div>
-                <div className="fg"><label className="lbl">الكمية (كجم)</label><input className="inp" type="number" value={dispForm.qty} onChange={e => setDispForm(p => ({ ...p, qty: e.target.value }))} /></div>
-              </div>
-              <button className="btn btn-d btn-sm" style={{ marginTop: 10 }} onClick={() => addRec("dispatched", dispForm, () => setDispForm(p => ({ ...p, item: "", qty: "" })))}>📤 صرف</button>
-            </div>
           )}
-
+          {openForm === "returned" && (
           <div className="card">
             <div className="card-t">↩️ مرتجع للمكتب</div>
             {saved === "returned" && <div className="alert alert-ok">✅ تم تسجيل المرتجع</div>}
@@ -1552,7 +1527,37 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
             </div>
             <button className="btn btn-d btn-sm" style={{ marginTop: 10 }} onClick={() => addRec("returned", retForm, () => setRetForm(p => ({ ...p, item: "", qty: "", notes: "" })))}>↩️ تسجيل مرتجع</button>
           </div>
+          )}
         </>
+      )}
+
+      <div className="card">
+        <div className="card-t">📦 الصرف على العنابر</div>
+        {(() => {
+          const mx = Math.max(1, ...barnBalance.map(x => x.total));
+          return barnBalance.map(b => (
+            <div key={b.barn} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+              <span style={{ width: 62, fontSize: 12, fontWeight: 700 }}>{b.barn}</span>
+              <div style={{ flex: 1, height: 8, background: C.cardAlt, borderRadius: 4 }}><div style={{ width: `${(b.total / mx) * 100}%`, height: "100%", background: C.accent, borderRadius: 4 }} /></div>
+              <span style={{ width: 66, fontSize: 12, fontWeight: 800, textAlign: "left" }}>{b.total.toLocaleString()}</span>
+            </div>
+          ));
+        })()}
+      </div>
+
+      {itemTotalsList.length > 0 && (
+        <div className="card">
+          <div className="card-t">🧮 إجمالي الأصناف</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
+            {itemTotalsList.map((it, i) => (
+              <div key={i} style={{ background: C.cardAlt, borderRadius: 8, padding: 10 }}>
+                <div style={{ fontSize: 13, fontWeight: 800 }}>{it.name}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: it.balance >= 0 ? C.green : C.red, marginTop: 2 }}>{it.balance.toLocaleString()} <span style={{ fontSize: 11, color: C.muted, fontWeight: 600 }}>كجم</span></div>
+                <div style={{ fontSize: 11, color: C.muted }}>وارد {it.in.toLocaleString()} • صادر {it.out.toLocaleString()}{it.ret ? ` • مرتجع ${it.ret.toLocaleString()}` : ""}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       {allRows.length > 0 && (() => {
@@ -1568,11 +1573,6 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
         return (
           <div className="card">
             <div className="card-t">📋 سجل المخزن</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, marginBottom: 10 }}>
-              <div style={{ background: "rgba(47,107,58,.12)", borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: C.green }}>{totalIn.toLocaleString()}</div><div style={{ fontSize: 11, color: C.green }}>وارد</div></div>
-              <div style={{ background: "rgba(156,51,39,.12)", borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: C.red }}>{totalOut.toLocaleString()}</div><div style={{ fontSize: 11, color: C.red }}>صرف</div></div>
-              <div style={{ background: C.cardAlt, borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: balance >= 0 ? C.text : C.red }}>{balance.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>الرصيد</div></div>
-            </div>
             <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
               {filters.map(([k, l]) => (
                 <button key={k} onClick={() => setLogFilter(k)} style={{ border: `1px solid ${logFilter === k ? C.accent : C.border}`, background: logFilter === k ? C.accent : "transparent", color: logFilter === k ? "#fff" : C.text, borderRadius: 14, padding: "4px 12px", fontSize: 12, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>{l}</button>
