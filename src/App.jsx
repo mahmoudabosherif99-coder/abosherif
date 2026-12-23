@@ -410,7 +410,7 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .topbar{background:linear-gradient(135deg,${C.accentD},${C.accent});border-bottom:3px solid ${C.gold};border-radius:0 0 26px 26px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 6px 18px rgba(20,82,43,.28);color:#fff}
 .topbar .btn-n{background:#fff;color:${C.accentD};border:none;border-radius:12px;padding:8px 12px;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .topbar .menu-btn{background:rgba(255,255,255,.16);border-radius:12px;color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
-.logo img{background:#fff;border-radius:50%;padding:3px;width:46px !important;height:46px !important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.logo img{background:none;border-radius:10px;padding:0;width:46px !important;height:46px !important;object-fit:contain}
 .logo{font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
 .logo-sub{font-size:10px;color:#E9D98A;font-weight:600}
 .menu-btn{background:none;border:none;color:${C.text};font-size:22px;cursor:pointer;padding:4px 8px}
@@ -1410,6 +1410,7 @@ function SummaryTab({ session }) {
     <div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, color: "#fff", borderRadius: 20, padding: "12px 14px", marginBottom: 10, boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.28)` }}>
         <div><div style={{ fontSize: 11, color: "#CFE8D6" }}>عمر الدورة</div><div style={{ fontSize: 24, fontWeight: 900 }}>{age} يوم</div></div>
+        <div style={{ textAlign: "center" }}><div style={{ fontSize: 11, color: "#CFE8D6" }}>طيور البداية</div><div style={{ fontSize: 24, fontWeight: 900 }}>{num(session.birdCount).toLocaleString()}</div></div>
         <div style={{ textAlign: "left" }}><div style={{ fontSize: 11, color: "#CFE8D6" }}>الطيور الحالية</div><div style={{ fontSize: 24, fontWeight: 900 }}>{remaining.toLocaleString()}</div></div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
@@ -1418,10 +1419,6 @@ function SummaryTab({ session }) {
         {tile(C.card, C.muted, "معامل التحويل FCR", fcr)}
         {tile(C.card, C.muted, "متوسط استهلاك الطائر", fmtG(feedPerBirdG(totalFeed, remaining)))}
         {lastW && tile(C.card, C.muted, "آخر متوسط وزن", `${lastW.avgWeight} جم`)}
-      </div>
-      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 14px", marginTop: 8, display: "flex", justifyContent: "space-between", fontSize: 12, boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
-        <span style={{ color: C.muted }}>طيور البداية</span><strong>{num(session.birdCount).toLocaleString()}</strong>
-        <span style={{ color: C.muted }}>الحالية</span><strong>{remaining.toLocaleString()}</strong>
       </div>
     </div>
   );
@@ -1914,8 +1911,14 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
                   <div key={it.name} onClick={() => setSelectedItem(isSel ? null : it.name)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 4px", borderTop: `1px solid ${C.border}`, cursor: "pointer", background: isSel ? `rgba(${hexToRgb(C.accent)},.15)` : undefined, outline: isSel ? `2px solid ${C.accent}` : "none", borderRadius: isSel ? 6 : 0 }}>
                     <span style={{ width: 9, height: 9, borderRadius: "50%", background: col, flex: "0 0 auto" }} />
                     <span style={{ flex: 1, fontSize: 13, fontWeight: 700, minWidth: 0, wordBreak: "break-word" }}>{it.name}</span>
-                    <span style={{ fontSize: 11, color: C.muted, flex: "0 0 auto" }}>وارد {it.in}</span>
-                    <span style={{ minWidth: 64, textAlign: "left", fontSize: 13, fontWeight: 800, color: col, flex: "0 0 auto" }}>{it.total} {it.unit}</span>
+                    <div style={{ width: 62, textAlign: "center", flex: "0 0 auto" }}>
+                      <div style={{ fontSize: 10, color: C.muted, marginBottom: 2 }}>وارد</div>
+                      <div style={{ fontSize: 13, fontWeight: 800 }}>{it.in}</div>
+                    </div>
+                    <div style={{ width: 74, textAlign: "center", flex: "0 0 auto" }}>
+                      <div style={{ fontSize: 10, color: C.muted, marginBottom: 2 }}>الرصيد</div>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: col }}>{it.total} {it.unit}</div>
+                    </div>
                   </div>
                 );
               })}
@@ -3508,7 +3511,6 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
       {(() => {
         const sortedRows = rows.slice().sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
         const lastDate = sortedRows[0]?.date;
-        const avg = rows.length ? totalIn / rows.length : 0;
         const months = [];
         sortedRows.forEach(r => {
           const m = (r.date || "").slice(0, 7);
@@ -3524,10 +3526,9 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
                 <span style={{ fontSize: 32, fontWeight: 800, color: C.accent }}>{totalIn.toLocaleString()}</span>
                 <span style={{ fontSize: 13, color: C.muted }}>لتر</span>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, textAlign: "center" }}>
-                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 15, fontWeight: 800 }}>{rows.length}</div><div style={{ fontSize: 11, color: C.muted }}>عدد الشحنات</div></div>
-                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 15, fontWeight: 800 }}>{Math.round(avg).toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>متوسط الشحنة</div></div>
-                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 13, fontWeight: 800 }}>{lastDate || "-"}</div><div style={{ fontSize: 11, color: C.muted }}>آخر شحنة</div></div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, textAlign: "center" }}>
+                <div style={{ background: C.cardAlt, borderRadius: 12, padding: "9px 4px" }}><div style={{ fontSize: 16, fontWeight: 800 }}>{sortedRows[0] ? `${num(sortedRows[0].qty).toLocaleString()} لتر` : "-"}</div><div style={{ fontSize: 11, color: C.muted }}>كمية آخر شحنة</div></div>
+                <div style={{ background: C.cardAlt, borderRadius: 12, padding: "9px 4px" }}><div style={{ fontSize: 14, fontWeight: 800 }}>{lastDate || "-"}</div><div style={{ fontSize: 11, color: C.muted }}>تاريخ آخر شحنة</div></div>
               </div>
             </div>
 
@@ -4187,7 +4188,7 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
       <div style={{ padding: "0 16px" }}>
         {/* كرت العنوان */}
         <div style={{
-          background: C.card, borderRadius: 22, padding: "14px 16px", marginTop: -26, position: "relative",
+          background: C.card, borderRadius: 22, padding: "12px 16px", marginTop: 12, position: "relative",
           boxShadow: `0 8px 22px rgba(${rg(C.accentD)},.16)`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
         }}>
           <div>
@@ -4244,15 +4245,15 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
           const theme = siteTheme(site.id);
           const isPickerOpen = openBarnPicker === site.id;
           return (
-            <div key={site.id} style={{ background: "#fff", borderRadius: 22, padding: 12, marginBottom: 14, boxShadow: `0 6px 18px rgba(${rg(C.accentD)},.12)`, border: `1px solid ${C.border}` }}>
+            <div key={site.id} style={{ background: "#fff", borderRadius: 20, padding: 10, marginBottom: 12, boxShadow: `0 6px 18px rgba(${rg(C.accentD)},.12)`, border: `1px solid ${C.border}` }}>
               <div style={{ display: "flex", gap: 12, alignItems: "stretch", flexDirection: "row-reverse" }}>
                 <div style={{
-                  width: 104, minHeight: 104, borderRadius: 18, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34,
+                  width: 84, minHeight: 84, borderRadius: 16, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34,
                   backgroundImage: SITE_PHOTOS[site.id] ? `url(${SITE_PHOTOS[site.id]})` : `linear-gradient(135deg, ${theme.g1}, ${theme.g2})`,
                   backgroundSize: "cover", backgroundPosition: "center",
                 }}>{!SITE_PHOTOS[site.id] && theme.icon}</div>
                 <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontWeight: 900, fontSize: 15, color: C.accentD }}>{site.name}</div>
+                  <div style={{ fontWeight: 900, fontSize: 14, color: C.accentD }}>{site.name}</div>
                   <div>
                     <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: 13, background: active > 0 ? `rgba(${rg(C.green)},.15)` : C.cardAlt, color: active > 0 ? C.green : C.muted }}>{active > 0 ? "● دورة نشطة" : "لا توجد دورة نشطة"}</span>
                   </div>
@@ -4269,7 +4270,7 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
                   ))}
                 </div>
               )}
-              <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", marginTop: 10, padding: "12px 10px", borderRadius: 14, border: "none", background: `linear-gradient(135deg, ${C.green}, ${C.accentD})`, color: "#fff", fontFamily: "'Cairo',sans-serif", fontSize: 14, fontWeight: 900, cursor: "pointer", boxShadow: `0 5px 14px rgba(${rg(C.accent)},.4)` }}>دخول المزرعة ←</button>
+              <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", marginTop: 8, padding: "9px 10px", borderRadius: 12, border: "none", background: `linear-gradient(135deg, ${C.green}, ${C.accentD})`, color: "#fff", fontFamily: "'Cairo',sans-serif", fontSize: 13, fontWeight: 900, cursor: "pointer", boxShadow: `0 5px 14px rgba(${rg(C.accent)},.4)` }}>دخول المزرعة ←</button>
             </div>
           );
         })}
