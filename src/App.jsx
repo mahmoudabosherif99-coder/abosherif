@@ -1360,6 +1360,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
   const [confirm, setConfirm] = useState(null);
   const [saved, setSaved] = useState("");
   const [showReport, setShowReport] = useState(false);
+  const [logFilter, setLogFilter] = useState("all");
 
   const totalIn = store.received.reduce((s, r) => s + num(r.qty), 0);
   const totalOut = store.dispatched.reduce((s, r) => s + num(r.qty), 0);
@@ -1554,30 +1555,57 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
         </>
       )}
 
-      {allRows.length > 0 && (
-        <div className="card">
-          <div className="card-t">📋 سجل المخزن</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl tbl-grid">
-              <thead><tr><th className="fit">التاريخ</th><th className="fit">النوع</th><th className="fit">العنبر</th><th className="nt">الصنف</th><th className="fit">وارد</th><th className="fit">صادر</th><th className="fit">مرتجع للمكتب</th>{canEdit && <th className="fit">إجراء</th>}</tr></thead>
-              <tbody>
-                {allRows.map(r => (
-                  <tr key={r.id}>
-                    <td className="fit">{r.date}</td>
-                    <td className="fit">{r._type === "received" ? <span className="badge bg">وارد</span> : r._type === "dispatched" ? <span className="badge br">صرف</span> : <span className="badge br">مرتجع للمكتب</span>}</td>
-                    <td className="fit">{r.barn || "-"}</td>
-                    <td className="nt">{r.item || "-"}</td>
-                    <td className="fit" style={{ color: C.green, fontWeight: 700 }}>{r._type === "received" ? `+${r.qty}` : "-"}</td>
-                    <td className="fit" style={{ color: C.red, fontWeight: 700 }}>{r._type === "dispatched" ? `-${r.qty}` : "-"}</td>
-                    <td className="fit" style={{ color: C.red, fontWeight: 700 }}>{r._type === "returned" ? `-${r.qty}` : "-"}</td>
-                    {canEdit && <td className="fit"><div style={{ display: "flex", gap: 3, justifyContent: "center" }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r._type, r.id)}>🗑️</button>}</div></td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {allRows.length > 0 && (() => {
+        const meta = {
+          received: { label: "وارد", icon: "⬇️", color: C.green, sign: "+", bg: "rgba(47,107,58,.12)" },
+          dispatched: { label: "صرف", icon: "⬆️", color: C.red, sign: "-", bg: "rgba(156,51,39,.12)" },
+          returned: { label: "مرتجع للمكتب", icon: "↩️", color: C.red, sign: "-", bg: "rgba(156,51,39,.12)" },
+        };
+        const filters = [["all", "الكل"], ["received", "وارد"], ["dispatched", "صرف"], ["returned", "مرتجع"]];
+        const rows = allRows.filter(r => logFilter === "all" || r._type === logFilter).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+        const days = [];
+        rows.forEach(r => { let d = days[days.length - 1]; if (!d || d.date !== r.date) { d = { date: r.date, rows: [] }; days.push(d); } d.rows.push(r); });
+        return (
+          <div className="card">
+            <div className="card-t">📋 سجل المخزن</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, marginBottom: 10 }}>
+              <div style={{ background: "rgba(47,107,58,.12)", borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: C.green }}>{totalIn.toLocaleString()}</div><div style={{ fontSize: 11, color: C.green }}>وارد</div></div>
+              <div style={{ background: "rgba(156,51,39,.12)", borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: C.red }}>{totalOut.toLocaleString()}</div><div style={{ fontSize: 11, color: C.red }}>صرف</div></div>
+              <div style={{ background: C.cardAlt, borderRadius: 8, padding: 8, textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 800, color: balance >= 0 ? C.text : C.red }}>{balance.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>الرصيد</div></div>
+            </div>
+            <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+              {filters.map(([k, l]) => (
+                <button key={k} onClick={() => setLogFilter(k)} style={{ border: `1px solid ${logFilter === k ? C.accent : C.border}`, background: logFilter === k ? C.accent : "transparent", color: logFilter === k ? "#fff" : C.text, borderRadius: 14, padding: "4px 12px", fontSize: 12, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>{l}</button>
+              ))}
+            </div>
+            {days.length === 0 && <div className="empty"><div className="ico">📭</div><p>لا توجد حركات</p></div>}
+            {days.map(d => (
+              <div key={d.date}>
+                <div style={{ fontSize: 12, color: C.muted, fontWeight: 700, padding: "8px 2px 4px", borderBottom: `1px solid ${C.border}` }}>📅 {d.date}</div>
+                {d.rows.map(r => {
+                  const m = meta[r._type];
+                  const title = r._type === "received" ? "وارد" : r._type === "dispatched" ? (r.barn || "صرف") : "مرتجع للمكتب";
+                  const sub = [r.item, r.notes].filter(Boolean).join(" — ");
+                  return (
+                    <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 2px", borderBottom: `1px solid ${C.border}` }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 8, background: m.bg, display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", fontSize: 16 }}>{m.icon}</div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 14, fontWeight: 700 }}>{title}</div>
+                        {sub && <div style={{ fontSize: 12, color: C.muted, wordBreak: "break-word" }}>{sub}</div>}
+                      </div>
+                      <div style={{ textAlign: "center", flex: "0 0 auto" }}>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: m.color }}>{m.sign}{num(r.qty).toLocaleString()}</div>
+                        <div style={{ fontSize: 11, color: C.muted }}>كجم</div>
+                      </div>
+                      {canEdit && <div style={{ display: "flex", gap: 3, flex: "0 0 auto" }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r._type, r.id)}>🗑️</button>}</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
