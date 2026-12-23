@@ -384,13 +384,13 @@ const describeChange = (oldD, newD) => {
 };
 
 // ========== COLORS ==========
-// هوية بصرية "مخزن الحبوب" — خلفية قمحية دافئة + ذهبي كهرماني كلون أساسي
+// هوية بصرية خضراء وبيضاء — أخضر غامق كلون أساسي مع لمسات ذهبية
 // بدل الأزرق التقليدي، وألوان حالة مستوحاة من المزرعة (أخضر مرعى / أحمر طوب / تركواز حوض مياه)
 const C = {
-  bg: "#F1E8CB", card: "#FFFFFF", cardAlt: "#E9DCAF",
-  accent: "#9C6B1F", accentD: "#7C5417",
-  green: "#2F6B3A", red: "#9C3327", blue: "#2A5F65", purple: "#5E3A6B", orange: "#B25E17",
-  text: "#2B2318", muted: "#786B4D", border: "#D7C48C", input: "#FBF7E9",
+  bg: "#F1F6F2", card: "#FFFFFF", cardAlt: "#E8F0EA",
+  accent: "#1E6B3A", accentD: "#14522B",
+  green: "#2E8B4E", red: "#B4372B", blue: "#2A6F7A", purple: "#5E3A6B", orange: "#C27A1A", gold: "#C9A227",
+  text: "#1F2A22", muted: "#66756B", border: "#D3E0D7", input: "#F7FAF8",
 };
 // تحويل الكود اللوني السداسي لصيغة rgb عشان نقدر نستخدمه في rgba() بشفافية متغيرة
 const hexToRgb = (hex) => {
@@ -407,9 +407,12 @@ body{font-family:'Cairo',sans-serif;background:${C.bg};color:${C.text};direction
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:${C.border};border-radius:3px}
 input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 
-.topbar{background:linear-gradient(180deg, ${C.card}, ${C.input});border-bottom:3px solid transparent;border-image:linear-gradient(90deg, ${C.accent}, ${C.green}) 1;padding:0 14px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(${hexToRgb(C.text)},.08)}
-.logo{font-size:18px;font-weight:800;color:${C.accent};display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
-.logo-sub{font-size:10px;color:${C.muted};font-weight:600}
+.topbar{background:linear-gradient(135deg,${C.accentD},${C.accent});border-bottom:3px solid ${C.gold};border-radius:0 0 26px 26px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 6px 18px rgba(20,82,43,.28);color:#fff}
+.topbar .btn-n{background:#fff;color:${C.accentD};border:none;border-radius:12px;padding:8px 12px;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.topbar .menu-btn{background:rgba(255,255,255,.16);border-radius:12px;color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
+.logo img{background:#fff;border-radius:50%;padding:3px;width:46px !important;height:46px !important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.logo{font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
+.logo-sub{font-size:10px;color:#E9D98A;font-weight:600}
 .menu-btn{background:none;border:none;color:${C.text};font-size:22px;cursor:pointer;padding:4px 8px}
 
 .main{display:flex;min-height:calc(100vh - 56px)}
@@ -453,6 +456,12 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 
 .shift-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .shift-box{background:${C.cardAlt};border-radius:10px;padding:13px;border:1px solid ${C.border}}
+.dr-card .shift-box{background:${C.card};border-radius:18px;padding:13px;box-shadow:0 6px 16px rgba(${hexToRgb(C.accentD)},.12)}
+.dr-card .shift-box .inp{text-align:center;font-size:18px;font-weight:900}
+.dr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dr-stats .ds{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}
+.dr-stats .ds .v{font-size:18px;font-weight:900;color:#fff}
+.dr-stats .ds .l{font-size:10px;color:#CFE8D6;font-weight:700}
 .shift-t{font-size:12px;font-weight:800;margin-bottom:10px}
 .night{color:${C.purple}}.day{color:${C.orange}}
 
@@ -480,9 +489,12 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .tbl-grid .nm{text-align:right;font-weight:700;min-width:90px}
 .tbl-grid .nt{min-width:70px;white-space:normal;word-break:break-word}
 
-.tabs{display:flex;gap:3px;margin-bottom:16px;background:${C.cardAlt};padding:3px;border-radius:10px;width:fit-content;flex-wrap:wrap}
-.tab{padding:7px 14px;border-radius:7px;border:none;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;background:none;color:${C.muted}}
-.tab.active{background:${C.accent};color:#fff;box-shadow:0 2px 6px rgba(${hexToRgb(C.accent)},.35)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;padding:4px 2px 8px;overflow-x:auto;flex-wrap:nowrap}
+.tabs::-webkit-scrollbar{display:none}
+.barn-actions .btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none;flex:1;justify-content:center}
+.barn-actions .btn-d{background:rgba(180,55,43,.9);border-color:transparent}
+.tab{padding:9px 16px;border-radius:20px;border:1.5px solid ${C.border};font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;background:#fff;color:${C.accentD};white-space:nowrap;flex-shrink:0;box-shadow:0 3px 8px rgba(${hexToRgb(C.accentD)},.1)}
+.tab.active{background:${C.accent};color:#fff;border-color:${C.accent};box-shadow:0 4px 12px rgba(${hexToRgb(C.accent)},.4)}
 
 .badge{display:inline-block;padding:2px 8px;border-radius:16px;font-size:11px;font-weight:700;border:1px solid transparent}
 .bg{background:rgba(${hexToRgb(C.green)},.12);color:${C.green};border-color:rgba(${hexToRgb(C.green)},.25)}
@@ -578,7 +590,7 @@ function Login({ onLogin }) {
 
       {/* الجزء العلوي الغامق بلون البرنامج */}
       <div style={{
-        background: `linear-gradient(180deg, ${C.accent} 0%, ${C.accentD} 45%, #4E340D 100%)`,
+        background: `linear-gradient(180deg, ${C.accent} 0%, ${C.accentD} 45%, #0D3A1E 100%)`,
         minHeight: "34vh", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 30, paddingBottom: 60,
       }}>
         <div style={{ width: 118, height: 118, borderRadius: 30, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,.28)" }}>
@@ -660,6 +672,9 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
   const [confirm, setConfirm] = useState(null);
   const [err, setErr] = useState("");
   const [editErr, setEditErr] = useState("");
+  const [showMeds, setShowMeds] = useState(false);
+  const [openRec, setOpenRec] = useState(null);
+  const shiftFormDay = (n) => { const d = new Date(form.date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); setForm(p => ({ ...p, date: d.toISOString().split("T")[0] })); };
 
   const setShift = (s, f, v) => setForm(p => ({ ...p, [s]: { ...p[s], [f]: v } }));
 
@@ -762,12 +777,16 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
 
       {saved && <div className="alert alert-ok">✅ تم الحفظ — تم خصم العلف والدواء من المخزن تلقائي</div>}
       {err && <div className="alert alert-err">⚠️ {err}</div>}
-      <div className="card">
-        <div className="card-t">📅 تسجيل يومي جديد</div>
-        <div className="fg" style={{ marginBottom: 12, maxWidth: 180 }}>
-          <label className="lbl">التاريخ</label>
-          <input className="inp" type="date" value={form.date} onChange={e => setForm(p => ({ ...p, date: e.target.value }))} />
+      <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, padding: 8, marginBottom: 12, boxShadow: `0 4px 14px rgba(${hexToRgb(C.accentD)},.1)` }}>
+        <button onClick={() => shiftFormDay(-1)} aria-label="اليوم السابق" style={{ width: 44, height: 44, borderRadius: 14, border: "none", background: C.accent, color: "#fff", fontSize: 20, fontWeight: 900, cursor: "pointer", flexShrink: 0 }}>→</button>
+        <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
+          <input type="date" value={form.date} onChange={e => e.target.value && setForm(p => ({ ...p, date: e.target.value }))} style={{ width: "100%", border: "none", background: "transparent", textAlign: "center", fontFamily: "Cairo", fontSize: 15, fontWeight: 900, color: C.accentD, outline: "none" }} />
+          <div style={{ fontSize: 11, color: C.muted, fontWeight: 700 }}>عمر الدورة: {session.startDate ? Math.floor((new Date(form.date) - new Date(session.startDate)) / 86400000) : "-"} يوم · {(session.dailyRecords || []).some(r => r.date === form.date) ? "متسجل قبل كده" : "لم يُسجل بعد"}</div>
         </div>
+        <button onClick={() => shiftFormDay(1)} aria-label="اليوم التالي" style={{ width: 44, height: 44, borderRadius: 14, border: "none", background: C.accent, color: "#fff", fontSize: 20, fontWeight: 900, cursor: "pointer", flexShrink: 0 }}>←</button>
+      </div>
+      <div className="card dr-card" style={{ borderRadius: 22, boxShadow: `0 8px 20px rgba(${hexToRgb(C.accentD)},.12)` }}>
+        <div className="card-t">📅 تسجيل يومي جديد</div>
         <div className="shift-wrap">
           {["night", "day"].map(s => (
             <div className="shift-box" key={s}>
@@ -779,21 +798,27 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
             </div>
           ))}
         </div>
-        <div className="stats" style={{ marginTop: 10 }}>
-          <div className="stat"><div className="sv cr">{tot.mortality}</div><div className="sl">إجمالي النافق</div></div>
-          {!hideFeed && <div className="stat"><div className="sv cy">{tot.feed} كجم</div><div className="sl">إجمالي العلف</div></div>}
-          {!hideFeed && <div className="stat"><div className="sv" style={{color: feedBalance >= tot.feed ? C.green : C.red}}>{feedBalance.toFixed(0)} كجم</div><div className="sl">رصيد المخزن المتاح</div></div>}
-          {!hideFeed && (() => {
-            const prevMort = (session.dailyRecords || []).filter(r => r.date < form.date).reduce((x, r) => x + calcDayStats(r).mortality, 0);
-            const birdsToday = num(session.birdCount) - prevMort - num(tot.mortality);
-            const g = feedPerBirdG(tot.feed, birdsToday);
-            return <div className="stat"><div className="sv cp">{fmtG(g)}</div><div className="sl">متوسط الاستهلاك للطائر اليوم</div></div>;
-          })()}
+        <div style={{ background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, borderRadius: 18, padding: "12px 14px", marginTop: 12, boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.28)` }}>
+          <div style={{ fontSize: 11, color: "#CFE8D6", marginBottom: 8, fontWeight: 700 }}>الإجمالي (بيتحسب تلقائي)</div>
+          <div className="dr-stats">
+            <div className="ds"><div className="l">إجمالي النافق</div><div className="v">{tot.mortality}</div></div>
+            {!hideFeed && <div className="ds"><div className="l">إجمالي العلف</div><div className="v">{tot.feed} كجم</div></div>}
+            {!hideFeed && <div className="ds"><div className="l">رصيد المخزن المتاح</div><div className="v" style={{ color: feedBalance >= tot.feed ? "#fff" : "#FFB4AA" }}>{feedBalance.toFixed(0)} كجم</div></div>}
+            {!hideFeed && (() => {
+              const prevMort = (session.dailyRecords || []).filter(r => r.date < form.date).reduce((x, r) => x + calcDayStats(r).mortality, 0);
+              const birdsToday = num(session.birdCount) - prevMort - num(tot.mortality);
+              const g = feedPerBirdG(tot.feed, birdsToday);
+              return <div className="ds"><div className="l">متوسط الاستهلاك للطائر اليوم</div><div className="v">{fmtG(g)}</div></div>;
+            })()}
+          </div>
         </div>
       </div>
 
-      <div className="card">
-        <div className="card-t">💊 الأدوية المستخدمة اليوم</div>
+      <div onClick={() => setShowMeds(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "13px 14px", marginBottom: 12, cursor: "pointer", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+        <span style={{ fontSize: 13, fontWeight: 800 }}>💊 الأدوية المستخدمة اليوم (اختياري){form.medicines.length > 0 ? ` · ${form.medicines.length}` : ""}</span>
+        <span style={{ fontSize: 12, fontWeight: 800, color: C.accent }}>{showMeds || form.medicines.length > 0 ? "▲" : "+ إضافة"}</span>
+      </div>
+      {(showMeds || form.medicines.length > 0) && <div className="card" style={{ borderRadius: 20 }}>
         <div className="g3" style={{ marginBottom: 10 }}>
           <div className="fg">
             <label className="lbl">اسم الدواء المستخدم</label>
@@ -816,39 +841,60 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
         )}
         <button className="btn btn-n btn-sm" onClick={addMed}>+ إضافة دواء</button>
         <MedMixList meds={form.medicines} onRemove={i => setForm(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))} />
-      </div>
+      </div>}
 
-      {canEdit && <button className="btn btn-p" style={{ fontSize: 13, padding: "10px 24px", marginBottom: 18 }} onClick={save}>💾 حفظ اليوم</button>}
+      {canEdit && <button className="btn btn-p" style={{ width: "100%", justifyContent: "center", fontSize: 15, padding: "14px 24px", marginBottom: 18, borderRadius: 16, background: C.accent }} onClick={save}>💾 حفظ تسجيل اليوم</button>}
 
       {session.dailyRecords.length > 0 && (
-        <div className="card">
-          <div className="card-t">📋 السجلات السابقة</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead>
-                <tr><th>التاريخ</th><th>العمر</th><th>نافق ل</th><th>نافق ن</th><th>إج نافق</th>{!hideFeed && <><th>علف ل</th><th>علف ن</th><th>إج علف</th></>}<th>أدوية</th>{canEdit && <th>إجراء</th>}</tr>
-              </thead>
-              <tbody>
-                {[...session.dailyRecords].reverse().map(r => {
-                  const s = calcDayStats(r);
-                  const age = session.startDate ? Math.floor((new Date(r.date) - new Date(session.startDate)) / 86400000) : "-";
-                  return (
-                    <tr key={r.id}>
-                      <td>{r.date}</td>
-                      <td><span className="badge by">{age} يوم</span></td>
-                      <td style={{ color: C.red }}>{r.night.mortality || 0}</td>
-                      <td style={{ color: C.red }}>{r.day.mortality || 0}</td>
-                      <td><span className="badge br">{s.mortality}</span></td>
-                      {!hideFeed && <><td>{r.night.feed || 0}</td>
-                      <td>{r.day.feed || 0}</td>
-                      <td><span className="badge by">{s.feed} كجم</span></td></>}
-                      <td>{(r.medicines || []).length > 0 ? <span className="badge" style={{background:`rgba(${hexToRgb(C.purple)},.12)`, color:C.purple}}>{r.medicines.length} 💊</span> : "-"}</td>
-                      {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteRec(r.id)}>🗑️</button>}</div></td>}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        <div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 4px 10px" }}>
+            <span style={{ fontSize: 14, fontWeight: 900 }}>📋 السجلات السابقة</span>
+            <span style={{ fontSize: 11, fontWeight: 800, background: C.cardAlt, color: C.accentD, borderRadius: 12, padding: "3px 10px" }}>{session.dailyRecords.length} يوم</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {[...session.dailyRecords].sort((x, y) => (x.date < y.date ? 1 : -1)).map(r => {
+              const st = calcDayStats(r);
+              const age = session.startDate ? Math.floor((new Date(r.date) - new Date(session.startDate)) / 86400000) : "-";
+              const open = openRec === r.id;
+              const dayName = new Date(r.date + "T00:00:00Z").toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+              const birdsAt = num(session.birdCount) - (session.dailyRecords || []).filter(x => x.date <= r.date).reduce((q, x) => q + calcDayStats(x).mortality, 0);
+              const g = feedPerBirdG(st.feed, birdsAt);
+              const pill = (bg, col, t) => <span style={{ background: bg, color: col, borderRadius: 10, padding: "2px 9px", fontSize: 11, fontWeight: 800 }}>{t}</span>;
+              return (
+                <div key={r.id} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, padding: "10px 12px", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+                  <div onClick={() => setOpenRec(open ? null : r.id)} style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
+                    <div style={{ width: 42, height: 42, borderRadius: "50%", background: open ? C.accent : C.cardAlt, color: open ? "#fff" : C.accentD, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 15, flexShrink: 0 }}>{age}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, fontWeight: 800 }}>{dayName}</div>
+                      <div style={{ display: "flex", gap: 6, marginTop: 4, flexWrap: "wrap" }}>
+                        {pill("rgba(180,55,43,.12)", C.red, `نافق ${st.mortality}`)}
+                        {!hideFeed && pill(C.cardAlt, C.accentD, `علف ${st.feed}`)}
+                        {!hideFeed && g !== null && pill(C.input, C.muted, fmtG(g))}
+                        {(r.medicines || []).length > 0 && pill(`rgba(${hexToRgb(C.purple)},.12)`, C.purple, `${r.medicines.length} 💊`)}
+                      </div>
+                    </div>
+                    <span style={{ color: C.muted, fontSize: 12 }}>{open ? "▲" : "▼"}</span>
+                  </div>
+                  {open && (
+                    <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 10, paddingTop: 10 }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, fontSize: 12 }}>
+                        <div style={{ background: C.input, borderRadius: 12, padding: "8px 10px" }}><div style={{ color: C.muted, fontSize: 11 }}>🌙 الليل</div>نافق {r.night.mortality || 0}{!hideFeed && ` · علف ${r.night.feed || 0}`}</div>
+                        <div style={{ background: C.input, borderRadius: 12, padding: "8px 10px" }}><div style={{ color: C.muted, fontSize: 11 }}>☀️ النهار</div>نافق {r.day.mortality || 0}{!hideFeed && ` · علف ${r.day.feed || 0}`}</div>
+                      </div>
+                      {(r.medicines || []).length > 0 && (
+                        <div style={{ marginTop: 8, fontSize: 12, color: C.purple, fontWeight: 700 }}>💊 {r.medicines.map(m => m.name + (m.hours ? ` (${m.hours} س)` : "")).join(" ، ")}</div>
+                      )}
+                      {canEdit && (
+                        <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+                          <button className="btn btn-n" style={{ flex: 1, justifyContent: "center" }} onClick={() => setEditRec({ ...r })}>✏️ تعديل</button>
+                          {isAdmin && <button className="btn" style={{ flex: 1, justifyContent: "center", background: "rgba(180,55,43,.08)", color: C.red, border: `1px solid ${C.red}` }} onClick={() => deleteRec(r.id)}>🗑️ حذف</button>}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -864,6 +910,7 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
   const [editW, setEditW] = useState(null);
   const [confirm, setConfirm] = useState(null);
   const [saved, setSaved] = useState(false);
+  const [showForm, setShowForm] = useState(false);
 
   const avg = form.sampleCount && form.totalWeight ? ((num(form.totalWeight) * 1000) / num(form.sampleCount)).toFixed(0) : "";
   const totalMort = (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).mortality, 0);
@@ -918,8 +965,27 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
         </div>
       )}
       {saved && <div className="alert alert-ok">✅ تم الحفظ</div>}
-      <div className="card">
-        <div className="card-t">⚖️ تسجيل الوزن بالعمر</div>
+      {session.weeklyWeights.length > 0 && (() => {
+        const lw = session.weeklyWeights[session.weeklyWeights.length - 1];
+        const la = ageOf(lw);
+        const ex = hasExpectedTable ? breedExpectedWeight(siteBreed, la, siteReceiveWeight) : null;
+        const dif = ex != null ? num(lw.avgWeight) - ex : null;
+        return (
+          <div style={{ background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, borderRadius: 20, padding: "12px 14px", color: "#fff", marginBottom: 10, boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.28)` }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
+              <div style={{ background: "rgba(255,255,255,.14)", borderRadius: 12, padding: "8px 10px" }}><div style={{ fontSize: 11, color: "#CFE8D6" }}>آخر وزن (يوم {la})</div><div style={{ fontSize: 20, fontWeight: 900 }}>{lw.avgWeight} جم</div></div>
+              <div style={{ background: "rgba(255,255,255,.14)", borderRadius: 12, padding: "8px 10px" }}><div style={{ fontSize: 11, color: "#CFE8D6" }}>المتوقع</div><div style={{ fontSize: 20, fontWeight: 900 }}>{ex != null ? `${ex.toFixed(0)} جم` : "-"}</div>{dif !== null && <div style={{ fontSize: 11, color: dif >= 0 ? "#BFF0CB" : "#FFB4AA" }}>{dif >= 0 ? "+" : ""}{dif.toFixed(0)} {dif >= 0 ? "فوق المتوقع" : "تحت المتوقع"}</div>}</div>
+            </div>
+          </div>
+        );
+      })()}
+      {canEdit && session.weeklyWeights.length > 0 && (
+        <div onClick={() => setShowForm(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "13px 14px", marginBottom: 12, cursor: "pointer", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+          <span style={{ fontSize: 13, fontWeight: 800 }}>⚖️ تسجيل وزن جديد</span>
+          <span style={{ fontSize: 12, fontWeight: 800, color: C.accent }}>{showForm ? "▲" : "+ إضافة"}</span>
+        </div>
+      )}
+      {(showForm || session.weeklyWeights.length === 0) && <div className="card" style={{ borderRadius: 20 }}>
         <div className="g4">
           <div className="fg"><label className="lbl">العمر (يوم)</label><input className="inp" type="number" placeholder="7" value={form.age} onChange={e => setForm(p => ({ ...p, age: e.target.value }))} /></div>
           <div className="fg"><label className="lbl">عدد العينة</label><input className="inp" type="number" placeholder="50" value={form.sampleCount} onChange={e => setForm(p => ({ ...p, sampleCount: e.target.value }))} /></div>
@@ -939,34 +1005,38 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
             )}
           </div>
         )}
-        {canEdit && <button className="btn btn-p btn-sm" style={{ marginTop: 10 }} onClick={save}>💾 حفظ</button>}
-      </div>
+        {canEdit && <button className="btn btn-p" style={{ marginTop: 12, width: "100%", justifyContent: "center", padding: "12px", borderRadius: 14 }} onClick={save}>💾 حفظ الوزن</button>}
+      </div>}
       {session.weeklyWeights.length > 0 && (
-        <div className="card">
-          <div className="card-t">📊 معامل التحويل حسب العمر</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>العمر</th><th>متوسط الوزن</th>{hasExpectedTable && <th>الوزن المتوقع</th>}<th>إجمالي العلف</th><th>FCR</th><th>ملاحظة</th>{canEdit && <th>إجراء</th>}</tr></thead>
-              <tbody>
-                {session.weeklyWeights.map(w => {
-                  const ageDays = ageOf(w);
-                  const tf = feedUpToAge(ageDays);
-                  const fcr = calcFCR(tf, num(w.avgWeight), remaining);
-                  const expected = hasExpectedTable ? breedExpectedWeight(siteBreed, ageDays, siteReceiveWeight) : null;
-                  return (
-                    <tr key={w.id}>
-                      <td>{ageDays} يوم</td>
-                      <td style={{ color: C.accent, fontWeight: 700 }}>{w.avgWeight} جم</td>
-                      {hasExpectedTable && <td>{expected != null ? <span style={{ color: num(w.avgWeight) >= expected ? C.green : C.red, fontWeight: 700 }}>{expected.toFixed(0)} جم</span> : "-"}</td>}
-                      <td>{tf.toFixed(0)} كجم</td>
-                      <td><span className="badge" style={{ background: num(fcr) < 2 ? `rgba(${hexToRgb(C.green)},.12)` : `rgba(${hexToRgb(C.red)},.12)`, color: num(fcr) < 2 ? C.green : C.red }}>{fcr}</span></td>
-                      <td style={{ fontSize: 11, color: C.muted }}>{w.note || "-"}</td>
-                      {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditW({ ...w })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => setConfirm({ msg: "هتمسح الوزن ده؟", fn: () => onUpdate({ ...session, weeklyWeights: session.weeklyWeights.filter(x => x.id !== w.id) }) })}>🗑️</button>}</div></td>}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 900, margin: "4px 4px 8px", color: C.accentD }}>📊 الأوزان ومعامل التحويل</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {[...session.weeklyWeights].sort((x, y) => ageOf(y) - ageOf(x)).map(w => {
+              const ageDays = ageOf(w);
+              const tf = feedUpToAge(ageDays);
+              const fcr = calcFCR(tf, num(w.avgWeight), remaining);
+              const expected = hasExpectedTable ? breedExpectedWeight(siteBreed, ageDays, siteReceiveWeight) : null;
+              const above = expected != null ? num(w.avgWeight) >= expected : null;
+              return (
+                <div key={w.id} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ width: 40, height: 40, borderRadius: "50%", background: C.cardAlt, color: C.accentD, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, flexShrink: 0 }}>{ageDays}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 14, fontWeight: 900 }}>{w.avgWeight} جم {above !== null && <span style={{ fontSize: 11, fontWeight: 700, color: above ? C.green : C.red }}>{above ? "أعلى من المتوقع" : "أقل من المتوقع"}</span>}</div>
+                      <div style={{ fontSize: 11, color: C.muted }}>{expected != null ? `المتوقع ${expected.toFixed(0)} جم · ` : ""}علف {tf.toFixed(0)} كجم</div>
+                    </div>
+                    <span className="badge" style={{ background: num(fcr) < 2 ? `rgba(${hexToRgb(C.green)},.12)` : `rgba(${hexToRgb(C.red)},.12)`, color: num(fcr) < 2 ? C.green : C.red, flexShrink: 0 }}>FCR {fcr}</span>
+                  </div>
+                  {w.note && <div style={{ fontSize: 11, color: C.muted, marginTop: 6 }}>📝 {w.note}</div>}
+                  {canEdit && (
+                    <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                      <button className="btn btn-n btn-xs" style={{ flex: 1, justifyContent: "center", padding: 7 }} onClick={() => setEditW({ ...w })}>✏️ تعديل</button>
+                      {isAdmin && <button className="btn btn-d btn-xs" style={{ flex: 1, justifyContent: "center", padding: 7 }} onClick={() => setConfirm({ msg: "هتمسح الوزن ده؟", fn: () => onUpdate({ ...session, weeklyWeights: session.weeklyWeights.filter(x => x.id !== w.id) }) })}>🗑️ حذف</button>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -1114,7 +1184,6 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
         />
       )}
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
-      {allMeds.length > 0 && <button className="btn btn-n btn-sm" style={{ marginBottom: 14 }} onClick={() => setShowReport(true)}>🖨️ طباعة تقرير الدواء</button>}
       {editEntry && (
         <div className="modal-bg">
           <div className="modal">
@@ -1140,64 +1209,62 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
         <div className="empty"><div className="ico">💊</div><p>لا توجد أدوية مسجلة</p></div>
       ) : (
         <>
-          <div className="card">
-            <div className="card-t">📊 ملخص الأدوية</div>
-            <div style={{ overflowX: "auto" }}>
-              <table className="tbl">
-                <thead><tr><th>الدواء</th><th>عدد الأيام</th><th>إجمالي الساعات</th><th>آخر استخدام</th></tr></thead>
-                <tbody>
-                  {Object.entries(summary).map(([key, info], i) => (
-                    <tr key={i}>
-                      <td>
-                        <strong>💊 {info.displayName}</strong>
-                        {info.variantCount > 1 && <div style={{ fontSize: 10, color: C.muted, marginTop: 2 }}>(جمعنا {info.variantCount} أشكال كتابة متشابهة لنفس الاسم)</div>}
-                      </td>
-                      <td><span className="badge by">{info.count} يوم</span></td>
-                      <td>{info.totalHours ? `${info.totalHours} ساعة` : "-"}</td>
-                      <td>{info.dates[info.dates.length - 1]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, color: "#fff", borderRadius: 20, padding: "12px 14px", boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.28)` }}>
+            <div style={{ display: "flex", gap: 18 }}>
+              <div><div style={{ fontSize: 11, color: "#CFE8D6" }}>أدوية مختلفة</div><div style={{ fontSize: 22, fontWeight: 900 }}>{Object.keys(summary).length}</div></div>
+              <div><div style={{ fontSize: 11, color: "#CFE8D6" }}>أيام علاج</div><div style={{ fontSize: 22, fontWeight: 900 }}>{new Set(allMeds.map(m => m.date)).size}</div></div>
             </div>
+            <div onClick={() => setShowReport(true)} style={{ background: "rgba(255,255,255,.18)", borderRadius: 12, padding: "9px 14px", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>🖨️ طباعة</div>
           </div>
 
-          <div className="card">
-            <div className="card-t">📅 سجل الأدوية يوم بيوم</div>
-            <div style={{ overflowX: "auto" }}>
-              <table className="tbl">
-                <thead><tr><th>التاريخ</th><th>العمر</th><th>الدواء</th><th>التركيز</th><th>عدد الساعات</th>{(onEditMed || onDeleteMed) && <th>إجراء</th>}</tr></thead>
-                <tbody>
-                  {Object.entries(allMeds.reduce((acc, m) => {
-                    (acc[m.date] = acc[m.date] || []).push(m);
-                    return acc;
-                  }, {})).sort((a, b) => a[0] > b[0] ? -1 : 1).flatMap(([date, meds]) =>
-                    meds.map((m, j) => (
-                      <tr key={m.id || `${date}-${j}`}>
-                        {j === 0 && <td rowSpan={meds.length}>{date}</td>}
-                        {j === 0 && <td rowSpan={meds.length}><span className="badge by">{meds[0].age} يوم</span></td>}
-                        <td style={{ color: "#7b2d8b", fontWeight: 700 }}>
-                          💊 {m.name}
-                          {m.mixId && meds.filter(x => x.mixId === m.mixId).length > 1 && (
-                            <div style={{ fontSize: 10, color: C.blue, fontWeight: 700 }}>🔗 على بعض مع: {meds.filter(x => x.mixId === m.mixId && x !== m).map(x => x.name).join(" + ")}</div>
-                          )}
-                        </td>
-                        <td>{m.conc || "-"}</td>
-                        <td>{m.hours ? `${m.hours} ساعة` : "-"}</td>
-                        {(onEditMed || onDeleteMed) && (
-                          <td>
-                            <div style={{ display: "flex", gap: 3 }}>
-                              {onEditMed && <button className="btn btn-n btn-xs" onClick={() => setEditEntry({ ...m })}>✏️</button>}
-                              {onDeleteMed && <button className="btn btn-d btn-xs" onClick={() => setConfirm({ msg: `هتمسح دواء "${m.name}" من يوم ${m.date}؟`, fn: () => onDeleteMed(m.recordId, m.id) })}>🗑️</button>}
-                            </div>
-                          </td>
-                        )}
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
+          <div style={{ fontSize: 13, fontWeight: 900, margin: "14px 4px 8px", color: C.accentD }}>ملخص الأدوية</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {Object.entries(summary).map(([key, info], i) => (
+              <div key={i} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+                <div style={{ width: 38, height: 38, borderRadius: 12, background: C.cardAlt, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 19, flexShrink: 0 }}>💊</div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 13, fontWeight: 800 }}>{info.displayName}</div>
+                  <div style={{ fontSize: 11, color: C.muted }}>آخر استخدام {info.dates[info.dates.length - 1]}</div>
+                  {info.variantCount > 1 && <div style={{ fontSize: 10, color: C.muted }}>(جمعنا {info.variantCount} أشكال كتابة متشابهة)</div>}
+                </div>
+                <div style={{ textAlign: "center", flexShrink: 0 }}>
+                  <div style={{ fontSize: 15, fontWeight: 900, color: C.accent }}>{info.count} يوم</div>
+                  <div style={{ fontSize: 11, color: C.muted }}>{info.totalHours ? `${info.totalHours} ساعة` : "-"}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ fontSize: 13, fontWeight: 900, margin: "14px 4px 8px", color: C.accentD }}>سجل يوم بيوم</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {Object.entries(allMeds.reduce((acc, m) => {
+              (acc[m.date] = acc[m.date] || []).push(m);
+              return acc;
+            }, {})).sort((a, b) => a[0] > b[0] ? -1 : 1).map(([date, meds]) => (
+              <div key={date} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: "50%", background: C.accent, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 14 }}>{meds[0].age}</div>
+                  <div style={{ fontSize: 13, fontWeight: 800 }}>{date}</div>
+                </div>
+                {meds.map((m, j) => (
+                  <div key={m.id || `${date}-${j}`} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.input, borderRadius: 12, padding: "8px 10px", marginTop: j ? 6 : 0, gap: 8 }}>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 12, fontWeight: 800 }}>
+                        {m.name}
+                        {m.mixId && meds.filter(x => x.mixId === m.mixId).length > 1 && <span style={{ fontSize: 10, background: C.cardAlt, color: C.accentD, borderRadius: 8, padding: "1px 7px", marginRight: 6 }}>🔗 نفس الخزان</span>}
+                      </div>
+                      <div style={{ fontSize: 11, color: C.muted }}>{m.conc || "-"} · {m.hours ? `${m.hours} ساعة` : "-"}</div>
+                    </div>
+                    {(onEditMed || onDeleteMed) && (
+                      <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
+                        {onEditMed && <button className="btn btn-n btn-xs" onClick={() => setEditEntry({ ...m })}>✏️</button>}
+                        {onDeleteMed && <button className="btn btn-d btn-xs" onClick={() => setConfirm({ msg: `هتمسح دواء "${m.name}" من يوم ${m.date}؟`, fn: () => onDeleteMed(m.recordId, m.id) })}>🗑️</button>}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </>
       )}
@@ -1211,29 +1278,32 @@ function DaySummaryTab({ session, hideFeed }) {
   const [date, setDate] = useState(today);
   const record = (session.dailyRecords || []).find(r => r.date === date);
   const age = session.startDate && date ? Math.floor((new Date(date) - new Date(session.startDate)) / 86400000) : "-";
+  const shiftDay = (n) => { const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); setDate(d.toISOString().split("T")[0]); };
+  const cardSh = { margin: 0, borderRadius: 20, boxShadow: `0 8px 20px rgba(${hexToRgb(C.accentD)},.15)` };
 
   return (
     <div>
-      <div className="fg" style={{ maxWidth: 200, marginBottom: 14 }}>
-        <label className="lbl">📅 التاريخ</label>
-        <input className="inp" type="date" value={date} onChange={e => setDate(e.target.value)} />
+      <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, padding: 8, marginBottom: 14, boxShadow: `0 4px 14px rgba(${hexToRgb(C.accentD)},.1)` }}>
+        <button onClick={() => shiftDay(-1)} aria-label="اليوم السابق" style={{ width: 44, height: 44, borderRadius: 14, border: "none", background: C.accent, color: "#fff", fontSize: 20, fontWeight: 900, cursor: "pointer", flexShrink: 0 }}>→</button>
+        <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
+          <input type="date" value={date} onChange={e => e.target.value && setDate(e.target.value)} style={{ width: "100%", border: "none", background: "transparent", textAlign: "center", fontFamily: "Cairo", fontSize: 15, fontWeight: 900, color: C.accentD, outline: "none" }} />
+          <div style={{ fontSize: 11, color: C.muted, fontWeight: 700 }}>عمر الدورة: {age} يوم</div>
+        </div>
+        <button onClick={() => shiftDay(1)} aria-label="اليوم التالي" style={{ width: 44, height: 44, borderRadius: 14, border: "none", background: C.accent, color: "#fff", fontSize: 20, fontWeight: 900, cursor: "pointer", flexShrink: 0 }}>←</button>
       </div>
       {!record ? (
         <div className="empty"><div className="ico">📭</div><p>لم يتم التسجيل في هذا اليوم</p></div>
       ) : (
         <>
-          <div style={{ marginBottom: 12 }}>
-            <span className="badge by" style={{ fontSize: 13, padding: "4px 14px" }}>عمر الدورة: {age} يوم</span>
-          </div>
           <div className="shift-wrap">
-            <div className="card" style={{ margin: 0 }}>
+            <div className="card" style={cardSh}>
               <div className="card-t night">🌙 شفت الليل</div>
               <div className="stats" style={{ marginBottom: 0 }}>
                 <div className="stat"><div className="sv cr">{record.night.mortality || 0}</div><div className="sl">نافق الليل</div></div>
                 {!hideFeed && <div className="stat"><div className="sv cy">{record.night.feed || 0} كجم</div><div className="sl">علف الليل</div></div>}
               </div>
             </div>
-            <div className="card" style={{ margin: 0 }}>
+            <div className="card" style={cardSh}>
               <div className="card-t day">☀️ شفت النهار</div>
               <div className="stats" style={{ marginBottom: 0 }}>
                 <div className="stat"><div className="sv cr">{record.day.mortality || 0}</div><div className="sl">نافق النهار</div></div>
@@ -1241,7 +1311,7 @@ function DaySummaryTab({ session, hideFeed }) {
               </div>
             </div>
           </div>
-          <div className="card" style={{ marginTop: 12 }}>
+          <div className="card" style={{ ...cardSh, marginTop: 14 }}>
             <div className="card-t">📊 إجمالي اليوم</div>
             <div className="stats" style={{ marginBottom: 0 }}>
               <div className="stat"><div className="sv cr">{num(record.night.mortality) + num(record.day.mortality)}</div><div className="sl">إجمالي النافق</div></div>
@@ -1285,35 +1355,36 @@ function FeedPerBirdTab({ session }) {
   const totalFeed = rows.reduce((x, r) => x + r.feed, 0);
   const birdsNow = rows.length ? rows[rows.length - 1].birds : num(session.birdCount);
   const cycleAvg = feedPerBirdG(totalFeed, birdsNow);
+  const todayRow = rows.length ? rows[rows.length - 1] : null;
   return (
-    <div className="card">
-      <div className="card-t">🐔 متوسط استهلاك العلف للطائر (يوم بيوم)</div>
-      <div className="stats" style={{ marginBottom: 12 }}>
-        <div className="stat"><div className="sv cy">{fmtG(cycleAvg)}</div><div className="sl">متوسط الدورة حتى اليوم (إجمالي العلف ÷ الطيور الحية)</div></div>
-        <div className="stat"><div className="sv cg">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
-        <div className="stat"><div className="sv cp">{birdsNow.toLocaleString()}</div><div className="sl">الطيور الحية</div></div>
+    <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 8 }}>
+        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}><div style={{ fontSize: 11, color: C.muted, fontWeight: 700 }}>حتى اليوم (إجمالي العلف ÷ الطيور الحية)</div><div style={{ fontSize: 20, fontWeight: 900, color: C.accentD }}>{fmtG(cycleAvg)}</div></div>
+        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}><div style={{ fontSize: 11, color: C.muted, fontWeight: 700 }}>آخر يوم مسجل</div><div style={{ fontSize: 20, fontWeight: 900, color: C.accentD }}>{todayRow ? fmtG(todayRow.g) : "-"}</div></div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "9px 14px", marginBottom: 12, fontSize: 12 }}>
+        <span style={{ color: C.muted }}>إجمالي العلف</span><strong>{totalFeed.toFixed(0)} كجم</strong>
+        <span style={{ color: C.muted }}>الطيور الحية</span><strong>{birdsNow.toLocaleString()}</strong>
       </div>
       {rows.length === 0 ? <div className="empty"><div className="ico">📭</div><p>لا توجد سجلات</p></div> : (
-        <div style={{ overflowX: "auto" }}>
-          <table className="tbl">
-            <thead><tr><th>التاريخ</th><th>العمر</th><th>علف اليوم</th><th>الطيور الحية</th><th>جم / طائر</th><th>الفرق عن أمس</th></tr></thead>
-            <tbody>
-              {rows.map((r, i) => {
-                const prev = i > 0 ? rows[i - 1].g : null;
-                const diff = r.g !== null && prev !== null ? r.g - prev : null;
-                return (
-                  <tr key={i}>
-                    <td>{r.date}</td>
-                    <td>{r.age} يوم</td>
-                    <td>{r.feed.toFixed(0)} كجم</td>
-                    <td>{r.birds.toLocaleString()}</td>
-                    <td><strong>{fmtG(r.g)}</strong></td>
-                    <td style={{ color: diff === null ? C.muted : diff >= 0 ? C.green : C.red, fontWeight: 700 }}>{diff === null ? "-" : `${diff >= 0 ? "+" : ""}${diff.toFixed(1)} جم`}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {[...rows].map((r, i) => {
+            const prev = i > 0 ? rows[i - 1].g : null;
+            const diff = r.g !== null && prev !== null ? r.g - prev : null;
+            return { r, diff };
+          }).reverse().map(({ r, diff }, k) => (
+            <div key={k} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+              <div style={{ width: 38, height: 38, borderRadius: "50%", background: C.cardAlt, color: C.accentD, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, flexShrink: 0 }}>{r.age}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 800 }}>{r.date}</div>
+                <div style={{ fontSize: 11, color: C.muted }}>علف {r.feed.toFixed(0)} · طيور {r.birds.toLocaleString()}</div>
+              </div>
+              <div style={{ textAlign: "center", flexShrink: 0 }}>
+                <div style={{ fontSize: 15, fontWeight: 900 }}>{fmtG(r.g)}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: diff === null ? C.muted : diff >= 0 ? C.red : C.green }}>{diff === null ? "-" : `${diff >= 0 ? "↑" : "↓"} ${Math.abs(diff).toFixed(1)} عن أمس`}</div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -1329,18 +1400,28 @@ function SummaryTab({ session }) {
   const lastW = (session.weeklyWeights || []).slice(-1)[0];
   const fcr = lastW ? calcFCR(totalFeed, num(lastW.avgWeight), remaining) : "-";
 
+  const tile = (bg, col, label, val, extra) => (
+    <div style={{ background: bg, borderRadius: 16, padding: "10px 12px", border: bg === C.card ? `1px solid ${C.border}` : "none", boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+      <div style={{ fontSize: 11, color: col, fontWeight: 700, opacity: bg === C.card ? 1 : .9 }}>{label}</div>
+      <div style={{ fontSize: 20, fontWeight: 900, color: col === C.muted ? C.text : col }}>{val}{extra}</div>
+    </div>
+  );
   return (
-    <div className="card">
-      <div className="card-t">📊 ملخص الدورة</div>
-      <div className="stats">
-        <div className="stat"><div className="sv cy">{age}</div><div className="sl">عمر الدورة (يوم)</div></div>
-        <div className="stat"><div className="sv cg">{remaining.toLocaleString()}</div><div className="sl">الطيور الحالية</div></div>
-        <div className="stat"><div className="sv cr">{totalMort.toLocaleString()}</div><div className="sl">إجمالي النافق</div></div>
-        <div className="stat"><div className="sv cr">{mortRate}%</div><div className="sl">نسبة النفق</div></div>
-        <div className="stat"><div className="sv cy">{totalFeed.toFixed(0)} كجم</div><div className="sl">إجمالي العلف</div></div>
-        <div className="stat"><div className="sv cp">{fcr}</div><div className="sl">FCR</div></div>
-        <div className="stat"><div className="sv cy">{fmtG(feedPerBirdG(totalFeed, remaining))}</div><div className="sl">متوسط استهلاك الطائر</div></div>
-        {lastW && <div className="stat"><div className="sv cg">{lastW.avgWeight} جم</div><div className="sl">آخر متوسط وزن</div></div>}
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, color: "#fff", borderRadius: 20, padding: "12px 14px", marginBottom: 10, boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.28)` }}>
+        <div><div style={{ fontSize: 11, color: "#CFE8D6" }}>عمر الدورة</div><div style={{ fontSize: 24, fontWeight: 900 }}>{age} يوم</div></div>
+        <div style={{ textAlign: "left" }}><div style={{ fontSize: 11, color: "#CFE8D6" }}>الطيور الحالية</div><div style={{ fontSize: 24, fontWeight: 900 }}>{remaining.toLocaleString()}</div></div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
+        {tile("rgba(180,55,43,.1)", C.red, "إجمالي النافق", totalMort.toLocaleString(), <span style={{ fontSize: 12 }}> · {mortRate}%</span>)}
+        {tile(C.cardAlt, C.accentD, "إجمالي العلف", `${totalFeed.toFixed(0)} كجم`)}
+        {tile(C.card, C.muted, "معامل التحويل FCR", fcr)}
+        {tile(C.card, C.muted, "متوسط استهلاك الطائر", fmtG(feedPerBirdG(totalFeed, remaining)))}
+        {lastW && tile(C.card, C.muted, "آخر متوسط وزن", `${lastW.avgWeight} جم`)}
+      </div>
+      <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "10px 14px", marginTop: 8, display: "flex", justifyContent: "space-between", fontSize: 12, boxShadow: `0 4px 12px rgba(${hexToRgb(C.accentD)},.08)` }}>
+        <span style={{ color: C.muted }}>طيور البداية</span><strong>{num(session.birdCount).toLocaleString()}</strong>
+        <span style={{ color: C.muted }}>الحالية</span><strong>{remaining.toLocaleString()}</strong>
       </div>
     </div>
   );
@@ -1413,7 +1494,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
     if (!itemTotals[key]) itemTotals[key] = { in: 0, out: 0, ret: 0 };
     itemTotals[key].ret += num(r.qty);
   });
-  const itemTotalsList = Object.entries(itemTotals).map(([name, v]) => ({ name, in: v.in, out: v.out, ret: v.ret, balance: v.in - v.out - v.ret }));
+  const itemTotalsList = Object.entries(itemTotals).filter(([name]) => name !== "علف (استهلاك يومي)").map(([name, v]) => ({ name, in: v.in, out: v.out, ret: v.ret, balance: v.in - v.out - v.ret }));
 
   return (
     <div>
@@ -1498,8 +1579,8 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
       {canEdit && (
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
-            <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: openForm === "received" ? C.green : "rgba(47,107,58,.12)", color: openForm === "received" ? "#fff" : C.green, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>⬇️ إضافة وارد</button>
-            <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: openForm === "returned" ? C.red : "rgba(156,51,39,.12)", color: openForm === "returned" ? "#fff" : C.red, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>↩️ مرتجع للمكتب</button>
+            <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: openForm === "received" ? C.green : "rgba(46,139,78,.12)", color: openForm === "received" ? "#fff" : C.green, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>⬇️ إضافة وارد</button>
+            <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: openForm === "returned" ? C.red : "rgba(180,55,43,.12)", color: openForm === "returned" ? "#fff" : C.red, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>↩️ مرتجع للمكتب</button>
           </div>
           {openForm === "received" && (
           <div className="card">
@@ -1562,9 +1643,9 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
 
       {allRows.length > 0 && (() => {
         const meta = {
-          received: { label: "وارد", icon: "⬇️", color: C.green, sign: "+", bg: "rgba(47,107,58,.12)" },
-          dispatched: { label: "صرف", icon: "⬆️", color: C.red, sign: "-", bg: "rgba(156,51,39,.12)" },
-          returned: { label: "مرتجع للمكتب", icon: "↩️", color: C.red, sign: "-", bg: "rgba(156,51,39,.12)" },
+          received: { label: "وارد", icon: "⬇️", color: C.green, sign: "+", bg: "rgba(46,139,78,.12)" },
+          dispatched: { label: "صرف", icon: "⬆️", color: C.red, sign: "-", bg: "rgba(180,55,43,.12)" },
+          returned: { label: "مرتجع للمكتب", icon: "↩️", color: C.red, sign: "-", bg: "rgba(180,55,43,.12)" },
         };
         const filters = [["all", "الكل"], ["received", "وارد"], ["dispatched", "صرف"], ["returned", "مرتجع"]];
         const rows = allRows.filter(r => logFilter === "all" || r._type === logFilter).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
@@ -1625,6 +1706,8 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
   const [saved, setSaved] = useState("");
   const [showReport, setShowReport] = useState(false);
   const [search, setSearch] = useState("");
+  const [openForm, setOpenForm] = useState(null);
+  const [showAllItems, setShowAllItems] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedRec, setSelectedRec] = useState(null);
 
@@ -1698,7 +1781,7 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
 
   const filteredTotals = itemTotalsList.filter(it => !search || it.name.toLowerCase().includes(search.toLowerCase()));
   const allRows = [...receivedList.map(r => ({ ...r, _type: "received" })), ...returnedList.map(r => ({ ...r, _type: "returned" }))];
-  const filteredRows = allRows.filter(r => !search || (r.name || "").toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.date === b.date ? String(a.invoiceId || "").localeCompare(String(b.invoiceId || "")) : (a.date > b.date ? 1 : -1));
+  const filteredRows = allRows.filter(r => (!search || (r.name || "").toLowerCase().includes(search.toLowerCase())) && (!selectedItem || r.name === selectedItem)).sort((a, b) => a.date === b.date ? String(a.invoiceId || "").localeCompare(String(b.invoiceId || "")) : (a.date > b.date ? 1 : -1));
 
   return (
     <div>
@@ -1752,7 +1835,18 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
       {saved === "received" && <div className="alert alert-ok">✅ تم إضافة الوارد</div>}
       {saved === "returned" && <div className="alert alert-ok">✅ تم تسجيل المرتجع للمكتب</div>}
 
+      <div className="fg" style={{ marginBottom: 10 }}>
+        <input className="inp" placeholder="🔍 ابحث عن دواء..." value={search} onChange={e => setSearch(e.target.value)} />
+      </div>
+
       {canEdit && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
+          <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: openForm === "received" ? C.green : "rgba(46,139,78,.12)", color: openForm === "received" ? "#fff" : C.green, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>⬇️ إضافة فاتورة وارد</button>
+          <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: openForm === "returned" ? C.red : "rgba(180,55,43,.12)", color: openForm === "returned" ? "#fff" : C.red, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>↩️ مرتجع للمكتب</button>
+        </div>
+      )}
+
+      {canEdit && openForm === "received" && (
         <div className="card">
           <div className="card-t">📥 إضافة وارد دواء (فاتورة)</div>
           <div className="fg" style={{ marginBottom: 10, maxWidth: 220 }}><label className="lbl">تاريخ الفاتورة</label><input className="inp" type="date" value={form.date} onChange={e => setForm(p => ({ ...p, date: e.target.value }))} /></div>
@@ -1772,7 +1866,7 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
         </div>
       )}
 
-      {canEdit && (
+      {canEdit && openForm === "returned" && (
         <div className="card">
           <div className="card-t">↩️ مرتجع للمكتب (فاتورة)</div>
           <div className="fg" style={{ marginBottom: 10, maxWidth: 220 }}><label className="lbl">التاريخ</label><input className="inp" type="date" value={retForm.date} onChange={e => setRetForm(p => ({ ...p, date: e.target.value }))} /></div>
@@ -1793,28 +1887,44 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
       )}
 
       <div className="card">
-        <div className="card-t">🧮 إجمالي الأصناف</div>
-        <div className="fg" style={{ maxWidth: 280, marginBottom: 12 }}>
-          <label className="lbl">🔍 بحث عن صنف</label>
-          <input className="inp" placeholder="اكتب اسم الدواء..." value={search} onChange={e => setSearch(e.target.value)} />
-        </div>
-        {filteredTotals.length === 0 ? (
-          <div className="empty"><div className="ico">💊</div><p>{search ? "لا توجد نتائج مطابقة" : "لا توجد أدوية في المخزن"}</p></div>
-        ) : (
-          <table className="tbl">
-            <thead><tr><th>الدواء</th><th>إجمالي الوارد</th><th>مرتجع للمكتب</th><th>الرصيد</th><th>الوحدة</th></tr></thead>
-            <tbody>
-              {filteredTotals.map((it, i) => {
+        {(() => {
+          // الأقل رصيدًا أولًا؛ مع البحث بنعرض كل المطابق، وبدون بحث بنعرض أول 5 والباقي تحت "عرض الكل"
+          const sorted = filteredTotals.slice().sort((a, b) => num(a.total) - num(b.total));
+          const visible = search || showAllItems ? sorted : sorted.slice(0, 5);
+          const hidden = sorted.length - visible.length;
+          const statusColor = (it) => {
+            const bal = num(it.total), inn = num(it.in);
+            if (bal <= 0) return C.red;
+            if (inn > 0 && bal / inn < 0.2) return C.orange || "#B8741A";
+            return C.green;
+          };
+          return (
+            <>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                <div className="card-t" style={{ margin: 0 }}>🧮 إجمالي الأصناف</div>
+                <span style={{ fontSize: 11, color: C.muted }}>{filteredTotals.length} صنف</span>
+              </div>
+              {selectedItem && <div style={{ fontSize: 11, color: C.accent, marginBottom: 6 }}>الفواتير معروضة لـ "{selectedItem}" فقط — اضغط عليه تاني لإلغاء التحديد</div>}
+              {sorted.length === 0 ? (
+                <div className="empty"><div className="ico">💊</div><p>{search ? "لا توجد نتائج مطابقة" : "لا توجد أدوية في المخزن"}</p></div>
+              ) : visible.map((it, i) => {
                 const isSel = selectedItem === it.name;
+                const col = statusColor(it);
                 return (
-                  <tr key={i} onClick={() => setSelectedItem(isSel ? null : it.name)} style={{ cursor: "pointer", background: isSel ? `rgba(${hexToRgb(C.accent)},.2)` : undefined, outline: isSel ? `2px solid ${C.accent}` : "none", outlineOffset: -2, transition: "background .15s" }}>
-                    <td style={{ fontWeight: 700 }}>💊 {it.name}</td><td style={{ color: C.green }}>+{it.in}</td><td style={{ color: C.red }}>-{it.ret}</td><td><span className="badge by">{it.total}</span></td><td>{it.unit}</td>
-                  </tr>
+                  <div key={it.name} onClick={() => setSelectedItem(isSel ? null : it.name)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 4px", borderTop: `1px solid ${C.border}`, cursor: "pointer", background: isSel ? `rgba(${hexToRgb(C.accent)},.15)` : undefined, outline: isSel ? `2px solid ${C.accent}` : "none", borderRadius: isSel ? 6 : 0 }}>
+                    <span style={{ width: 9, height: 9, borderRadius: "50%", background: col, flex: "0 0 auto" }} />
+                    <span style={{ flex: 1, fontSize: 13, fontWeight: 700, minWidth: 0, wordBreak: "break-word" }}>{it.name}</span>
+                    <span style={{ fontSize: 11, color: C.muted, flex: "0 0 auto" }}>وارد {it.in}</span>
+                    <span style={{ minWidth: 64, textAlign: "left", fontSize: 13, fontWeight: 800, color: col, flex: "0 0 auto" }}>{it.total} {it.unit}</span>
+                  </div>
                 );
               })}
-            </tbody>
-          </table>
-        )}
+              {!search && sorted.length > 5 && (
+                <button className="btn btn-n btn-sm" style={{ width: "100%", marginTop: 8 }} onClick={() => setShowAllItems(v => !v)}>{showAllItems ? "عرض أقل" : `عرض الكل (${hidden} صنف إضافي)`}</button>
+              )}
+            </>
+          );
+        })()}
       </div>
 
       {filteredRows.length > 0 && (() => {
@@ -2293,17 +2403,29 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
       {confirmAct && <Confirm msg={confirmAct.msg} onOk={() => { confirmAct.fn(); setConfirmAct(null); }} onCancel={() => setConfirmAct(null)} />}
       {showReport && <PrintReport session={session} siteName={siteName} barnName={barnName} currentUser={currentUser} onClose={() => setShowReport(false)} siteBreed={siteData.breed} siteReceiveWeight={siteData.receiveWeight} />}
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-        <button className="btn btn-back btn-sm" onClick={onBack}>← رجوع</button>
-        <div className="pg-title" style={{ margin: 0 }}>🐔 {barnName}</div>
-        <div className="pg-sub" style={{ margin: "0 0 0 4px" }}>{siteName}</div>
-      </div>
-
-      <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
-        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 7, padding: "5px 12px", fontSize: 11 }}>📅 <strong style={{ color: C.accent }}>{session.startDate}</strong></div>
-        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 7, padding: "5px 12px", fontSize: 11 }}>🐔 <strong style={{ color: C.green }}>{num(session.birdCount).toLocaleString()}</strong></div>
-        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 7, padding: "5px 12px", fontSize: 11 }}>📆 <strong style={{ color: C.accent }}>{calcAge(session.startDate)} يوم</strong></div>
-        <div style={{ marginRight: "auto", display: "flex", gap: 5 }}>
+      <div style={{ background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, borderRadius: 22, padding: 14, marginBottom: 12, color: "#fff", boxShadow: `0 8px 20px rgba(${hexToRgb(C.accentD)},.3)` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div onClick={onBack} style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,.18)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, cursor: "pointer", flexShrink: 0 }}>→</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 18, fontWeight: 900 }}>🐔 {barnName}</div>
+            <div style={{ fontSize: 11, color: "#CFE8D6", fontWeight: 600 }}>{siteName}</div>
+          </div>
+          <div style={{ background: "rgba(255,255,255,.18)", borderRadius: 14, padding: "5px 12px", textAlign: "center" }}>
+            <div style={{ fontSize: 19, fontWeight: 900, lineHeight: 1.1 }}>{calcAge(session.startDate)}</div>
+            <div style={{ fontSize: 10, color: "#CFE8D6" }}>يوم</div>
+          </div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginTop: 12 }}>
+          <div style={{ background: "rgba(255,255,255,.14)", borderRadius: 12, padding: "7px 10px" }}>
+            <div style={{ fontSize: 10, color: "#CFE8D6" }}>📅 تاريخ البداية</div>
+            <div style={{ fontSize: 13, fontWeight: 800 }}>{session.startDate}</div>
+          </div>
+          <div style={{ background: "rgba(255,255,255,.14)", borderRadius: 12, padding: "7px 10px" }}>
+            <div style={{ fontSize: 10, color: "#CFE8D6" }}>🐔 عدد الطيور</div>
+            <div style={{ fontSize: 13, fontWeight: 800 }}>{num(session.birdCount).toLocaleString()}</div>
+          </div>
+        </div>
+        <div className="barn-actions" style={{ display: "flex", gap: 6, marginTop: 12, flexWrap: "wrap" }}>
           <button className="btn btn-n btn-sm" onClick={() => setShowReport(true)}>🖨️ تقرير</button>
           {isAdmin && <button className="btn btn-w btn-sm" onClick={() => setConfirmAct({ msg: "هل تريد أرشفة الدورة؟ سيتم أرشفة ملخص وتفاصيل الدورة كاملة مع بيانات كل المخازن خلال فترتها.", fn: () => {
             const d = JSON.parse(JSON.stringify(data));
@@ -3300,6 +3422,7 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
   const [confirm, setConfirm] = useState(null);
   const [saved, setSaved] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [openForm, setOpenForm] = useState(false);
 
   const totalIn = (gasStore.received || []).reduce((s, r) => s + num(r.qty), 0);
 
@@ -3382,11 +3505,37 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
 
       {saved && <div className="alert alert-ok">✅ تم</div>}
 
-      <div className="stats">
-        <div className="stat"><div className="sv cg">{totalIn.toFixed(0)} لتر</div><div className="sl">إجمالي الرصيد الحالي</div></div>
-      </div>
+      {(() => {
+        const sortedRows = rows.slice().sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
+        const lastDate = sortedRows[0]?.date;
+        const avg = rows.length ? totalIn / rows.length : 0;
+        const months = [];
+        sortedRows.forEach(r => {
+          const m = (r.date || "").slice(0, 7);
+          let g = months[months.length - 1];
+          if (!g || g.m !== m) { g = { m, total: 0, rows: [] }; months.push(g); }
+          g.rows.push(r); g.total += num(r.qty);
+        });
+        return (
+          <>
+            <div className="card">
+              <div style={{ fontSize: 12, color: C.muted }}>إجمالي الجاز الواصل</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 6, margin: "2px 0 12px" }}>
+                <span style={{ fontSize: 32, fontWeight: 800, color: C.accent }}>{totalIn.toLocaleString()}</span>
+                <span style={{ fontSize: 13, color: C.muted }}>لتر</span>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, textAlign: "center" }}>
+                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 15, fontWeight: 800 }}>{rows.length}</div><div style={{ fontSize: 11, color: C.muted }}>عدد الشحنات</div></div>
+                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 15, fontWeight: 800 }}>{Math.round(avg).toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>متوسط الشحنة</div></div>
+                <div style={{ background: C.cardAlt, borderRadius: 8, padding: "8px 4px" }}><div style={{ fontSize: 13, fontWeight: 800 }}>{lastDate || "-"}</div><div style={{ fontSize: 11, color: C.muted }}>آخر شحنة</div></div>
+              </div>
+            </div>
 
-      {canEdit && (
+            {canEdit && (
+              <button onClick={() => setOpenForm(v => !v)} style={{ width: "100%", background: openForm ? C.accent : "rgba(30,107,58,.14)", color: openForm ? "#fff" : C.accent, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer", marginBottom: 12 }}>{openForm ? "إغلاق" : "+ إضافة وارد جاز"}</button>
+            )}
+
+            {canEdit && openForm && (
         <div className="card">
           <div className="card-t">📥 إضافة وارد جاز</div>
           <div className="g3">
@@ -3396,28 +3545,35 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
           </div>
           <button className="btn btn-s btn-sm" style={{ marginTop: 10 }} onClick={addRec}>+ إضافة</button>
         </div>
-      )}
+            )}
 
-      {rows.length > 0 && (
-        <div className="card">
-          <div className="card-t">📋 سجل وارد الجاز</div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>التاريخ</th><th>الكمية (لتر)</th><th>ملاحظات</th>{canEdit && <th>إجراء</th>}</tr></thead>
-              <tbody>
-                {rows.map(r => (
-                  <tr key={r.id}>
-                    <td>{r.date}</td>
-                    <td style={{ color: C.green, fontWeight: 700 }}>+{r.qty}</td>
-                    <td>{r.notes || "-"}</td>
-                    {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r.id)}>🗑️</button>}</div></td>}
-                  </tr>
+            {sortedRows.length > 0 && (
+              <div className="card">
+                <div className="card-t">📋 سجل وارد الجاز</div>
+                {months.map(g => (
+                  <div key={g.m}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: C.muted, fontWeight: 700, padding: "8px 2px 4px", borderBottom: `1px solid ${C.border}` }}><span>{g.m}</span><span>{g.total.toLocaleString()} لتر</span></div>
+                    {g.rows.map(r => (
+                      <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 2px", borderBottom: `1px solid ${C.border}` }}>
+                        <div style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(30,107,58,.14)", display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", fontSize: 16 }}>🔥</div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: 14, fontWeight: 700 }}>{r.date}</div>
+                          {r.notes && <div style={{ fontSize: 12, color: C.muted, wordBreak: "break-word" }}>{r.notes}</div>}
+                        </div>
+                        <div style={{ textAlign: "center", flex: "0 0 auto" }}>
+                          <div style={{ fontSize: 15, fontWeight: 800, color: C.green }}>+{num(r.qty).toLocaleString()}</div>
+                          <div style={{ fontSize: 11, color: C.muted }}>لتر</div>
+                        </div>
+                        {canEdit && <div style={{ display: "flex", gap: 3, flex: "0 0 auto" }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteEntry(r.id)}>🗑️</button>}</div>}
+                      </div>
+                    ))}
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+              </div>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }
@@ -3436,6 +3592,7 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
   const canEdit = !!onUpdate;
   const site = SITES.find(s => s.id === siteId);
   const allInjections = data?.sites?.[siteId]?.injections || [];
+  const [openForm, setOpenForm] = useState(false);
   const [cat, setCat] = useState("antibiotic"); // antibiotic = حقن مضاد حيوي | vaccine = تحصينات
   const VACCINE_TYPES = ["في الماء", "قطرة عين", "رش", "حقن"];
   const injections = allInjections.filter(r => (r.category || "antibiotic") === cat);
@@ -3560,15 +3717,20 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
         <div className="pg-title" style={{ margin: 0 }}>💉 حقن وتقطير {site.name}</div>
         {rows.length > 0 && <button className="btn btn-n btn-sm" style={{ marginRight: "auto" }} onClick={() => setShowReport(true)}>🖨️ طباعة تقرير</button>}
       </div>
-      <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
-        <button className={`btn btn-sm ${cat === "antibiotic" ? "btn-p" : "btn-n"}`} onClick={() => switchCat("antibiotic")}>💊 حقن مضاد حيوي</button>
-        <button className={`btn btn-sm ${cat === "vaccine" ? "btn-p" : "btn-n"}`} onClick={() => switchCat("vaccine")}>💉 تحصينات</button>
+      <div style={{ display: "flex", background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 10, padding: 3, marginBottom: 10 }}>
+        {[["antibiotic", "💊 حقن مضاد حيوي"], ["vaccine", "💉 تحصينات"]].map(([k, l]) => (
+          <button key={k} onClick={() => switchCat(k)} style={{ flex: 1, border: "none", borderRadius: 8, padding: "8px 0", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer", background: cat === k ? C.accent : "transparent", color: cat === k ? "#fff" : C.muted }}>{l}</button>
+        ))}
       </div>
       <div className="pg-sub">سجل مستقل — غير مرتبط بمخزن الدواء</div>
 
       {saved && <div className="alert alert-ok">✅ تم الحفظ</div>}
 
       {canEdit && (
+        <button onClick={() => setOpenForm(v => !v)} style={{ width: "100%", background: openForm ? C.accent : `rgba(${hexToRgb(C.accent)},.14)`, color: openForm ? "#fff" : C.accent, border: "none", borderRadius: 10, padding: "11px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer", marginBottom: 12 }}>{openForm ? "إغلاق" : `+ تسجيل ${cat === "antibiotic" ? "حقن" : "تحصين"} جديد`}</button>
+      )}
+
+      {canEdit && openForm && (
         <div className="card">
           <div className="card-t">➕ تسجيل جديد</div>
           <div className="g2" style={{ marginBottom: 10 }}>
@@ -3607,28 +3769,23 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
             <label className="lbl">🔍 بحث عن دواء</label>
             <input className="inp" placeholder="اكتب اسم الدواء..." value={search} onChange={e => setSearch(e.target.value)} />
           </div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="tbl">
-              <thead><tr><th>التاريخ</th><th>النوع</th><th>الأدوية</th>{canEdit && <th>إجراء</th>}</tr></thead>
-              <tbody>
-                {rows.map(r => (
-                  <tr key={r.id}>
-                    <td>{r.date}</td>
-                    <td><span className="badge" style={{ background: `rgba(${hexToRgb(C.blue)},.12)`, color: C.blue }}>{r.type}</span></td>
-                    <td style={{ fontWeight: 700 }}>
-                      {getMeds(r).map((m, i) => (
-                        <div key={i} style={{ marginBottom: 3 }}>
-                          💊 {m.name}{m.qty ? ` — ${m.qty}` : ""}
-                          {m.notes && <span style={{ fontWeight: 400, color: C.muted, fontSize: 11 }}> ({m.notes})</span>}
-                        </div>
-                      ))}
-                    </td>
-                    {canEdit && <td><div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteRec(r.id)}>🗑️</button>}</div></td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {rows.map(r => (
+            <div key={r.id} style={{ border: `1px solid ${C.border}`, borderRight: `4px solid ${C.blue}`, borderRadius: 10, padding: 10, marginBottom: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <strong style={{ fontSize: 14 }}>📅 {r.date}</strong>
+                  <span className="badge" style={{ background: `rgba(${hexToRgb(C.blue)},.12)`, color: C.blue }}>{r.type}</span>
+                </div>
+                {canEdit && <div style={{ display: "flex", gap: 3 }}><button className="btn btn-n btn-xs" onClick={() => setEditRec({ ...r })}>✏️</button>{isAdmin && <button className="btn btn-d btn-xs" onClick={() => deleteRec(r.id)}>🗑️</button>}</div>}
+              </div>
+              {getMeds(r).map((m, i) => (
+                <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 13, padding: "5px 0", borderTop: `1px solid ${C.border}` }}>
+                  <span>💊 {m.name}{m.notes && <span style={{ color: C.muted, fontSize: 11 }}> ({m.notes})</span>}</span>
+                  <span style={{ fontWeight: 800 }}>{m.qty || "-"}</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -3732,22 +3889,76 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         <div className="pg-title" style={{ margin: 0 }}>📊 تقارير {site.name}</div>
         <button className="btn btn-n btn-sm" style={{ marginRight: "auto" }} onClick={() => setShowReport(true)}>🖨️ طباعة</button>
       </div>
-      <div className="stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}>
-        <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteAge} يوم</div><div className="sl">🐥 عمر الموقع</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.accentD, fontSize: 16 }}>{todayStr}</div><div className="sl">📅 التاريخ</div></div>
-        <div className="stat"><div className="sv cy">{totalBirdsStart.toLocaleString()}</div><div className="sl">🐣 عدد الطيور في البداية</div></div>
-        <div className="stat"><div className="sv cg">{totalBirdsNow.toLocaleString()}</div><div className="sl">🐔 عدد الطيور الحالية</div></div>
-        <div className="stat"><div className="sv cr">{totalMortAll.toLocaleString()}</div><div className="sl">💀 إجمالي النافق</div></div>
-        <div className="stat"><div className="sv cr">{mortRateAll}%</div><div className="sl">📉 نسبة النافق</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.purple }}>{siteFCR}</div><div className="sl">⚖️ معامل التحويل للموقع ككل</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.purple }}>{siteAvgWeight}{siteAvgWeight !== "-" ? " جم" : ""}</div><div className="sl">⚖️ متوسط وزن الموقع ككل</div></div>
-        <div className="stat"><div className="sv cy">{totalFeedIn.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف الواصل</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.accent }}>{totalFeedConsumed.toFixed(0)} كجم</div><div className="sl">🌾 إجمالي العلف المستهلك</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.accent }}>{fmtG(siteFeedPerBird)}</div><div className="sl">🐔 متوسط استهلاك الطائر حتى اليوم</div></div>
-        <div className="stat"><div className="sv" style={{ color: C.orange }}>{totalGasIn.toFixed(0)} لتر</div><div className="sl">🔥 إجمالي الجاز الواصل</div></div>
-        {siteData.breed && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteData.breed}</div><div className="sl">🧬 السلالة</div></div>}
-        {siteData.receiveWeight && <div className="stat"><div className="sv" style={{ color: C.accentD }}>{siteData.receiveWeight} جم</div><div className="sl">⚖️ وزن الاستلام</div></div>}
-      </div>
+      {(() => {
+        const livePct = totalBirdsStart > 0 ? Math.max(0, Math.min(100, (totalBirdsNow / totalBirdsStart) * 100)) : 0;
+        const circ = 2 * Math.PI * 46;
+        const expectedW = breedExpectedWeight(siteData.breed, siteAge, siteData.receiveWeight);
+        const active = barnStats.filter(x => x.hasSession);
+        const maxMort = Math.max(0.0001, ...active.map(x => (x.birdsStart ? (x.mortality / x.birdsStart) * 100 : 0)));
+        const maxW = Math.max(1, ...active.map(x => num(x.lastWeight)));
+        const tile = (icon, bg, fg, val, label) => (
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 12, display: "flex", gap: 10, alignItems: "center", boxShadow: "0 2px 8px rgba(60,40,10,.08)" }}>
+            <div style={{ width: 36, height: 36, borderRadius: "50%", background: bg, color: fg, display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", fontSize: 18 }}>{icon}</div>
+            <div style={{ minWidth: 0 }}><div style={{ fontSize: 17, fontWeight: 800, color: C.text }}>{val}</div><div style={{ fontSize: 11, color: C.muted }}>{label}</div></div>
+          </div>
+        );
+        return (
+          <>
+            <div style={{ background: C.accentD, color: "#fff", borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: "0 4px 14px rgba(60,40,10,.25)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <div style={{ fontSize: 15, fontWeight: 800 }}>{site.name}</div>
+                <div style={{ fontSize: 12, opacity: .8 }}>{todayStr}</div>
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
+                <span style={{ background: "rgba(255,255,255,.18)", borderRadius: 14, padding: "3px 10px", fontSize: 12 }}>🐥 عمر {siteAge} يوم</span>
+                {siteData.breed && <span style={{ background: "rgba(255,255,255,.18)", borderRadius: 14, padding: "3px 10px", fontSize: 12 }}>🧬 {siteData.breed}</span>}
+                {siteData.receiveWeight && <span style={{ background: "rgba(255,255,255,.18)", borderRadius: 14, padding: "3px 10px", fontSize: 12 }}>⚖️ استلام {siteData.receiveWeight} جم</span>}
+              </div>
+            </div>
+
+            <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: 14, marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, boxShadow: "0 6px 18px rgba(60,40,10,.14)" }}>
+              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 17, fontWeight: 800 }}>{totalBirdsStart.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>🐣 البداية</div></div>
+              <svg width="118" height="118" viewBox="0 0 112 112" role="img" aria-label={`الطيور الحية ${livePct.toFixed(1)}%`} style={{ flex: "0 0 auto" }}>
+                <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(180,55,43,.2)" strokeWidth="11" />
+                <circle cx="56" cy="56" r="46" fill="none" stroke={C.green} strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(livePct / 100) * circ} ${circ}`} transform="rotate(-90 56 56)" />
+                <text x="56" y="54" textAnchor="middle" fontSize="19" fontWeight="800" fill={C.text}>{totalBirdsNow.toLocaleString()}</text>
+                <text x="56" y="71" textAnchor="middle" fontSize="11" fill={C.muted}>🐔 الحالية</text>
+              </svg>
+              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 17, fontWeight: 800, color: C.red }}>{totalMortAll.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>💀 النافق ({mortRateAll}%)</div></div>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
+              {tile("⚖️", "rgba(46,139,78,.14)", C.green, `${siteAvgWeight}${siteAvgWeight !== "-" ? " جم" : ""}`, expectedW ? `متوسط الوزن • المتوقع ${Math.round(expectedW)}` : "متوسط الوزن")}
+              {tile("📈", `rgba(${hexToRgb(C.accent)},.14)`, C.accent, siteFCR, "معامل التحويل")}
+              {tile("🌾", "rgba(30,107,58,.14)", C.accentD, `${totalFeedConsumed.toFixed(0)} كجم`, "علف مستهلك")}
+              {tile("🐔", "rgba(30,107,58,.14)", C.accentD, fmtG(siteFeedPerBird), "متوسط استهلاك الطائر حتى اليوم")}
+              {tile("📦", "rgba(42,95,101,.14)", C.blue, `${totalFeedIn.toFixed(0)} كجم`, "علف واصل")}
+              {tile("🔥", "rgba(180,100,30,.14)", C.orange, `${totalGasIn.toFixed(0)} لتر`, "جاز واصل")}
+            </div>
+
+            {active.length > 1 && (
+              <div className="card" style={{ boxShadow: "0 2px 8px rgba(60,40,10,.08)" }}>
+                <div className="card-t">📊 مقارنة العنابر</div>
+                <div style={{ fontSize: 11, color: C.muted, marginBottom: 4 }}>نسبة النافق</div>
+                {active.map(x => { const v = x.birdsStart ? (x.mortality / x.birdsStart) * 100 : 0; return (
+                  <div key={x.barn} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                    <span style={{ width: 56, fontSize: 12, fontWeight: 700 }}>{x.barn}</span>
+                    <div style={{ flex: 1, height: 8, background: C.cardAlt, borderRadius: 4 }}><div style={{ width: `${(v / maxMort) * 100}%`, height: "100%", background: C.red, borderRadius: 4 }} /></div>
+                    <span style={{ width: 50, fontSize: 12, fontWeight: 800, textAlign: "left" }}>{v.toFixed(1)}%</span>
+                  </div>); })}
+                <div style={{ fontSize: 11, color: C.muted, margin: "10px 0 4px" }}>متوسط الوزن (جم)</div>
+                {active.map(x => (
+                  <div key={x.barn} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                    <span style={{ width: 56, fontSize: 12, fontWeight: 700 }}>{x.barn}</span>
+                    <div style={{ flex: 1, height: 8, background: C.cardAlt, borderRadius: 4 }}><div style={{ width: `${(num(x.lastWeight) / maxW) * 100}%`, height: "100%", background: C.green, borderRadius: 4 }} /></div>
+                    <span style={{ width: 50, fontSize: 12, fontWeight: 800, textAlign: "left" }}>{x.lastWeight ? Math.round(x.lastWeight) : "-"}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        );
+      })()}
 
       <div className="card" style={{ marginTop: 16 }}>
         <div className="card-t">🐔 تفاصيل العنابر</div>
@@ -3804,6 +4015,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
   const [confirm, setConfirm] = useState(null);
   const [showReport, setShowReport] = useState(false);
   const [showReportsPage, setShowReportsPage] = useState(false);
+  const [showManage, setShowManage] = useState(false);
   const activeBarns = site.barns.filter(b => siteData?.sessions?.[b]);
   const totalBirdsNow = activeBarns.reduce((sum, b) => {
     const ses = siteData.sessions[b];
@@ -3820,15 +4032,31 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {showReport && <SiteReport siteId={siteId} data={data} currentUser={currentUser} onClose={() => setShowReport(false)} />}
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, background: C.card, border: `1px solid ${C.border}`, borderRadius: 11, padding: "9px 12px", marginBottom: 14 }}>
-        <button className="btn btn-back btn-xs" onClick={onBack}>← رجوع</button>
-        <div style={{ fontSize: 14, fontWeight: 900, display: "flex", alignItems: "center", gap: 6 }}>{site.name} 🏚️</div>
+      <div style={{ background: `linear-gradient(135deg, ${C.accentD}, ${C.accent})`, borderRadius: 20, padding: "12px 14px", color: "#fff", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, boxShadow: `0 6px 16px rgba(${hexToRgb(C.accentD)},.3)` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div onClick={onBack} style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,.18)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, cursor: "pointer" }}>→</div>
+          <div>
+            <div style={{ fontSize: 16, fontWeight: 900 }}>{site.name}</div>
+            <div style={{ fontSize: 11, color: "#CFE8D6", fontWeight: 600 }}>{siteData.breed ? `${siteData.breed}` : "السلالة غير محددة"}{siteData.receiveWeight ? ` · استلام ${siteData.receiveWeight} جم` : ""}</div>
+          </div>
+        </div>
+        {(onArchiveSite || onDeleteSite) && (
+          <div onClick={() => setShowManage(v => !v)} style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,.18)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, cursor: "pointer", fontWeight: 900 }}>⋯</div>
+        )}
       </div>
 
+      {showManage && (onArchiveSite || onDeleteSite) && (
+        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: 10, marginBottom: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button onClick={() => { setShowManage(false); setShowReport(true); }} style={{ flex: "1 1 120px", background: C.accent, color: "#fff", border: "none", borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>🖨️ طباعة تقرير سريع</button>
+          {onArchiveSite && activeBarns.length > 0 && <button onClick={() => { setShowManage(false); setConfirm({ msg: `هيتم أرشفة كل العنابر النشطة في "${site.name}" (${activeBarns.length} عنبر) دفعة واحدة، مع أرشفة مخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير وتقرير الموقع خلال فترة كل دورة. الدورات هتتقفل ومتقدرش تسجل عليها تاني. متابعة؟`, fn: () => onArchiveSite(siteId) }); }} style={{ flex: "1 1 120px", background: C.purple, color: "#fff", border: "none", borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>📦 أرشفة الموقع بالكامل</button>}
+          {onDeleteSite && <button onClick={() => { setShowManage(false); setConfirm({ msg: `هتمسح كل دورات "${site.name}" ومخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير نهائي!`, fn: () => onDeleteSite(siteId) }); }} style={{ flex: "1 1 120px", background: "rgba(180,55,43,.1)", color: C.red, border: `1px solid ${C.red}`, borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>🗑️ حذف الكل</button>}
+        </div>
+      )}
+
       {siteAlerts.length > 0 && (
-        <div style={{ marginBottom: 12 }}>
+        <div style={{ marginBottom: 10 }}>
           {siteAlerts.map((a, i) => (
-            <div key={i} onClick={() => onSelectBarn(siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.1)" : "rgba(220,150,30,.12)", border: `1px solid ${a.type === "mortality" ? C.red : C.orange}`, borderRadius: 7, padding: "6px 10px", marginBottom: 5, fontSize: 10, cursor: "pointer" }}>
+            <div key={i} onClick={() => onSelectBarn(siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.1)" : "rgba(220,150,30,.12)", border: `1px solid ${a.type === "mortality" ? "rgba(200,60,60,.35)" : "rgba(220,150,30,.4)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
               <span style={{ fontSize: 13 }}>{a.type === "mortality" ? "🚨" : "⚠️"}</span>
               <span style={{ flex: 1 }}><strong>{a.barn}:</strong> {a.message}</span>
               <span style={{ fontSize: 12, color: C.muted }}>‹</span>
@@ -3837,69 +4065,64 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
         </div>
       )}
 
-      <div className="card" style={{ marginBottom: 12 }}>
-        <div className="card-t" style={{ margin: 0 }}>🧬 بيانات السلالة</div>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-          {siteData.breed ? <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 20px", fontSize: 15 }}>🧬 السلالة: <strong>{siteData.breed}</strong></div> : <span style={{ fontSize: 13, color: C.muted }}>لم يتم تحديد السلالة بعد</span>}
-          {siteData.receiveWeight && <div style={{ background: C.cardAlt, border: `1px solid ${C.border}`, borderRadius: 10, padding: "12px 20px", fontSize: 15 }}>⚖️ وزن الاستلام: <strong>{siteData.receiveWeight} جم</strong></div>}
-        </div>
-      </div>
-
-      {(onArchiveSite || onDeleteSite) && (
-        <>
-          <SectionDivider>إدارة الموقع</SectionDivider>
-          <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
-            <button onClick={() => setShowReport(true)} style={{ flex: "1 1 130px", background: C.accent, color: "#fff", border: "none", borderRadius: 9, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>🖨️ طباعة تقرير سريع</button>
-            {onArchiveSite && activeBarns.length > 0 && <button onClick={() => setConfirm({ msg: `هيتم أرشفة كل العنابر النشطة في "${site.name}" (${activeBarns.length} عنبر) دفعة واحدة، مع أرشفة مخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير وتقرير الموقع خلال فترة كل دورة. الدورات هتتقفل ومتقدرش تسجل عليها تاني. متابعة؟`, fn: () => onArchiveSite(siteId) })} style={{ flex: "1 1 130px", background: C.purple, color: "#fff", border: "none", borderRadius: 9, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>📦 أرشفة الموقع بالكامل</button>}
-            {onDeleteSite && <button onClick={() => setConfirm({ msg: `هتمسح كل دورات "${site.name}" ومخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير نهائي!`, fn: () => onDeleteSite(siteId) })} style={{ flex: "1 1 130px", background: "rgba(156,51,39,.12)", color: C.red, border: `1px solid ${C.red}`, borderRadius: 9, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>🗑️ حذف الكل</button>}
-          </div>
-        </>
-      )}
-
-      <SectionDivider>المخازن والتقارير</SectionDivider>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 8, marginBottom: 14 }}>
-        <StoreIconCard icon="🌾" label="مخزن العلف" color={C.green} onClick={() => onOpenStore(siteId)} />
-        <StoreIconCard icon="💊" label="مخزن الدواء" color={C.red} onClick={() => onOpenMedStore(siteId)} />
-        <StoreIconCard icon="🔥" label="خزان الجاز" color={C.orange} onClick={() => onOpenGasStore(siteId)} />
-        <StoreIconCard icon="💉" label="حقن وتقطير" color={C.blue} onClick={() => onOpenInjections(siteId)} />
-        <StoreIconCard icon="📦" label="الأرشيف" color={C.purple} onClick={() => onOpenArchive(siteId)} />
-        <StoreIconCard icon="📊" label="تقارير الموقع" color={C.accent} onClick={() => setShowReportsPage(true)} />
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10, marginBottom: 14 }}>
-        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 11, padding: "12px 8px", textAlign: "center" }}>
-          <div style={{ fontSize: 19 }}>🌾</div>
-          <div style={{ fontSize: 10, color: C.muted, margin: "4px 0" }}>إجمالي الطيور عند بدء الدورات</div>
-          <div style={{ fontSize: 19, fontWeight: 900, color: C.accentD }}>{totalBirdsStart.toLocaleString()}</div>
-        </div>
-        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 11, padding: "12px 8px", textAlign: "center" }}>
-          <div style={{ fontSize: 19 }}>🐔</div>
-          <div style={{ fontSize: 10, color: C.muted, margin: "4px 0" }}>إجمالي طيور الموقع الحالي</div>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
+        <div style={{ flex: 1, background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "9px 12px" }}>
+          <div style={{ fontSize: 10, color: C.muted, fontWeight: 700 }}>إجمالي طيور الموقع الحالي</div>
           <div style={{ fontSize: 19, fontWeight: 900, color: C.accentD }}>{totalBirdsNow.toLocaleString()}</div>
         </div>
+        <div style={{ flex: 1, background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "9px 12px" }}>
+          <div style={{ fontSize: 10, color: C.muted, fontWeight: 700 }}>إجمالي الطيور عند البدء</div>
+          <div style={{ fontSize: 19, fontWeight: 900, color: C.accentD }}>{totalBirdsStart.toLocaleString()}</div>
+        </div>
       </div>
 
-      <SectionDivider>اختر العنبر</SectionDivider>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10 }}>
+      <div style={{ display: "flex", gap: 12, overflowX: "auto", padding: "4px 2px 8px", marginBottom: 6 }}>
+        {[
+          { ico: "🌾", l: "العلف", fn: () => onOpenStore(siteId) },
+          { ico: "💊", l: "الدواء", fn: () => onOpenMedStore(siteId) },
+          { ico: "🔥", l: "الجاز", fn: () => onOpenGasStore(siteId) },
+          { ico: "💉", l: "الحقن", fn: () => onOpenInjections(siteId) },
+          { ico: "📊", l: "التقارير", fn: () => setShowReportsPage(true) },
+          { ico: "📦", l: "الأرشيف", fn: () => onOpenArchive(siteId) },
+        ].map(q => (
+          <div key={q.l} onClick={q.fn} style={{ textAlign: "center", minWidth: 58, cursor: "pointer", flexShrink: 0 }}>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", background: C.cardAlt, border: `1.5px solid ${C.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 23, margin: "0 auto", boxShadow: `0 3px 8px rgba(${hexToRgb(C.accentD)},.12)` }}>{q.ico}</div>
+            <div style={{ fontSize: 11, fontWeight: 800, marginTop: 4, color: C.accentD }}>{q.l}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ fontSize: 13, fontWeight: 900, margin: "8px 4px", color: C.accentD }}>اختر العنبر</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
         {site.barns.map(barn => {
           const session = siteData?.sessions?.[barn];
           const hasSession = !!session;
           const totalMort = hasSession ? (session.dailyRecords || []).reduce((s, r) => s + calcDayStats(r).mortality, 0) : 0;
           const age = hasSession ? calcAge(session.startDate) : 0;
-          const remaining = hasSession ? num(session.birdCount) - totalMort : 0;
+          const startBirds = hasSession ? num(session.birdCount) : 0;
+          const remaining = hasSession ? startBirds - totalMort : 0;
+          const mortPct = startBirds ? ((totalMort / startBirds) * 100).toFixed(1) : "0";
+          if (!hasSession) {
+            return (
+              <div key={barn} onClick={() => onSelectBarn(siteId, barn)} style={{ gridColumn: "span 2", background: C.card, border: `1.5px dashed ${C.border}`, borderRadius: 18, padding: "14px 12px", cursor: "pointer", textAlign: "center", color: C.muted, fontSize: 13, fontWeight: 800 }}>
+                + {barn} فاضي، ابدأ دورة
+              </div>
+            );
+          }
+          const pct = Math.min(age / 35, 1);
+          const circ = 2 * Math.PI * 34;
           return (
             <div key={barn} onClick={() => onSelectBarn(siteId, barn)}
-              style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 12, cursor: "pointer", transition: "all .2s", textAlign: "center", boxShadow: "0 1px 5px rgba(0,0,0,.05)" }}>
-              <div style={{ fontSize: 12, fontWeight: 900, marginBottom: 5 }}>{barn}</div>
-              <div style={{ fontSize: 24, marginBottom: 5 }}>🐔</div>
-              <div style={{ display: "inline-block", fontSize: 9, fontWeight: 700, padding: "2px 9px", borderRadius: 14, background: hasSession ? `rgba(${hexToRgb(C.green)},.12)` : C.cardAlt, color: hasSession ? C.green : C.muted, marginBottom: 4 }}>{hasSession ? "نشطة ✅" : "فارغ"}</div>
-              {hasSession ? (
-                <div style={{ fontSize: 9, color: C.muted, textAlign: "right" }}>
-                  <div>📅 بداية: <strong style={{ color: C.text }}>{session.startDate}</strong></div>
-                  <div>📆 العمر: <strong style={{ color: C.accent }}>{age} يوم</strong></div>
-                  <div>🐔 الطيور: <strong style={{ color: C.text }}>{remaining.toLocaleString()}</strong></div>
-                </div>
-              ) : <div style={{ fontSize: 9, color: C.muted }}>لا توجد دورة نشطة</div>}
+              style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 20, padding: "12px 10px", cursor: "pointer", textAlign: "center", boxShadow: `0 4px 14px rgba(${hexToRgb(C.accentD)},.1)` }}>
+              <div style={{ fontSize: 14, fontWeight: 900, color: C.accentD }}>{barn}</div>
+              <svg width="88" height="88" viewBox="0 0 84 84" style={{ margin: "6px auto", display: "block" }}>
+                <circle cx="42" cy="42" r="34" fill="none" stroke={C.cardAlt} strokeWidth="8" />
+                <circle cx="42" cy="42" r="34" fill="none" stroke={C.green} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${circ * pct} ${circ}`} transform="rotate(-90 42 42)" />
+                <text x="42" y="44" textAnchor="middle" fontSize="20" fontWeight="900" fill={C.accentD}>{age}</text>
+                <text x="42" y="59" textAnchor="middle" fontSize="11" fill={C.muted}>يوم</text>
+              </svg>
+              <div style={{ fontSize: 11, fontWeight: 800, color: C.text }}>🐔 {remaining.toLocaleString()}</div>
+              <div style={{ fontSize: 10, color: num(mortPct) > 3 ? C.red : C.muted, fontWeight: 700, marginTop: 2 }}>نافق {mortPct}%</div>
             </div>
           );
         })}
@@ -3947,108 +4170,119 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
   if (activeOnly) sites = sites.filter(site => site.barns.some(b => data?.sites?.[site.id]?.sessions?.[b]));
   if (sortAlpha) sites = [...sites].sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
+  const rg = (c) => hexToRgb(c);
   return (
-    <div>
-      <div style={{
-        height: 110, borderRadius: 16, marginBottom: 14, position: "relative", overflow: "hidden",
-        backgroundImage: "url(/farm-photos/hero.jpg)", backgroundSize: "cover", backgroundPosition: "center 30%",
-      }}>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 5, background: `linear-gradient(90deg, ${C.accent}, ${C.green})` }} />
-      </div>
-      <div className="pg-title">🏠 لوحة التحكم</div>
-      <div className="pg-sub">اختر موقعاً للبدء</div>
-
-      {/* شريط البحث */}
-      <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
-        <input className="inp" style={{ flex: 1, fontSize: 12, padding: "7px 10px" }} placeholder="🔍 البحث في المزارع..." value={search} onChange={e => setSearch(e.target.value)} />
-      </div>
-
-      {/* شريط الإحصائيات */}
-      <div style={{ display: "flex", gap: 7, marginBottom: 12, flexWrap: "wrap" }}>
-        <div onClick={() => alerts.length && setShowAlertsList(v => !v)} style={{ flex: "1 1 90px", cursor: alerts.length ? "pointer" : "default", background: C.card, border: `1px solid ${alerts.length ? C.red : C.border}`, borderRadius: 11, padding: "9px 7px", textAlign: "center", position: "relative" }}>
-          <div style={{ fontSize: 15 }}>🔔</div>
-          <div style={{ fontSize: 15, fontWeight: 900, color: alerts.length ? C.red : C.text }}>{alerts.length}</div>
-          <div style={{ fontSize: 9, color: C.muted }}>تنبيهات {alerts.length > 0 && (showAlertsList ? "▲" : "▼")}</div>
-        </div>
-        <div style={{ flex: "1 1 90px", background: C.card, border: `1px solid ${C.border}`, borderRadius: 11, padding: "9px 7px", textAlign: "center" }}>
-          <div style={{ fontSize: 15 }}>🏚️</div>
-          <div style={{ fontSize: 15, fontWeight: 900, color: C.green }}>{totalActiveBarns}</div>
-          <div style={{ fontSize: 9, color: C.muted }}>أعنابر نشطة</div>
-        </div>
-        <div style={{ flex: "1 1 90px", background: C.card, border: `1px solid ${C.border}`, borderRadius: 11, padding: "9px 7px", textAlign: "center" }}>
-          <div style={{ fontSize: 15 }}>🌿</div>
-          <div style={{ fontSize: 15, fontWeight: 900, color: C.accent }}>{allowedSites.length}</div>
-          <div style={{ fontSize: 9, color: C.muted }}>إجمالي المزارع</div>
+    <div style={{ margin: "-18px -18px 0", paddingBottom: 0 }}>
+      {/* صورة المزرعة بإطار منحني */}
+      <div style={{ padding: "14px 16px 0" }}>
+        <div style={{
+          height: 150, borderRadius: 26, position: "relative", overflow: "hidden",
+          backgroundImage: "url(/farm-photos/hero.jpg)", backgroundSize: "cover", backgroundPosition: "center 30%",
+          boxShadow: `0 8px 22px rgba(${rg(C.accentD)},.28)`, border: "3px solid #fff",
+        }}>
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, transparent 45%, rgba(${rg(C.accentD)},.55))` }} />
         </div>
       </div>
 
-      {showAlertsList && alerts.length > 0 && (
-        <div style={{ marginBottom: 12 }}>
-          {alerts.map((a, i) => (
-            <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.1)" : "rgba(220,150,30,.12)", border: `1px solid ${a.type === "mortality" ? C.red : C.orange}`, borderRadius: 7, padding: "6px 10px", marginBottom: 5, fontSize: 10, cursor: "pointer" }}>
-              <span style={{ fontSize: 13 }}>{a.type === "mortality" ? "🚨" : "⚠️"}</span>
-              <span style={{ flex: 1 }}><strong>{a.siteName} — {a.barn}:</strong> {a.message}</span>
-              <span style={{ fontSize: 12, color: C.muted }}>‹</span>
+      <div style={{ padding: "0 16px" }}>
+        {/* كرت العنوان */}
+        <div style={{
+          background: C.card, borderRadius: 22, padding: "14px 16px", marginTop: -26, position: "relative",
+          boxShadow: `0 8px 22px rgba(${rg(C.accentD)},.16)`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
+        }}>
+          <div>
+            <div style={{ fontSize: 19, fontWeight: 900, color: C.accentD }}>لوحة التحكم</div>
+            <div style={{ fontSize: 11, color: C.muted, fontWeight: 600, marginTop: 2 }}>اختر موقعنا للبدء</div>
+          </div>
+          <div style={{ width: 48, height: 48, borderRadius: 16, background: `rgba(${rg(C.green)},.12)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🏡</div>
+        </div>
+
+        {/* البحث */}
+        <div style={{ display: "flex", gap: 8, margin: "14px 0 12px", alignItems: "center" }}>
+          <input className="inp" style={{ flex: 1, borderRadius: 24, padding: "11px 16px", background: "#fff", border: `1.5px solid ${C.border}` }} placeholder="ابحث عن مزرعة..." value={search} onChange={e => setSearch(e.target.value)} />
+          <div style={{ width: 44, height: 44, borderRadius: "50%", background: C.accent, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0, boxShadow: `0 4px 12px rgba(${rg(C.accent)},.4)` }}>🔍</div>
+        </div>
+
+        {/* الإحصائيات */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 9, marginBottom: 12 }}>
+          {[
+            { ico: "🔔", n: alerts.length, l: "تنبيهات", col: alerts.length ? C.red : C.accent, click: alerts.length ? () => setShowAlertsList(v => !v) : null },
+            { ico: "🏚️", n: totalActiveBarns, l: "أعداد شغالة", col: C.green },
+            { ico: "🌿", n: allowedSites.length, l: "إجمالي المزارع", col: C.accent },
+          ].map((t, i) => (
+            <div key={i} onClick={t.click || undefined} style={{ background: "#fff", borderRadius: 18, padding: "11px 6px", textAlign: "center", cursor: t.click ? "pointer" : "default", boxShadow: `0 4px 14px rgba(${rg(C.accentD)},.10)`, border: `1px solid ${t.col === C.red ? C.red : C.border}` }}>
+              <div style={{ width: 34, height: 34, borderRadius: "50%", margin: "0 auto 4px", background: `rgba(${rg(t.col)},.12)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>{t.ico}</div>
+              <div style={{ fontSize: 20, fontWeight: 900, color: t.col, lineHeight: 1.1 }}>{t.n}</div>
+              <div style={{ fontSize: 10, color: C.muted, fontWeight: 700 }}>{t.l}{t.click ? (showAlertsList ? " ▲" : " ▼") : ""}</div>
             </div>
           ))}
         </div>
-      )}
 
-      {/* الترتيب والفلترة */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, flexWrap: "wrap", gap: 6 }}>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button className={`btn btn-xs ${sortAlpha ? "btn-p" : "btn-n"}`} onClick={() => setSortAlpha(v => !v)}>↕️ الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</button>
-          <button className={`btn btn-xs ${activeOnly ? "btn-p" : "btn-n"}`} onClick={() => setActiveOnly(v => !v)}>🔽 {activeOnly ? "النشطة فقط" : "جميع المزارع"}</button>
+        {showAlertsList && alerts.length > 0 && (
+          <div style={{ marginBottom: 12 }}>
+            {alerts.map((a, i) => (
+              <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.1)" : "rgba(220,150,30,.12)", border: `1px solid ${a.type === "mortality" ? "rgba(200,60,60,.35)" : "rgba(220,150,30,.4)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
+                <span style={{ fontSize: 13 }}>{a.type === "mortality" ? "🚨" : "⚠️"}</span>
+                <span style={{ flex: 1 }}><strong>{a.siteName} — {a.barn}:</strong> {a.message}</span>
+                <span style={{ fontSize: 12, color: C.muted }}>‹</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* الفلاتر */}
+        <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
+          <div onClick={() => setSortAlpha(v => !v)} style={{ padding: "7px 14px", borderRadius: 20, fontSize: 11, fontWeight: 800, cursor: "pointer", background: sortAlpha ? C.accent : "#fff", color: sortAlpha ? "#fff" : C.accentD, border: `1.5px solid ${sortAlpha ? C.accent : C.border}` }}>↕️ الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</div>
+          <div onClick={() => setActiveOnly(v => !v)} style={{ padding: "7px 14px", borderRadius: 20, fontSize: 11, fontWeight: 800, cursor: "pointer", background: activeOnly ? C.accent : "#fff", color: activeOnly ? "#fff" : C.accentD, border: `1.5px solid ${activeOnly ? C.accent : C.border}` }}>{activeOnly ? "النشطة فقط" : "جميع المزارع"} ▾</div>
         </div>
-        <div style={{ fontWeight: 800, fontSize: 12, display: "flex", alignItems: "center", gap: 5 }}>مزارعنا 🌿</div>
+
+        {sites.length === 0 ? (
+          <div className="empty"><div className="ico">🔍</div><p>لا توجد مزارع مطابقة</p></div>
+        ) : sites.map(site => {
+          const sd = data?.sites?.[site.id];
+          const active = site.barns.filter(b => sd?.sessions?.[b]).length;
+          const theme = siteTheme(site.id);
+          const isPickerOpen = openBarnPicker === site.id;
+          return (
+            <div key={site.id} style={{ background: "#fff", borderRadius: 22, padding: 12, marginBottom: 14, boxShadow: `0 6px 18px rgba(${rg(C.accentD)},.12)`, border: `1px solid ${C.border}` }}>
+              <div style={{ display: "flex", gap: 12, alignItems: "stretch", flexDirection: "row-reverse" }}>
+                <div style={{
+                  width: 104, minHeight: 104, borderRadius: 18, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34,
+                  backgroundImage: SITE_PHOTOS[site.id] ? `url(${SITE_PHOTOS[site.id]})` : `linear-gradient(135deg, ${theme.g1}, ${theme.g2})`,
+                  backgroundSize: "cover", backgroundPosition: "center",
+                }}>{!SITE_PHOTOS[site.id] && theme.icon}</div>
+                <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div style={{ fontWeight: 900, fontSize: 15, color: C.accentD }}>{site.name}</div>
+                  <div>
+                    <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: 13, background: active > 0 ? `rgba(${rg(C.green)},.15)` : C.cardAlt, color: active > 0 ? C.green : C.muted }}>{active > 0 ? "● دورة نشطة" : "لا توجد دورة نشطة"}</span>
+                  </div>
+                  <div style={{ fontSize: 10, color: C.muted, fontWeight: 600 }}>{site.barns.length} عنابر | {active} دورات شغالة</div>
+                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.input, border: `1px solid ${C.border}`, borderRadius: 10, padding: "6px 10px", cursor: "pointer", fontSize: 11, fontWeight: 700, color: C.text }}>
+                    <span>🏚️ عنبر</span><span style={{ fontSize: 9 }}>{isPickerOpen ? "▲" : "▼"}</span>
+                  </div>
+                </div>
+              </div>
+              {isPickerOpen && (
+                <div style={{ marginTop: 8, display: "flex", gap: 5, flexWrap: "wrap", background: C.input, borderRadius: 12, padding: 8 }}>
+                  {site.barns.map(b => (
+                    <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} className={`btag ${sd?.sessions?.[b] ? "on" : ""}`}><span className="dot" />{b}</span>
+                  ))}
+                </div>
+              )}
+              <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", marginTop: 10, padding: "12px 10px", borderRadius: 14, border: "none", background: `linear-gradient(135deg, ${C.green}, ${C.accentD})`, color: "#fff", fontFamily: "'Cairo',sans-serif", fontSize: 14, fontWeight: 900, cursor: "pointer", boxShadow: `0 5px 14px rgba(${rg(C.accent)},.4)` }}>دخول المزرعة ←</button>
+            </div>
+          );
+        })}
       </div>
 
-      {sites.length === 0 ? (
-        <div className="empty"><div className="ico">🔍</div><p>لا توجد مزارع مطابقة</p></div>
-      ) : sites.map(site => {
-        const sd = data?.sites?.[site.id];
-        const active = site.barns.filter(b => sd?.sessions?.[b]).length;
-        const theme = siteTheme(site.id);
-        const isPickerOpen = openBarnPicker === site.id;
-        return (
-          <div key={site.id} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 9, marginBottom: 10, boxShadow: "0 1px 6px rgba(0,0,0,.05)" }}>
-            <div style={{ display: "flex", gap: 9, alignItems: "flex-start", flexDirection: "row-reverse" }}>
-              <div style={{
-                width: 88, height: 88, borderRadius: 14, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32,
-                backgroundImage: SITE_PHOTOS[site.id] ? `url(${SITE_PHOTOS[site.id]})` : `repeating-linear-gradient(45deg, rgba(${hexToRgb(theme.accent)},.14) 0px, rgba(${hexToRgb(theme.accent)},.14) 5px, transparent 5px, transparent 11px), linear-gradient(135deg, ${theme.g1}, ${theme.g2})`,
-                backgroundSize: "cover", backgroundPosition: "center",
-              }}>{!SITE_PHOTOS[site.id] && theme.icon}</div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 5, flexWrap: "wrap", flexDirection: "row-reverse" }}>
-                  <div style={{ fontWeight: 900, fontSize: 12 }}>{site.name}</div>
-                  <span style={{ fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 13, background: active > 0 ? `rgba(${hexToRgb(C.green)},.14)` : C.cardAlt, color: active > 0 ? C.green : C.muted }}>{active > 0 ? "● دورة نشطة" : "لا توجد دورة نشطة"}</span>
-                </div>
-                <div style={{ fontSize: 9, color: C.muted, margin: "3px 0 6px", textAlign: "left" }}>{site.barns.length} عنابر | {active} دورات نشطة</div>
-                <div style={{ display: "flex", gap: 6, alignItems: "center", position: "relative", flexDirection: "row-reverse" }}>
-                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ display: "flex", alignItems: "center", gap: 5, background: C.cardAlt, borderRadius: 8, padding: "5px 8px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>
-                    🏚️ عنبر <span style={{ fontSize: 9 }}>{isPickerOpen ? "▲" : "▼"}</span>
-                  </div>
-                  <button className="btn btn-p btn-xs" style={{ flex: 1, background: C.green, border: "none" }} onClick={() => onSelectSite(site.id)}>← دخول المزرعة</button>
-                </div>
-                {isPickerOpen && (
-                  <div style={{ marginTop: 6, display: "flex", gap: 5, flexWrap: "wrap", background: C.input, borderRadius: 8, padding: 6 }}>
-                    {site.barns.map(b => (
-                      <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} className={`btag ${sd?.sessions?.[b] ? "on" : ""}`}><span className="dot" />{b}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-
-      <div style={{ display: "flex", justifyContent: "space-around", borderTop: `1px solid ${C.border}`, paddingTop: 7, marginTop: 3 }}>
-        <div onClick={() => alerts.length && setShowAlertsList(v => !v)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: alerts.length ? "pointer" : "default", color: alerts.length ? C.red : C.muted, fontSize: 8, position: "relative" }}>
-          <span style={{ fontSize: 15 }}>🔔</span>التنبيهات{alerts.length > 0 ? ` (${alerts.length})` : ""}
+      {/* الفوتر الأخضر */}
+      <div style={{ background: `linear-gradient(135deg, ${C.accent}, ${C.accentD})`, borderRadius: "28px 28px 0 0", padding: "14px 20px 16px", marginTop: 18, borderTop: `3px solid ${C.gold}`, display: "flex", justifyContent: "space-around", alignItems: "center", color: "#fff" }}>
+        <div onClick={() => alerts.length && setShowAlertsList(v => !v)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: alerts.length ? "pointer" : "default", fontSize: 10, fontWeight: 700, opacity: alerts.length ? 1 : .8 }}>
+          <span style={{ fontSize: 20 }}>🔔</span>التنبيهات{alerts.length > 0 ? ` (${alerts.length})` : ""}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, color: C.green, fontSize: 8, fontWeight: 700 }}>
-          <span style={{ fontSize: 15 }}>🏠</span>الرئيسية
+        <div style={{ fontSize: 34 }}>🐔</div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 10, fontWeight: 800, color: "#E9D98A" }}>
+          <span style={{ fontSize: 20 }}>🏠</span>الرئيسية
         </div>
       </div>
     </div>
