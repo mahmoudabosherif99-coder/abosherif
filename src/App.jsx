@@ -389,10 +389,10 @@ const describeChange = (oldD, newD) => {
 // هوية بصرية خضراء وبيضاء — أخضر غامق كلون أساسي مع لمسات ذهبية
 // بدل الأزرق التقليدي، وألوان حالة مستوحاة من المزرعة (أخضر مرعى / أحمر طوب / تركواز حوض مياه)
 const C = {
-  bg: "#0A121B", card: "#111C29", cardAlt: "#17263a",
-  accent: "#3B8BFF", accentD: "#1E4FA3", accentL: "#9CC2FF",
-  green: "#2EA84A", red: "#E5473A", blue: "#4A86D8", purple: "#B58CE0", orange: "#F0A030", gold: "#F2B63C",
-  text: "#EEF3F8", muted: "#9fb0c2", border: "rgba(242,182,60,.28)", input: "#0d1724",
+  bg: "#12311D", card: "#1A3F26", cardAlt: "#1D492C",
+  accent: "#3BFF7C", accentD: "#1EA34A", accentL: "#9CFFBD",
+  green: "#2EA84A", red: "#E5473A", blue: "#4A86D8", purple: "#B58CE0", orange: "#F0A030", gold: "#FFE53B",
+  text: "#EEF8F1", muted: "#9FC2AB", border: "rgba(190,255,190,.28)", input: "#153A22",
 };
 // تحويل الكود اللوني السداسي لصيغة rgb عشان نقدر نستخدمه في rgba() بشفافية متغيرة
 const hexToRgb = (hex) => {
@@ -433,12 +433,12 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .pg-title::before{content:"";position:absolute;right:0;top:2px;bottom:2px;width:5px;border-radius:3px;background:linear-gradient(180deg,${C.accent},${C.green})}
 .pg-sub{font-size:11px;color:${C.muted};margin-bottom:16px;font-weight:600;padding-right:13px}
 
-.card{background:linear-gradient(160deg,#17263a,#0b1522);border:1.5px solid rgba(242,182,60,.4);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.card{background:linear-gradient(160deg,#1D492C,#12391F);border:1.5px solid rgba(190,255,190,.4);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .card-t{font-size:13px;font-weight:800;color:${C.text};margin-bottom:12px;display:flex;align-items:center;gap:5px}
 
 .btn{padding:8px 16px;border-radius:8px;border:none;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
 .btn:active{transform:scale(.96)}
-.btn-p{background:linear-gradient(180deg,#FFD36B,#D9951A);color:#2a1b05;box-shadow:0 2px 8px rgba(${hexToRgb(C.accent)},.3)}.btn-p:hover{background:${C.accentD};box-shadow:0 3px 10px rgba(${hexToRgb(C.accent)},.4)}
+.btn-p{background:linear-gradient(180deg,#FFF27A,#E6B800);color:#2a1b05;box-shadow:0 2px 8px rgba(${hexToRgb(C.accent)},.3)}.btn-p:hover{background:${C.accentD};box-shadow:0 3px 10px rgba(${hexToRgb(C.accent)},.4)}
 .btn-s{background:${C.green};color:#fff;box-shadow:0 2px 8px rgba(${hexToRgb(C.green)},.28)}.btn-s:hover{filter:brightness(1.12)}
 .btn-d{background:${C.red};color:#fff}.btn-d:hover{filter:brightness(1.12)}
 .btn-n{background:${C.cardAlt};color:${C.text};border:1px solid ${C.border}}.btn-n:hover{border-color:${C.accent};color:${C.accentL}}
@@ -450,9 +450,9 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .fg{display:flex;flex-direction:column;gap:4px}
 .lbl{font-size:11px;color:${C.muted};font-weight:700;letter-spacing:.2px}
 .inp{background:${C.input};border:1.5px solid ${C.border};border-radius:8px;padding:9px 11px;color:${C.text};font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:border .2s,background .2s;width:100%}
-.inp:focus{border-color:#F2B63C;background:#0a121b}
-.inp option{background:#111C29;color:#EEF3F8}
-.inp::placeholder{color:#6f8196}
+.inp:focus{border-color:#FFE53B;background:#12311D}
+.inp option{background:#1A3F26;color:#EEF8F1}
+.inp::placeholder{color:#6F967C}
 @media (hover:none) and (pointer:coarse){input,select,textarea,.inp{font-size:16px !important}}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -495,23 +495,23 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 
 .tabs{display:flex;gap:8px;margin-bottom:14px;padding:4px 2px 8px;overflow-x:auto;flex-wrap:nowrap}
 .tabs::-webkit-scrollbar{display:none}
-.app.home-dark{background:#0A121B}
-.app.home-dark .topbar{background:linear-gradient(180deg,#05090e,#0A121B);border-bottom:2px solid #F2B63C;border-radius:0;box-shadow:none;height:72px}
+.app.home-dark{background:#12311D}
+.app.home-dark .topbar{background:linear-gradient(180deg,#0D2515,#12311D);border-bottom:2px solid #FFE53B;border-radius:0;box-shadow:none;height:72px}
 .app.home-dark .topbar .logo{color:#fff}
-.app.home-dark .topbar .logo-sub{color:#F2B63C;letter-spacing:2px}
-.app.home-dark .topbar .menu-btn{background:#111C29;border:1.5px solid rgba(255,255,255,.18)}
-.app.home-dark .topbar .btn-n{background:#111C29;color:#F2B63C;border:1.5px solid rgba(242,182,60,.5);box-shadow:none}
-.app.home-dark .content{background:#0A121B;padding:0 !important}
+.app.home-dark .topbar .logo-sub{color:#FFE53B;letter-spacing:2px}
+.app.home-dark .topbar .menu-btn{background:#1A3F26;border:1.5px solid rgba(255,255,255,.18)}
+.app.home-dark .topbar .btn-n{background:#1A3F26;color:#FFE53B;border:1.5px solid rgba(190,255,190,.5);box-shadow:none}
+.app.home-dark .content{background:#12311D;padding:0 !important}
 .app.home-dark.padded .content{padding:14px !important}
-.app.home-dark .sidebar{background:linear-gradient(160deg,#17263a,#0b1522);border-left:1.5px solid rgba(242,182,60,.4)}
-.app.home-dark .card{border-radius:22px;box-shadow:0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);border:1.5px solid rgba(242,182,60,.45)}
-.app.home-dark .logo img{border:2px solid #F2B63C;border-radius:50%;background:#fff;padding:2px;width:52px !important;height:52px !important}
+.app.home-dark .sidebar{background:linear-gradient(160deg,#1D492C,#12391F);border-left:1.5px solid rgba(190,255,190,.4)}
+.app.home-dark .card{border-radius:22px;box-shadow:0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);border:1.5px solid rgba(190,255,190,.45)}
+.app.home-dark .logo img{border:2px solid #FFE53B;border-radius:50%;background:#fff;padding:2px;width:52px !important;height:52px !important}
 .barn-actions .btn{background:linear-gradient(180deg,#2457b0,#0d2a5e);color:#fff;border:1.5px solid #4a86d8;border-radius:18px;font-size:14px;font-weight:900;padding:9px 6px;box-shadow:0 6px 12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.3);flex:1;justify-content:center}
 .barn-actions .btn-d{background:linear-gradient(180deg,#e0352b,#8a120c);border-color:#ff6b63}
 .tab{padding:9px 16px;border-radius:20px;border:1.5px solid ${C.border};font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;background:#fff;color:${C.accentL};white-space:nowrap;flex-shrink:0;box-shadow:0 3px 8px rgba(${hexToRgb(C.accentD)},.1)}
 .tab.active{background:${C.accent};color:#fff;border-color:${C.accent};box-shadow:0 4px 12px rgba(${hexToRgb(C.accent)},.4)}
-.app.home-dark .tab{background:linear-gradient(180deg,#17356c,#0a1730);color:#fff;border:1.5px solid rgba(120,160,230,.4);box-shadow:0 5px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);font-size:13px;padding:10px 14px}
-.app.home-dark .tab.active{background:linear-gradient(180deg,#FFD36B,#D9951A);color:#2a1b05;border-color:#F2B63C;box-shadow:0 6px 12px rgba(217,149,26,.45),inset 0 2px 0 rgba(255,255,255,.6)}
+.app.home-dark .tab{background:linear-gradient(180deg,#176C33,#0F4923);color:#fff;border:1.5px solid rgba(120,230,157,.4);box-shadow:0 5px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);font-size:13px;padding:10px 14px}
+.app.home-dark .tab.active{background:linear-gradient(180deg,#FFF27A,#E6B800);color:#2a1b05;border-color:#FFE53B;box-shadow:0 6px 12px rgba(217,149,26,.45),inset 0 2px 0 rgba(255,255,255,.6)}
 
 .badge{display:inline-block;padding:2px 8px;border-radius:16px;font-size:11px;font-weight:700;border:1px solid transparent}
 .bg{background:rgba(${hexToRgb(C.green)},.12);color:${C.green};border-color:rgba(${hexToRgb(C.green)},.25)}
@@ -543,8 +543,8 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .empty .ico{font-size:38px;margin-bottom:10px;opacity:.85}
 
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:center;justify-content:center;padding:14px}
-.modal{position:relative;background:linear-gradient(160deg,#17263a,#0b1522);border:1.5px solid rgba(242,182,60,.5);border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.7)}
-.modal::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFD36B,#D9951A);border-radius:22px 22px 0 0}
+.modal{position:relative;background:linear-gradient(160deg,#1D492C,#12391F);border:1.5px solid rgba(190,255,190,.5);border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.7)}
+.modal::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FFF27A,#E6B800);border-radius:22px 22px 0 0}
 .modal-t{font-size:14px;font-weight:800;color:${C.accentL};margin-bottom:14px}
 
 @media(max-width:700px){
@@ -599,7 +599,7 @@ function Login({ onLogin }) {
   };
 
   const lblStyle = { display: "block", fontSize: 12, fontWeight: 800, color: C.muted, letterSpacing: .5, marginBottom: 8, textAlign: "right" };
-  const inpStyle = { width: "100%", padding: "14px 16px", borderRadius: 16, border: "1.5px solid rgba(242,182,60,.5)", background: "linear-gradient(180deg,#0b141f,#16243a)", boxShadow: "inset 0 4px 10px rgba(0,0,0,.6)", fontSize: 14, color: "#fff", outline: "none", fontFamily: "Cairo" };
+  const inpStyle = { width: "100%", padding: "14px 16px", borderRadius: 16, border: "1.5px solid rgba(190,255,190,.5)", background: "linear-gradient(180deg,#13361F,#1C4A2B)", boxShadow: "inset 0 4px 10px rgba(0,0,0,.6)", fontSize: 14, color: "#fff", outline: "none", fontFamily: "Cairo" };
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: C.input }}>
@@ -607,7 +607,7 @@ function Login({ onLogin }) {
 
       {/* الجزء العلوي الغامق بلون البرنامج */}
       <div style={{
-        background: "linear-gradient(180deg,#17356c 0%,#0f2248 50%,#0A121B 100%)", borderBottom: "2px solid #F2B63C",
+        background: "linear-gradient(180deg,#176C33 0%,#125428 50%,#12311D 100%)", borderBottom: "2px solid #FFE53B",
         minHeight: "34vh", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 30, paddingBottom: 60,
       }}>
         <div style={{ width: 118, height: 118, borderRadius: 30, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,.28)" }}>
@@ -616,7 +616,7 @@ function Login({ onLogin }) {
       </div>
 
       {/* اللوحة الفاتحة بحواف دائرية */}
-      <div style={{ flex: 1, background: C.input, borderRadius: "34px 34px 0 0", marginTop: -40, padding: "44px 26px 30px", boxShadow: "0 -4px 20px rgba(0,0,0,.4)", border: "1.5px solid rgba(242,182,60,.35)", borderBottom: "none" }}>
+      <div style={{ flex: 1, background: C.input, borderRadius: "34px 34px 0 0", marginTop: -40, padding: "44px 26px 30px", boxShadow: "0 -4px 20px rgba(0,0,0,.4)", border: "1.5px solid rgba(190,255,190,.35)", borderBottom: "none" }}>
         <div style={{ maxWidth: 380, margin: "0 auto" }}>
           <div style={{ textAlign: "center", fontSize: 28, fontWeight: 900, color: C.accentL, marginBottom: 6 }}>تسجيل الدخول</div>
           <div style={{ textAlign: "center", fontSize: 14, color: C.muted, marginBottom: 30, lineHeight: 1.7 }}>دخول آمن لنظام إدارة مزارع أبوشريف</div>
@@ -634,7 +634,7 @@ function Login({ onLogin }) {
 
           <button onClick={go} disabled={loading} style={{
             width: "100%", padding: "15px", borderRadius: 14, border: "none", cursor: "pointer",
-            background: "linear-gradient(180deg,#FFD36B,#D9951A)", color: "#2a1b05", fontSize: 16, fontWeight: 900, fontFamily: "Cairo",
+            background: "linear-gradient(180deg,#FFF27A,#E6B800)", color: "#2a1b05", fontSize: 16, fontWeight: 900, fontFamily: "Cairo",
             boxShadow: "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)", opacity: loading ? .7 : 1,
           }}>{loading ? "جاري التحقق..." : "دخول"}</button>
 
@@ -795,15 +795,15 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
       {saved && <div className="alert alert-ok">✅ تم الحفظ — تم خصم العلف والدواء من المخزن تلقائي</div>}
       {err && <div className="alert alert-err">⚠️ {err}</div>}
       {(() => {
-        const GOLD = "#F2B63C", GOLD2 = "#D9951A";
-        const BP = "linear-gradient(160deg,#17356c,#0a1730)";
+        const GOLD = "#FFE53B", GOLD2 = "#E6B800";
+        const BP = "linear-gradient(160deg,#176C33,#0F4923)";
         const fade = { WebkitMaskImage: "linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)", maskImage: "linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)" };
-        const arrow = { width: 44, height: 44, borderRadius: "50%", border: `2px solid ${GOLD}`, background: "linear-gradient(180deg,#16294f,#0a1730)", color: "#fff", fontSize: 22, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+        const arrow = { width: 44, height: 44, borderRadius: "50%", border: `2px solid ${GOLD}`, background: "linear-gradient(180deg,#165029,#0F4923)", color: "#fff", fontSize: 22, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
         const goldTab = (txt, img) => (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px 7px 30px", background: `linear-gradient(180deg,#FFD36B,${GOLD2})`, color: "#2a1b05", fontWeight: 900, fontSize: 16, borderRadius: "0 0 0 22px", boxShadow: "0 4px 8px rgba(0,0,0,.4)" }}>{txt}<img src={ph(img)} alt="" style={{ width: 28, height: 28, objectFit: "contain" }} /></div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px 7px 30px", background: `linear-gradient(180deg,#FFF27A,${GOLD2})`, color: "#2a1b05", fontWeight: 900, fontSize: 16, borderRadius: "0 0 0 22px", boxShadow: "0 4px 8px rgba(0,0,0,.4)" }}>{txt}<img src={ph(img)} alt="" style={{ width: 28, height: 28, objectFit: "contain" }} /></div>
         );
         const blueTab = (txt, img) => (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px 6px 30px", background: "linear-gradient(180deg,#14305f,#0a1730)", border: `1.5px solid ${GOLD}`, borderRadius: 18, color: "#fff", fontWeight: 900, fontSize: 16 }}>{txt}<img src={ph(img)} alt="" style={{ width: 26, height: 26, objectFit: "contain" }} /></div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px 6px 30px", background: "linear-gradient(180deg,#145F2D,#0F4923)", border: `1.5px solid ${GOLD}`, borderRadius: 18, color: "#fff", fontWeight: 900, fontSize: 16 }}>{txt}<img src={ph(img)} alt="" style={{ width: 26, height: 26, objectFit: "contain" }} /></div>
         );
         const tileInputs = (sh) => (
           <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: "0 10px 12px" }}>
@@ -825,16 +825,16 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
             </div>
           </div>
         );
-        const card = { background: BP, border: "1.5px solid rgba(242,182,60,.55)", borderRadius: 24, overflow: "hidden", marginBottom: 14, boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff" };
+        const card = { background: BP, border: "1.5px solid rgba(190,255,190,.55)", borderRadius: 24, overflow: "hidden", marginBottom: 14, boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff" };
         const banner = (bg, h, children) => (
-          <div style={{ position: "relative", height: h, background: "#0a1730", marginBottom: 6 }}>
+          <div style={{ position: "relative", height: h, background: "#0F4923", marginBottom: 6 }}>
             <img src={ph(bg)} alt="" style={{ position: "absolute", left: 0, top: 0, width: "75%", height: "100%", objectFit: "cover", ...fade }} />
             <div style={{ position: "absolute", right: 0, top: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, width: "66%" }}>{children}</div>
           </div>
         );
         const tile = (img, label, value, color) => (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1b3b78,#0c1d3f)", border: "1.5px solid rgba(120,160,230,.45)", borderRadius: 16, padding: "8px 10px", boxShadow: "0 5px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
-            <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 700, color: "#e5ebf2", lineHeight: 1.3 }}>{label}</div><div style={{ fontSize: 22, fontWeight: 900, color: color || "#fff" }}>{value}</div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1B783A,#105627)", border: "1.5px solid rgba(120,230,157,.45)", borderRadius: 16, padding: "8px 10px", boxShadow: "0 5px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+            <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 700, color: "#E5F2E9", lineHeight: 1.3 }}>{label}</div><div style={{ fontSize: 22, fontWeight: 900, color: color || "#fff" }}>{value}</div></div>
             <img src={ph(img)} alt="" style={{ width: 44, height: 50, objectFit: "contain", flexShrink: 0 }} />
           </div>
         );
@@ -843,7 +843,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
         const avgG = feedPerBirdG(tot.feed, birdsToday);
         return (
           <>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: "linear-gradient(180deg,#14305f,#0a1730)", border: `1.5px solid ${GOLD}`, borderRadius: 40, padding: 8, marginBottom: 14, boxShadow: "0 8px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: "linear-gradient(180deg,#145F2D,#0F4923)", border: `1.5px solid ${GOLD}`, borderRadius: 40, padding: 8, marginBottom: 14, boxShadow: "0 8px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
               <button onClick={() => shiftFormDay(-1)} aria-label="اليوم السابق" style={arrow}>→</button>
               <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
@@ -864,7 +864,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
               {tileInputs("day")}
             </div>
 
-            <div style={{ background: "linear-gradient(180deg,#FFD36B,#D9951A)", borderRadius: 26, padding: 3, marginBottom: 14, boxShadow: "0 12px 24px rgba(217,149,26,.3), 0 10px 20px rgba(0,0,0,.5)" }}>
+            <div style={{ background: "linear-gradient(180deg,#FFF27A,#E6B800)", borderRadius: 26, padding: 3, marginBottom: 14, boxShadow: "0 12px 24px rgba(217,149,26,.3), 0 10px 20px rgba(0,0,0,.5)" }}>
               <div style={{ background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", borderRadius: 24, padding: "8px 10px 10px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 900, color: "#fff", marginBottom: 8 }}>الإجمالي (يتحسب تلقائي)<img src={ph("d-bars.png")} alt="" style={{ width: 22, height: 26 }} /></div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -876,7 +876,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
               </div>
             </div>
 
-            <div onClick={() => setShowMeds(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#ffffff,#e6ebf2)", border: "1px solid #cfd8e4", borderRadius: 22, padding: "10px 14px", marginBottom: 12, cursor: "pointer", color: "#14213a", boxShadow: "0 6px 12px rgba(0,0,0,.45)" }}>
+            <div onClick={() => setShowMeds(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#ffffff,#E6F2EA)", border: "1px solid #CFE4D6", borderRadius: 22, padding: "10px 14px", marginBottom: 12, cursor: "pointer", color: "#1A4C2B", boxShadow: "0 6px 12px rgba(0,0,0,.45)" }}>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 900 }}><img src={ph("d-pill.png")} alt="" style={{ width: 26, height: 26 }} />الأدوية المستخدمة اليوم (اختياري){form.medicines.length > 0 ? ` · ${form.medicines.length}` : ""}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 900, color: "#1e8a3a" }}>{showMeds || form.medicines.length > 0 ? "▲" : "إضافة"}{!(showMeds || form.medicines.length > 0) && <img src={ph("d-plus.png")} alt="" style={{ width: 28, height: 28 }} />}</span>
             </div>
@@ -908,7 +908,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
         <MedMixList meds={form.medicines} onRemove={i => setForm(p => ({ ...p, medicines: p.medicines.filter((_, j) => j !== i) }))} />
       </div>}
 
-      {canEdit && <button onClick={save} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontFamily: "Cairo", fontSize: 18, fontWeight: 900, padding: "14px 24px", marginBottom: 18, borderRadius: 26, color: "#fff", cursor: "pointer", background: "linear-gradient(180deg,#14305f,#0a1730)", border: "2px solid #F2B63C", boxShadow: "0 10px 20px rgba(0,0,0,.55), 0 0 14px rgba(242,182,60,.25), inset 0 1px 0 rgba(255,255,255,.2)" }}><img src={ph("d-print.png")} alt="" style={{ width: 30, height: 30 }} />حفظ تسجيل اليوم</button>}
+      {canEdit && <button onClick={save} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontFamily: "Cairo", fontSize: 18, fontWeight: 900, padding: "14px 24px", marginBottom: 18, borderRadius: 26, color: "#fff", cursor: "pointer", background: "linear-gradient(180deg,#145F2D,#0F4923)", border: "2px solid #FFE53B", boxShadow: "0 10px 20px rgba(0,0,0,.55), 0 0 14px rgba(190,255,190,.25), inset 0 1px 0 rgba(255,255,255,.2)" }}><img src={ph("d-print.png")} alt="" style={{ width: 30, height: 30 }} />حفظ تسجيل اليوم</button>}
 
       {session.dailyRecords.length > 0 && (
         <div>
@@ -1035,16 +1035,16 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
         const la = ageOf(lw);
         const ex = hasExpectedTable ? breedExpectedWeight(siteBreed, la, siteReceiveWeight) : null;
         const dif = ex != null ? num(lw.avgWeight) - ex : null;
-        const GOLD = "#F2B63C";
+        const GOLD = "#FFE53B";
         return (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-              <div style={{ position: "relative", background: "linear-gradient(160deg,#17408a,#0a1a3c)", border: "1.5px solid rgba(120,160,230,.6)", borderRadius: 24, padding: "10px 10px", minHeight: 140, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+              <div style={{ position: "relative", background: "linear-gradient(160deg,#178A3D,#0E5626)", border: "1.5px solid rgba(120,230,157,.6)", borderRadius: 24, padding: "10px 10px", minHeight: 140, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
 
 
                 <div style={{ position: "relative", textAlign: "center" }}>
                   <div style={{ fontSize: 12, fontWeight: 800 }}>آخر وزن (يوم {la})</div>
-                  <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 14, textShadow: "0 2px 8px rgba(242,182,60,.4)" }}>{lw.avgWeight} <span style={{ fontSize: 16 }}>جم</span></div>
+                  <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 14, textShadow: "0 2px 8px rgba(190,255,190,.4)" }}>{lw.avgWeight} <span style={{ fontSize: 16 }}>جم</span></div>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 6 }}><img src={ph("w-scale.png")} alt="" style={{ width: 40, height: 40, objectFit: "contain" }} /><img src={ph("w-chick.png")} alt="" style={{ height: 62, objectFit: "contain" }} /></div>
               </div>
@@ -1053,7 +1053,7 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
 
                 <div style={{ position: "relative", textAlign: "center" }}>
                   <div style={{ fontSize: 13, fontWeight: 800 }}>المتوقع</div>
-                  <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 4, textShadow: "0 2px 8px rgba(242,182,60,.4)" }}>{ex != null ? ex.toFixed(0) : "-"} <span style={{ fontSize: 16 }}>جم</span></div>
+                  <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 4, textShadow: "0 2px 8px rgba(190,255,190,.4)" }}>{ex != null ? ex.toFixed(0) : "-"} <span style={{ fontSize: 16 }}>جم</span></div>
                   {dif !== null && <div style={{ fontSize: 12, fontWeight: 800, color: dif >= 0 ? "#b6ffc0" : "#ffd2cd", marginTop: 2 }}>{dif >= 0 ? "+" : "-"} {Math.abs(dif).toFixed(0)} {dif >= 0 ? "فوق" : "تحت"} المتوقع</div>}
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 6 }}><img src={ph("w-trend.png")} alt="" style={{ width: 46, height: 40, objectFit: "contain" }} /><img src={ph("w-scale.png")} alt="" style={{ width: 40, height: 40, objectFit: "contain" }} /></div>
@@ -1063,7 +1063,7 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
         );
       })()}
       {canEdit && session.weeklyWeights.length > 0 && (
-        <div onClick={() => setShowForm(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#FFD36B,#D9951A)", borderRadius: 30, padding: "9px 16px", marginBottom: 14, cursor: "pointer", color: "#2a1b05", boxShadow: "0 8px 16px rgba(217,149,26,.4), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.4)" }}>
+        <div onClick={() => setShowForm(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#FFF27A,#E6B800)", borderRadius: 30, padding: "9px 16px", marginBottom: 14, cursor: "pointer", color: "#2a1b05", boxShadow: "0 8px 16px rgba(217,149,26,.4), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.4)" }}>
           <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 17, fontWeight: 900 }}><img src={ph("w-scale2.png")} alt="" style={{ width: 32, height: 32, borderRadius: 8 }} />تسجيل وزن جديد</span>
           <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 900 }}>{showForm ? "▲ إغلاق" : <>إضافة +<img src={ph("w-plus.png")} alt="" style={{ width: 34, height: 34, borderRadius: "50%" }} /></>}</span>
         </div>
@@ -1102,26 +1102,26 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
               const above = expected != null ? num(w.avgWeight) >= expected : null;
               const fcrBad = !(num(fcr) < 2);
               return (
-                <div key={w.id} style={{ background: "linear-gradient(160deg,#17356c,#0a1730)", border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 22, padding: "10px 10px", color: "#fff", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+                <div key={w.id} style={{ background: "linear-gradient(160deg,#176C33,#0F4923)", border: "1.5px solid rgba(190,255,190,.6)", borderRadius: 22, padding: "10px 10px", color: "#fff", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     {canEdit && <div onClick={() => setEditW({ ...w })} style={{ display: "flex", alignItems: "center", gap: 4, padding: "9px 8px", borderRadius: 14, border: "1.5px solid #4a86d8", background: "linear-gradient(180deg,#2457b0,#0d2a5e)", fontSize: 12, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 4px 8px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}><img src={ph("w-edit.png")} alt="" style={{ width: 16, height: 20, borderRadius: 3 }} />تعديل</div>}
                     <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "2px solid #5fe06f", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 15, flexShrink: 0 }}>{ageDays}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 17, fontWeight: 900 }}>{w.avgWeight} جم {above !== null && <span style={{ fontSize: 10.5, fontWeight: 800, color: above ? "#6cf08a" : "#ff8b82" }}>{above ? "أعلى من المتوقع" : "أقل من المتوقع"}</span>}</div>
-                      <div style={{ fontSize: 11, color: "#c7d2de" }}>{expected != null ? `المتوقع ${expected.toFixed(0)} جم - ` : ""}علف {tf.toFixed(0)} كجم</div>
+                      <div style={{ fontSize: 11, color: "#C7DECF" }}>{expected != null ? `المتوقع ${expected.toFixed(0)} جم - ` : ""}علف {tf.toFixed(0)} كجم</div>
                     </div>
-                    <div style={{ width: 2, alignSelf: "stretch", background: "linear-gradient(180deg,transparent,#F2B63C,transparent)" }} />
+                    <div style={{ width: 2, alignSelf: "stretch", background: "linear-gradient(180deg,transparent,#FFE53B,transparent)" }} />
                     {isAdmin && canEdit && <div onClick={() => setConfirm({ msg: "هتمسح الوزن ده؟", fn: () => onUpdate({ ...session, weeklyWeights: session.weeklyWeights.filter(x => x.id !== w.id) }) })} style={{ display: "flex", alignItems: "center", gap: 4, padding: "9px 8px", borderRadius: 14, border: "1.5px solid #ff6b63", background: "linear-gradient(180deg,#e0352b,#8a120c)", fontSize: 12, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 4px 8px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}><img src={ph("w-trash.png")} alt="" style={{ width: 16, height: 18, borderRadius: 3 }} />حذف</div>}
                     <div style={{ textAlign: "center", padding: "4px 8px", borderRadius: 12, flexShrink: 0, minWidth: 48, background: fcrBad ? "linear-gradient(180deg,#d1281d,#7a0f09)" : "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: `1.5px solid ${fcrBad ? "#ff6b63" : "#8ad43a"}`, boxShadow: "inset 0 2px 0 rgba(255,255,255,.3)" }}><div style={{ fontSize: 11, fontWeight: 900 }}>FCR</div><div style={{ fontSize: 16, fontWeight: 900 }}>{fcr}</div></div>
                   </div>
-                  {w.note && <div style={{ fontSize: 11, color: "#c7d2de", marginTop: 6 }}>📝 {w.note}</div>}
+                  {w.note && <div style={{ fontSize: 11, color: "#C7DECF", marginTop: 6 }}>📝 {w.note}</div>}
                 </div>
               );
             })}
           </div>
           <div style={{ margin: "14px -14px 0", height: 110, overflow: "hidden", position: "relative" }}>
             <img src={ph("w-banner.jpg")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#0A121B 0%,transparent 35%)" }} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#12311D 0%,transparent 35%)" }} />
           </div>
         </div>
       )}
@@ -1291,13 +1291,13 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
       )}
 
       {allMeds.length === 0 ? (
-        <div style={{ textAlign: "center", color: "#9fb0c2", padding: 30 }}><div style={{ fontSize: 36 }}>💊</div><p>لا توجد أدوية مسجلة</p></div>
+        <div style={{ textAlign: "center", color: "#9FC2AB", padding: 30 }}><div style={{ fontSize: 36 }}>💊</div><p>لا توجد أدوية مسجلة</p></div>
       ) : (
         <>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(160deg,#17356c,#0a1730)", border: "1.5px solid rgba(242,182,60,.6)", color: "#fff", borderRadius: 24, padding: "12px 14px", boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(160deg,#176C33,#0F4923)", border: "1.5px solid rgba(190,255,190,.6)", color: "#fff", borderRadius: 24, padding: "12px 14px", boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
             <div style={{ display: "flex", gap: 10 }}>
-              <div style={{ textAlign: "center", minWidth: 80, background: "linear-gradient(180deg,#1b3b78,#0c1d3f)", border: "1.5px solid rgba(120,160,230,.45)", borderRadius: 16, padding: "6px 10px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}><div style={{ fontSize: 11, color: "#d5dde8" }}>أدوية مختلفة</div><div style={{ fontSize: 24, fontWeight: 900, color: "#F2B63C" }}>{Object.keys(summary).length}</div></div>
-              <div style={{ textAlign: "center", minWidth: 80, background: "linear-gradient(180deg,#1b3b78,#0c1d3f)", border: "1.5px solid rgba(120,160,230,.45)", borderRadius: 16, padding: "6px 10px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}><div style={{ fontSize: 11, color: "#d5dde8" }}>أيام علاج</div><div style={{ fontSize: 24, fontWeight: 900, color: "#F2B63C" }}>{new Set(allMeds.map(m => m.date)).size}</div></div>
+              <div style={{ textAlign: "center", minWidth: 80, background: "linear-gradient(180deg,#1B783A,#105627)", border: "1.5px solid rgba(120,230,157,.45)", borderRadius: 16, padding: "6px 10px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}><div style={{ fontSize: 11, color: "#D5E8DB" }}>أدوية مختلفة</div><div style={{ fontSize: 24, fontWeight: 900, color: "#FFE53B" }}>{Object.keys(summary).length}</div></div>
+              <div style={{ textAlign: "center", minWidth: 80, background: "linear-gradient(180deg,#1B783A,#105627)", border: "1.5px solid rgba(120,230,157,.45)", borderRadius: 16, padding: "6px 10px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}><div style={{ fontSize: 11, color: "#D5E8DB" }}>أيام علاج</div><div style={{ fontSize: 24, fontWeight: 900, color: "#FFE53B" }}>{new Set(allMeds.map(m => m.date)).size}</div></div>
             </div>
             <div onClick={() => setShowReport(true)} style={{ display: "flex", alignItems: "center", gap: 6, background: "linear-gradient(180deg,#f2f2f2,#bdbdbd)", color: "#222", borderRadius: 14, padding: "9px 14px", fontSize: 13, fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 2px 0 #fff" }}><img src={ph("b-print.png")} alt="" style={{ width: 22, height: 22 }} />طباعة</div>
           </div>
@@ -1305,16 +1305,16 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
           <div style={{ fontSize: 13, fontWeight: 900, margin: "14px 4px 8px", color: "#fff" }}>ملخص الأدوية</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {Object.entries(summary).map(([key, info], i) => (
-              <div key={i} style={{ background: "linear-gradient(160deg,#17356c,#0a1730)", border: "1.5px solid rgba(242,182,60,.5)", color: "#fff", borderRadius: 20, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+              <div key={i} style={{ background: "linear-gradient(160deg,#176C33,#0F4923)", border: "1.5px solid rgba(190,255,190,.5)", color: "#fff", borderRadius: 20, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
                 <img src={ph("b-t4.png")} alt="" style={{ width: 38, height: 38, objectFit: "contain", flexShrink: 0, borderRadius: 10 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 800 }}>{info.displayName}</div>
-                  <div style={{ fontSize: 11, color: "#c7d2de" }}>آخر استخدام {info.dates[info.dates.length - 1]}</div>
-                  {info.variantCount > 1 && <div style={{ fontSize: 10, color: "#c7d2de" }}>(جمعنا {info.variantCount} أشكال كتابة متشابهة)</div>}
+                  <div style={{ fontSize: 11, color: "#C7DECF" }}>آخر استخدام {info.dates[info.dates.length - 1]}</div>
+                  {info.variantCount > 1 && <div style={{ fontSize: 10, color: "#C7DECF" }}>(جمعنا {info.variantCount} أشكال كتابة متشابهة)</div>}
                 </div>
                 <div style={{ textAlign: "center", flexShrink: 0 }}>
-                  <div style={{ fontSize: 15, fontWeight: 900, color: "#F2B63C" }}>{info.count} يوم</div>
-                  <div style={{ fontSize: 11, color: "#c7d2de" }}>{info.totalHours ? `${info.totalHours} ساعة` : "-"}</div>
+                  <div style={{ fontSize: 15, fontWeight: 900, color: "#FFE53B" }}>{info.count} يوم</div>
+                  <div style={{ fontSize: 11, color: "#C7DECF" }}>{info.totalHours ? `${info.totalHours} ساعة` : "-"}</div>
                 </div>
               </div>
             ))}
@@ -1326,7 +1326,7 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
               (acc[m.date] = acc[m.date] || []).push(m);
               return acc;
             }, {})).sort((a, b) => a[0] > b[0] ? -1 : 1).map(([date, meds]) => (
-              <div key={date} style={{ background: "linear-gradient(160deg,#17356c,#0a1730)", border: "1.5px solid rgba(242,182,60,.5)", color: "#fff", borderRadius: 20, padding: "10px 12px", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+              <div key={date} style={{ background: "linear-gradient(160deg,#176C33,#0F4923)", border: "1.5px solid rgba(190,255,190,.5)", color: "#fff", borderRadius: 20, padding: "10px 12px", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                   <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "2px solid #5fe06f", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 14 }}>{meds[0].age}</div>
                   <div style={{ fontSize: 13, fontWeight: 800 }}>{date}</div>
@@ -1336,9 +1336,9 @@ function MedicineTab({ session, onEditMed, onDeleteMed, barnName, siteName, curr
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 12, fontWeight: 800 }}>
                         {m.name}
-                        {m.mixId && meds.filter(x => x.mixId === m.mixId).length > 1 && <span style={{ fontSize: 10, background: "rgba(242,182,60,.2)", color: "#F2B63C", borderRadius: 8, padding: "1px 7px", marginRight: 6 }}>🔗 نفس الخزان</span>}
+                        {m.mixId && meds.filter(x => x.mixId === m.mixId).length > 1 && <span style={{ fontSize: 10, background: "rgba(190,255,190,.2)", color: "#FFE53B", borderRadius: 8, padding: "1px 7px", marginRight: 6 }}>🔗 نفس الخزان</span>}
                       </div>
-                      <div style={{ fontSize: 11, color: "#c7d2de" }}>{m.conc || "-"} · {m.hours ? `${m.hours} ساعة` : "-"}</div>
+                      <div style={{ fontSize: 11, color: "#C7DECF" }}>{m.conc || "-"} · {m.hours ? `${m.hours} ساعة` : "-"}</div>
                     </div>
                     {(onEditMed || onDeleteMed) && (
                       <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
@@ -1366,15 +1366,15 @@ function DaySummaryTab({ session, hideFeed }) {
   const shiftDay = (n) => { const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); setDate(d.toISOString().split("T")[0]); };
   const cardSh = { margin: 0, borderRadius: 20, boxShadow: `0 8px 20px rgba(${hexToRgb(C.accentD)},.15)` };
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A";
-  const BP = "linear-gradient(160deg,#17356c,#0a1730)";
-  const arrow = { width: 44, height: 44, borderRadius: "50%", border: `2px solid ${GOLD}`, background: "linear-gradient(180deg,#16294f,#0a1730)", color: "#fff", fontSize: 22, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800";
+  const BP = "linear-gradient(160deg,#176C33,#0F4923)";
+  const arrow = { width: 44, height: 44, borderRadius: "50%", border: `2px solid ${GOLD}`, background: "linear-gradient(180deg,#165029,#0F4923)", color: "#fff", fontSize: 22, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
   const fade = { WebkitMaskImage: "linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent)", maskImage: "linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent)" };
   const shift = (title, img, bgImg, mort, feed) => (
-    <div style={{ background: BP, border: "1.5px solid rgba(242,182,60,.55)", borderRadius: 24, overflow: "hidden", boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
-      <div style={{ position: "relative", height: 62, background: "#0a1730" }}>
+    <div style={{ background: BP, border: "1.5px solid rgba(190,255,190,.55)", borderRadius: 24, overflow: "hidden", boxShadow: "0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+      <div style={{ position: "relative", height: 62, background: "#0F4923" }}>
         <img src={ph(bgImg)} alt="" style={{ position: "absolute", left: 0, top: 0, width: "70%", height: "100%", objectFit: "cover", ...fade }} />
-        <div style={{ position: "absolute", right: 0, top: 0, height: "100%", display: "flex", alignItems: "center", gap: 8, padding: "0 16px 0 40px", background: "linear-gradient(90deg,transparent,#0f2248 35%)", clipPath: "none" }}>
+        <div style={{ position: "absolute", right: 0, top: 0, height: "100%", display: "flex", alignItems: "center", gap: 8, padding: "0 16px 0 40px", background: "linear-gradient(90deg,transparent,#125428 35%)", clipPath: "none" }}>
           <span style={{ fontSize: 17, fontWeight: 900 }}>{title}</span>
           <img src={ph(img)} alt="" style={{ width: 34, height: 34, objectFit: "contain" }} />
         </div>
@@ -1396,7 +1396,7 @@ function DaySummaryTab({ session, hideFeed }) {
 
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: "linear-gradient(180deg,#14305f,#0a1730)", border: `1.5px solid ${GOLD}`, borderRadius: 40, padding: 8, marginBottom: 14, boxShadow: "0 8px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", background: "linear-gradient(180deg,#145F2D,#0F4923)", border: `1.5px solid ${GOLD}`, borderRadius: 40, padding: 8, marginBottom: 14, boxShadow: "0 8px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
         <button onClick={() => shiftDay(-1)} aria-label="اليوم السابق" style={arrow}>→</button>
         <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
           <input type="date" value={date} onChange={e => e.target.value && setDate(e.target.value)} style={{ width: "100%", border: "none", background: "transparent", textAlign: "center", fontFamily: "Cairo", fontSize: 18, fontWeight: 900, color: "#fff", outline: "none", colorScheme: "dark" }} />
@@ -1405,16 +1405,16 @@ function DaySummaryTab({ session, hideFeed }) {
         <button onClick={() => shiftDay(1)} aria-label="اليوم التالي" style={arrow}>←</button>
       </div>
       {!record ? (
-        <div style={{ textAlign: "center", color: "#9fb0c2", padding: 30 }}><div style={{ fontSize: 36 }}>📭</div><p>لم يتم التسجيل في هذا اليوم</p></div>
+        <div style={{ textAlign: "center", color: "#9FC2AB", padding: 30 }}><div style={{ fontSize: 36 }}>📭</div><p>لم يتم التسجيل في هذا اليوم</p></div>
       ) : (
         <>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {shift("شفت الليل", "b-moon.png", "b-nightbg.jpg", record.night.mortality, record.night.feed)}
             {shift("شفت النهار", "b-sun.png", "b-daybg.jpg", record.day.mortality, record.day.feed)}
           </div>
-          <div style={{ marginTop: 14, background: "linear-gradient(180deg,#FFD36B,#D9951A)", borderRadius: 26, padding: 3, boxShadow: "0 12px 24px rgba(217,149,26,.35), 0 10px 20px rgba(0,0,0,.5)" }}>
-            <div style={{ background: "linear-gradient(180deg,#FFD36B,#D9951A)", borderRadius: 24, padding: "8px 10px 0", textAlign: "center", color: "#2a1b05", fontSize: 18, fontWeight: 900, display: "flex", justifyContent: "center", alignItems: "center", gap: 8 }}>إجمالي اليوم <img src={ph("b-chart.png")} alt="" style={{ width: 22, height: 26 }} /></div>
-            <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: 10, background: "linear-gradient(180deg,#D9951A,#a86f0e)", borderRadius: "0 0 24px 24px" }}>
+          <div style={{ marginTop: 14, background: "linear-gradient(180deg,#FFF27A,#E6B800)", borderRadius: 26, padding: 3, boxShadow: "0 12px 24px rgba(217,149,26,.35), 0 10px 20px rgba(0,0,0,.5)" }}>
+            <div style={{ background: "linear-gradient(180deg,#FFF27A,#E6B800)", borderRadius: 24, padding: "8px 10px 0", textAlign: "center", color: "#2a1b05", fontSize: 18, fontWeight: 900, display: "flex", justifyContent: "center", alignItems: "center", gap: 8 }}>إجمالي اليوم <img src={ph("b-chart.png")} alt="" style={{ width: 22, height: 26 }} /></div>
+            <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: 10, background: "linear-gradient(180deg,#E6B800,#a86f0e)", borderRadius: "0 0 24px 24px" }}>
               {!hideFeed && (
                 <div style={{ position: "relative", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "1.5px solid #5fe06f", borderRadius: 18, padding: "12px 8px", minHeight: 84, overflow: "hidden", color: "#fff", boxShadow: "inset 0 2px 0 rgba(255,255,255,.3)" }}>
                   <img src={ph("b-sackbig.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
@@ -1466,9 +1466,9 @@ function FeedPerBirdTab({ session, barnName, siteName, currentUser }) {
   const birdsNow = rows.length ? rows[rows.length - 1].birds : num(session.birdCount);
   const cycleAvg = feedPerBirdG(totalFeed, birdsNow);
   const todayRow = rows.length ? rows[rows.length - 1] : null;
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A";
-  const BP = "linear-gradient(160deg,#17356c,#0a1730)";
-  const big = { background: BP, border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 26, boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff", position: "relative", overflow: "hidden" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800";
+  const BP = "linear-gradient(160deg,#176C33,#0F4923)";
+  const big = { background: BP, border: "1.5px solid rgba(190,255,190,.6)", borderRadius: 26, boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff", position: "relative", overflow: "hidden" };
   const ageNow = todayRow ? todayRow.age : "-";
   const fadeL = { WebkitMaskImage: "linear-gradient(90deg,#000 70%,transparent)", maskImage: "linear-gradient(90deg,#000 70%,transparent)" };
   return (
@@ -1526,23 +1526,23 @@ function FeedPerBirdTab({ session, barnName, siteName, currentUser }) {
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 34px", borderRadius: "28px 28px 0 0", background: `linear-gradient(180deg,#FFD36B,${GOLD2})`, color: "#2a1b05", fontSize: 19, fontWeight: 900, boxShadow: "0 6px 12px rgba(217,149,26,.4), inset 0 2px 0 rgba(255,255,255,.6)" }}><img src={ph("p-title.png")} alt="" style={{ width: 28, height: 30, borderRadius: 6 }} />سجل الاستهلاك اليومي</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 34px", borderRadius: "28px 28px 0 0", background: `linear-gradient(180deg,#FFF27A,${GOLD2})`, color: "#2a1b05", fontSize: 19, fontWeight: 900, boxShadow: "0 6px 12px rgba(217,149,26,.4), inset 0 2px 0 rgba(255,255,255,.6)" }}><img src={ph("p-title.png")} alt="" style={{ width: 28, height: 30, borderRadius: 6 }} />سجل الاستهلاك اليومي</div>
       </div>
-      {rows.length === 0 ? <div style={{ textAlign: "center", color: "#9fb0c2", padding: 30 }}><div style={{ fontSize: 36 }}>📭</div><p>لا توجد سجلات</p></div> : (
+      {rows.length === 0 ? <div style={{ textAlign: "center", color: "#9FC2AB", padding: 30 }}><div style={{ fontSize: 36 }}>📭</div><p>لا توجد سجلات</p></div> : (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {[...rows].map((r, i) => {
             const prev = i > 0 ? rows[i - 1].g : null;
             const diff = r.g !== null && prev !== null ? r.g - prev : null;
             return { r, diff };
           }).reverse().map(({ r, diff }, k) => (
-            <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(90deg,#102a58,#0a1730)", border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 18, overflow: "hidden", padding: "6px 10px 6px 0", boxShadow: "0 6px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff" }}>
-              <div style={{ minWidth: 92, alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", background: "linear-gradient(180deg,#ffffff,#dfe6ef)", color: "#14213a", borderRadius: "0 14px 14px 0", padding: "4px 8px" }}>
+            <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(90deg,#105828,#0F4923)", border: "1.5px solid rgba(190,255,190,.6)", borderRadius: 18, overflow: "hidden", padding: "6px 10px 6px 0", boxShadow: "0 6px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff" }}>
+              <div style={{ minWidth: 92, alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", background: "linear-gradient(180deg,#ffffff,#DFEFE4)", color: "#1A4C2B", borderRadius: "0 14px 14px 0", padding: "4px 8px" }}>
                 <div style={{ fontSize: 16, fontWeight: 900 }}>{fmtG(r.g)}</div>
                 <div style={{ fontSize: 11, fontWeight: 900, color: diff === null ? "#667" : diff >= 0 ? "#1e8a3a" : "#d1281d" }}>{diff === null ? "-" : `${Math.abs(diff).toFixed(1)} عن أمس ${diff >= 0 ? "↑" : "↓"}`}</div>
               </div>
               <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}>
                 <div style={{ fontSize: 14, fontWeight: 900 }}>{r.date}</div>
-                <div style={{ fontSize: 11.5, color: "#c7d2de" }}>علف {r.feed.toFixed(0)} · طيور {r.birds.toLocaleString()}</div>
+                <div style={{ fontSize: 11.5, color: "#C7DECF" }}>علف {r.feed.toFixed(0)} · طيور {r.birds.toLocaleString()}</div>
               </div>
               <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "2px solid #5fe06f", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 15, flexShrink: 0 }}>{r.age}</div>
               <img src={ph("p-cal2.png")} alt="" style={{ width: 24, height: 28, flexShrink: 0 }} />
@@ -1550,10 +1550,10 @@ function FeedPerBirdTab({ session, barnName, siteName, currentUser }) {
           ))}
         </div>
       )}
-      <div style={{ position: "relative", margin: "14px -14px 0", height: 110, overflow: "hidden", background: "#0A121B" }}>
+      <div style={{ position: "relative", margin: "14px -14px 0", height: 110, overflow: "hidden", background: "#12311D" }}>
         <img src={ph("p-chicks.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "100%", ...fadeL }} />
         <img src={ph("p-sackb.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "100%", WebkitMaskImage: "linear-gradient(270deg,#000 70%,transparent)", maskImage: "linear-gradient(270deg,#000 70%,transparent)" }} />
-        <div onClick={() => setShowReport(true)} style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 10, padding: "12px 30px", borderRadius: 30, background: `linear-gradient(180deg,#FFD36B,${GOLD2})`, color: "#2a1b05", fontSize: 19, fontWeight: 900, cursor: "pointer", whiteSpace: "nowrap", border: "2px solid #fff3c4", boxShadow: "0 8px 16px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.6)" }}><img src={ph("b-print.png")} alt="" style={{ width: 28, height: 28, borderRadius: 6 }} />طباعة التقرير</div>
+        <div onClick={() => setShowReport(true)} style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 10, padding: "12px 30px", borderRadius: 30, background: `linear-gradient(180deg,#FFF27A,${GOLD2})`, color: "#2a1b05", fontSize: 19, fontWeight: 900, cursor: "pointer", whiteSpace: "nowrap", border: "2px solid #fff3c4", boxShadow: "0 8px 16px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.6)" }}><img src={ph("b-print.png")} alt="" style={{ width: 28, height: 28, borderRadius: 6 }} />طباعة التقرير</div>
       </div>
     </div>
   );
@@ -1568,13 +1568,13 @@ function SummaryTab({ session }) {
   const lastW = (session.weeklyWeights || []).slice(-1)[0];
   const fcr = lastW ? calcFCR(totalFeed, num(lastW.avgWeight), remaining) : "-";
 
-  const GOLD = "#F2B63C";
-  const BP = "linear-gradient(160deg,#17356c,#0a1730)";
-  const box = { background: BP, border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 24, color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B";
+  const BP = "linear-gradient(160deg,#176C33,#0F4923)";
+  const box = { background: BP, border: "1.5px solid rgba(190,255,190,.6)", borderRadius: 24, color: "#fff", position: "relative", overflow: "hidden", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
   const fadeL = { WebkitMaskImage: "linear-gradient(90deg,#000 65%,transparent)", maskImage: "linear-gradient(90deg,#000 65%,transparent)" };
   const fadeR = { WebkitMaskImage: "linear-gradient(270deg,#000 65%,transparent)", maskImage: "linear-gradient(270deg,#000 65%,transparent)" };
   const cell = (img, label, val, border) => (
-    <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 6, padding: "0 6px", borderLeft: border ? "2px solid rgba(242,182,60,.7)" : "none", minWidth: 0 }}>
+    <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 6, padding: "0 6px", borderLeft: border ? "2px solid rgba(190,255,190,.7)" : "none", minWidth: 0 }}>
       <img src={ph(img)} alt="" style={{ width: 42, height: 46, objectFit: "contain", flexShrink: 0 }} />
       <div style={{ minWidth: 0, textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>{label}</div><div style={{ fontSize: 19, fontWeight: 900, color: GOLD }}>{val}</div></div>
     </div>
@@ -1609,7 +1609,7 @@ function SummaryTab({ session }) {
         </div>
       </div>
       {lastW && (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#ffffff,#e3e9f1)", border: "2px solid #F2B63C", borderRadius: 26, padding: "10px 18px", color: "#14213a", boxShadow: "0 8px 16px rgba(0,0,0,.5)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(180deg,#ffffff,#E3F1E8)", border: "2px solid #FFE53B", borderRadius: 26, padding: "10px 18px", color: "#1A4C2B", boxShadow: "0 8px 16px rgba(0,0,0,.5)" }}>
           <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 900 }}><img src={ph("s2-chart.png")} alt="" style={{ width: 30, height: 32 }} />آخر متوسط وزن</span>
           <span style={{ fontSize: 24, fontWeight: 900 }}>{lastW.avgWeight} جم</span>
         </div>
@@ -1687,13 +1687,13 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
   });
   const itemTotalsList = Object.entries(itemTotals).filter(([name]) => name !== "علف (استهلاك يومي)").map(([name, v]) => ({ name, in: v.in, out: v.out, ret: v.ret, balance: v.in - v.out - v.ret }));
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
-  const panel = { background: "linear-gradient(160deg,#1d2e44,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
+  const panel = { background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
   const itemImg = (name) => (name || "").includes("بادي") ? ph("f-chick.jpg") : ph("f-hen.jpg");
   const spentPct = totalIn > 0 ? Math.min(100, Math.round(((totalOut + totalReturned) / totalIn) * 100)) : 0;
 
   return (
-    <div style={{ padding: "14px 14px 20px", background: "#0A121B", color: "#fff", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 20px", background: "#12311D", color: "#fff", minHeight: "100vh" }}>
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {editRec && (
         <div className="modal-bg">
@@ -1755,7 +1755,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
           <img src={ph("f-titlewheat.png")} alt="" style={{ width: 34, height: 34, borderRadius: 8, flexShrink: 0 }} />
           <div onClick={() => setShowReport(true)} style={{ padding: "8px 12px", borderRadius: 14, border: "1.5px solid #33c24d", background: "linear-gradient(180deg,#154d27,#0a2a14)", color: "#a8f0b4", fontSize: 12, fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 10px rgba(0,0,0,.5)", flexShrink: 0 }}>🖨️ تقرير</div>
         </div>
-        <div style={{ fontSize: 10.5, color: "#c7d2de", textAlign: "center", marginTop: 8 }}>مخزن مشترك لكل العنابر – يُسحب منه تلقائياً عند تسجيل العلف اليومي</div>
+        <div style={{ fontSize: 10.5, color: "#C7DECF", textAlign: "center", marginTop: 8 }}>مخزن مشترك لكل العنابر – يُسحب منه تلقائياً عند تسجيل العلف اليومي</div>
       </div>
 
       <div style={{ ...panel, overflow: "hidden", marginBottom: 14, position: "relative", borderRadius: 28 }}>
@@ -1772,16 +1772,16 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
         </div>
         <div style={{ padding: "6px 16px 0" }}>
           <div style={{ height: 14, background: "rgba(255,255,255,.1)", borderRadius: 8, overflow: "hidden", boxShadow: "inset 0 3px 6px rgba(0,0,0,.6)" }}>
-            <div style={{ width: `${spentPct}%`, height: "100%", background: `linear-gradient(180deg, #FFD36B, ${GOLD2})`, borderRadius: 8, boxShadow: "inset 0 2px 0 rgba(255,255,255,.5)" }} />
+            <div style={{ width: `${spentPct}%`, height: "100%", background: `linear-gradient(180deg, #FFF27A, ${GOLD2})`, borderRadius: 8, boxShadow: "inset 0 2px 0 rgba(255,255,255,.5)" }} />
           </div>
-          <div style={{ fontSize: 11, color: "#c7d2de", textAlign: "right", margin: "5px 0 10px" }}>تم صرف {spentPct}% من الوارد</div>
+          <div style={{ fontSize: 11, color: "#C7DECF", textAlign: "right", margin: "5px 0 10px" }}>تم صرف {spentPct}% من الوارد</div>
         </div>
-        <div style={{ margin: "0 12px 14px", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", textAlign: "center", background: "linear-gradient(180deg,#0e1826,#162338)", border: "1.5px solid rgba(255,255,255,.12)", borderRadius: 22, padding: "10px 0", boxShadow: "inset 0 4px 10px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.1)" }}>
+        <div style={{ margin: "0 12px 14px", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", textAlign: "center", background: "linear-gradient(180deg,#163C23,#1D492C)", border: "1.5px solid rgba(255,255,255,.12)", borderRadius: 22, padding: "10px 0", boxShadow: "inset 0 4px 10px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.1)" }}>
           {[["f-in", totalIn, "وارد"], ["f-out", totalOut, "صادر"], ["f-ret", totalReturned, "مرتجع"]].map(([ic, v, l], i) => (
-            <div key={l} style={{ borderLeft: i < 2 ? "1px solid rgba(242,182,60,.35)" : "none" }}>
+            <div key={l} style={{ borderLeft: i < 2 ? "1px solid rgba(190,255,190,.35)" : "none" }}>
               <img src={ph(`${ic}.png`)} alt="" style={{ width: 30, height: 30, objectFit: "contain", borderRadius: "50%" }} />
               <div style={{ fontSize: 20, fontWeight: 900 }}>{v.toLocaleString()}</div>
-              <div style={{ fontSize: 11, color: "#c7d2de" }}>{l}</div>
+              <div style={{ fontSize: 11, color: "#C7DECF" }}>{l}</div>
             </div>
           ))}
         </div>
@@ -1791,7 +1791,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
             <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: "linear-gradient(180deg,#2f9a3f,#0f5a23)", color: "#fff", border: "1.5px solid #4be063", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: openForm === "received" ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)" }}>⬇️ إضافة وارد</button>
-            <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: "linear-gradient(180deg,#1f3f6e,#0b1c36)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: openForm === "returned" ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>↩️ مرتجع للمكتب</button>
+            <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: "linear-gradient(180deg,#1F6E39,#104F25)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: openForm === "returned" ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>↩️ مرتجع للمكتب</button>
           </div>
           {openForm === "received" && (
           <div className="card">
@@ -1834,7 +1834,7 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
             <div key={b.barn} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 4px", borderTop: "1px solid rgba(255,255,255,.1)" }}>
               <img src={ph("f-b1.png")} alt="" style={{ width: 28, height: 26, borderRadius: 6, flexShrink: 0 }} />
               <span style={{ width: 52, fontSize: 13, fontWeight: 800, flexShrink: 0 }}>{b.barn}</span>
-              <div style={{ flex: 1, height: 12, background: "rgba(255,255,255,.1)", borderRadius: 7, boxShadow: "inset 0 3px 5px rgba(0,0,0,.6)", overflow: "hidden" }}><div style={{ width: `${(b.total / mx) * 100}%`, height: "100%", background: `linear-gradient(180deg, #FFD36B, ${GOLD2})`, borderRadius: 7, boxShadow: "inset 0 2px 0 rgba(255,255,255,.5)" }} /></div>
+              <div style={{ flex: 1, height: 12, background: "rgba(255,255,255,.1)", borderRadius: 7, boxShadow: "inset 0 3px 5px rgba(0,0,0,.6)", overflow: "hidden" }}><div style={{ width: `${(b.total / mx) * 100}%`, height: "100%", background: `linear-gradient(180deg, #FFF27A, ${GOLD2})`, borderRadius: 7, boxShadow: "inset 0 2px 0 rgba(255,255,255,.5)" }} /></div>
               <span style={{ width: 62, fontSize: 13, fontWeight: 900, textAlign: "left", flexShrink: 0 }}>{b.total.toLocaleString()}</span>
             </div>
           ));
@@ -1849,12 +1849,12 @@ function SiteStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack })
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
             {itemTotalsList.map((it, i) => (
-              <div key={i} style={{ display: "flex", flexDirection: "row-reverse", alignItems: "center", gap: 8, background: "linear-gradient(160deg,#15233a,#0a121c)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 18, padding: 6, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)" }}>
+              <div key={i} style={{ display: "flex", flexDirection: "row-reverse", alignItems: "center", gap: 8, background: "linear-gradient(160deg,#1B4B2B,#12331D)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 18, padding: 6, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)" }}>
                 <img src={itemImg(it.name)} alt="" style={{ width: 62, height: 62, borderRadius: 16, objectFit: "cover", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.6)" }} />
                 <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}>
                   <div style={{ fontSize: 13, fontWeight: 800, wordBreak: "break-word" }}>{it.name}</div>
                   <div style={{ fontSize: 18, fontWeight: 900, color: it.balance >= 0 ? GOLD : "#ff6b63", lineHeight: 1.2 }}>{it.balance.toLocaleString()} <span style={{ fontSize: 10, fontWeight: 700 }}>كجم</span></div>
-                  <div style={{ fontSize: 9, color: "#9fb0c2" }}>وارد {it.in.toLocaleString()} • صادر {it.out.toLocaleString()}{it.ret ? ` • مرتجع ${it.ret.toLocaleString()}` : ""}</div>
+                  <div style={{ fontSize: 9, color: "#9FC2AB" }}>وارد {it.in.toLocaleString()} • صادر {it.out.toLocaleString()}{it.ret ? ` • مرتجع ${it.ret.toLocaleString()}` : ""}</div>
                 </div>
               </div>
             ))}
@@ -2004,12 +2004,12 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
   const allRows = [...receivedList.map(r => ({ ...r, _type: "received" })), ...returnedList.map(r => ({ ...r, _type: "returned" }))];
   const filteredRows = allRows.filter(r => (!search || (r.name || "").toLowerCase().includes(search.toLowerCase())) && (!selectedItem || r.name === selectedItem)).sort((a, b) => a.date === b.date ? String(a.invoiceId || "").localeCompare(String(b.invoiceId || "")) : (a.date > b.date ? 1 : -1));
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
-  const panel = { background: "linear-gradient(160deg,#1d2e44,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
+  const panel = { background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
   const bottleFor = (name) => ((name || "").length % 2 ? ph("m-b1.png") : ph("m-b2.png"));
 
   return (
-    <div style={{ padding: "14px 14px 20px", background: "#0A121B", color: "#fff", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 20px", background: "#12311D", color: "#fff", minHeight: "100vh" }}>
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {editRec && (
         <div className="modal-bg">
@@ -2057,21 +2057,21 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
           <img src={ph("m-pill.png")} alt="" style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0 }} />
           <div onClick={() => setShowReport(true)} style={{ padding: "8px 12px", borderRadius: 14, border: "1.5px solid #33c24d", background: "linear-gradient(180deg,#154d27,#0a2a14)", color: "#a8f0b4", fontSize: 12, fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 10px rgba(0,0,0,.5)", flexShrink: 0 }}>🖨️ تقرير</div>
         </div>
-        <div style={{ fontSize: 10.5, color: "#c7d2de", textAlign: "center", marginTop: 8 }}>مخزن الدواء — وارد ومرتجع للمكتب، رصيد تراكمي بالكمية</div>
+        <div style={{ fontSize: 10.5, color: "#C7DECF", textAlign: "center", marginTop: 8 }}>مخزن الدواء — وارد ومرتجع للمكتب، رصيد تراكمي بالكمية</div>
       </div>
 
       {saved === "received" && <div className="alert alert-ok">✅ تم إضافة الوارد</div>}
       {saved === "returned" && <div className="alert alert-ok">✅ تم تسجيل المرتجع للمكتب</div>}
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#0b141f,#16243a)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#13361F,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
         <input style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#fff", fontFamily: "Cairo", fontSize: 14, padding: "11px 4px", minWidth: 0 }} placeholder="ابحث عن دواء..." value={search} onChange={e => setSearch(e.target.value)} />
         <span style={{ fontSize: 18, padding: "0 8px" }}>🔍</span>
       </div>
 
       {canEdit && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 14 }}>
-          <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: `linear-gradient(180deg, #FFD36B, ${GOLD2})`, color: "#2a1b05", border: "none", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: openForm === "received" ? "inset 0 4px 10px rgba(0,0,0,.45)" : "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)" }}>⬇️ إضافة فاتورة وارد</button>
-          <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: "linear-gradient(180deg,#1f3f6e,#0b1c36)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: openForm === "returned" ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>↩️ مرتجع للمكتب</button>
+          <button onClick={() => setOpenForm(openForm === "received" ? null : "received")} style={{ background: `linear-gradient(180deg, #FFF27A, ${GOLD2})`, color: "#2a1b05", border: "none", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: openForm === "received" ? "inset 0 4px 10px rgba(0,0,0,.45)" : "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)" }}>⬇️ إضافة فاتورة وارد</button>
+          <button onClick={() => setOpenForm(openForm === "returned" ? null : "returned")} style={{ background: "linear-gradient(180deg,#1F6E39,#104F25)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: openForm === "returned" ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>↩️ مرتجع للمكتب</button>
         </div>
       )}
 
@@ -2138,17 +2138,17 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
               </div>
               {selectedItem && <div style={{ fontSize: 11, color: GOLD, marginBottom: 6 }}>الفواتير معروضة لـ "{selectedItem}" فقط — اضغط عليه تاني لإلغاء التحديد</div>}
               {sorted.length === 0 ? (
-                <div style={{ textAlign: "center", color: "#9fb0c2", padding: 24 }}>{search ? "لا توجد نتائج مطابقة" : "لا توجد أدوية في المخزن"}</div>
+                <div style={{ textAlign: "center", color: "#9FC2AB", padding: 24 }}>{search ? "لا توجد نتائج مطابقة" : "لا توجد أدوية في المخزن"}</div>
               ) : (
-                <div style={{ background: "linear-gradient(180deg,#0e1826,#142034)", border: "1.5px solid rgba(255,255,255,.1)", borderRadius: 18, overflow: "hidden", boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
-                  <div style={{ display: "flex", alignItems: "center", padding: "9px 12px", fontSize: 12, fontWeight: 800, color: "#e5ebf2", borderBottom: "1px solid rgba(255,255,255,.1)" }}>
+                <div style={{ background: "linear-gradient(180deg,#163C23,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.1)", borderRadius: 18, overflow: "hidden", boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
+                  <div style={{ display: "flex", alignItems: "center", padding: "9px 12px", fontSize: 12, fontWeight: 800, color: "#E5F2E9", borderBottom: "1px solid rgba(255,255,255,.1)" }}>
                     <span style={{ flex: 1 }}>🏷️ الصنف</span><span style={{ width: 60, textAlign: "center" }}>وارد ↑</span><span style={{ width: 84, textAlign: "center" }}>الرصيد 🪙</span>
                   </div>
                   {visible.map((it) => {
                     const isSel = selectedItem === it.name;
                     const col = statusColor(it);
                     return (
-                      <div key={it.name} onClick={() => setSelectedItem(isSel ? null : it.name)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderTop: "1px solid rgba(255,255,255,.08)", cursor: "pointer", background: isSel ? "rgba(242,182,60,.18)" : undefined }}>
+                      <div key={it.name} onClick={() => setSelectedItem(isSel ? null : it.name)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderTop: "1px solid rgba(255,255,255,.08)", cursor: "pointer", background: isSel ? "rgba(190,255,190,.18)" : undefined }}>
                         <img src={bottleFor(it.name)} alt="" style={{ width: 28, height: 38, objectFit: "contain", borderRadius: 4, flexShrink: 0, filter: "drop-shadow(0 3px 4px rgba(0,0,0,.6))" }} />
                         <span style={{ width: 8, height: 8, borderRadius: "50%", background: col, boxShadow: `0 0 6px ${col}`, flexShrink: 0 }} />
                         <span style={{ flex: 1, fontSize: 13.5, fontWeight: 800, minWidth: 0, wordBreak: "break-word" }}>{it.name}</span>
@@ -2183,7 +2183,7 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}><div style={{ fontSize: 17, fontWeight: 900 }}>الفواتير</div><img src={ph("m-doc.png")} alt="" style={{ width: 28, height: 32, borderRadius: 4 }} /></div>
             </div>
             {invoices.map(inv => (
-              <div key={inv.key} style={{ background: "linear-gradient(160deg,#15233a,#0a121c)", border: `1.5px solid ${inv.type === "received" ? "rgba(51,224,90,.4)" : "rgba(255,107,99,.4)"}`, borderRadius: 18, padding: 10, marginBottom: 10, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)" }}>
+              <div key={inv.key} style={{ background: "linear-gradient(160deg,#1B4B2B,#12331D)", border: `1.5px solid ${inv.type === "received" ? "rgba(51,224,90,.4)" : "rgba(255,107,99,.4)"}`, borderRadius: 18, padding: 10, marginBottom: 10, boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
                   <strong style={{ fontSize: 14 }}>📅 {inv.date}</strong>
                   <span style={{ fontSize: 11.5, fontWeight: 800, padding: "4px 12px", borderRadius: 16, background: inv.type === "received" ? "linear-gradient(160deg, rgba(51,194,77,.4), rgba(10,70,25,.5))" : "linear-gradient(160deg, rgba(255,107,99,.4), rgba(80,20,20,.5))", border: `1px solid ${inv.type === "received" ? "#33c24d" : "#ff6b63"}`, color: inv.type === "received" ? "#a8f0b4" : "#ffb4ae" }}>{inv.type === "received" ? "✔ فاتورة وارد" : "↩ مرتجع للمكتب"} · {inv.rows.length} صنف</span>
@@ -2195,11 +2195,11 @@ function MedStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
                       {inv.rows.map(r => {
                         const isSel = selectedRec === r.id;
                         return (
-                          <tr key={r.id} onClick={() => setSelectedRec(isSel ? null : r.id)} style={{ cursor: "pointer", background: isSel ? "rgba(242,182,60,.18)" : undefined, borderTop: "1px solid rgba(255,255,255,.08)" }}>
+                          <tr key={r.id} onClick={() => setSelectedRec(isSel ? null : r.id)} style={{ cursor: "pointer", background: isSel ? "rgba(190,255,190,.18)" : undefined, borderTop: "1px solid rgba(255,255,255,.08)" }}>
                             <td style={{ padding: "8px 6px", fontWeight: 800 }}>💊 {r.name}</td>
                             <td style={{ padding: "8px 6px", textAlign: "center", fontWeight: 900, color: r._type === "received" ? "#33e05a" : "#ff6b63" }}>{r._type === "received" ? "+" : "-"}{r.qty}</td>
                             <td style={{ padding: "8px 6px", textAlign: "center" }}>{r.unit}</td>
-                            <td style={{ padding: "8px 6px", textAlign: "center", color: "#c7d2de" }}>{r.notes || "-"}</td>
+                            <td style={{ padding: "8px 6px", textAlign: "center", color: "#C7DECF" }}>{r.notes || "-"}</td>
                             {canEdit && <td style={{ padding: "6px" }}><div style={{ display: "flex", gap: 5, justifyContent: "center" }}><img src={ph("m-edit.png")} alt="تعديل" onClick={e => { e.stopPropagation(); setEditRec({ ...r }); }} style={{ width: 30, height: 30, borderRadius: 8, cursor: "pointer", boxShadow: "0 3px 6px rgba(0,0,0,.5)" }} />{isAdmin && <img src={ph("m-del.png")} alt="حذف" onClick={e => { e.stopPropagation(); deleteEntry(r._type, r.id); }} style={{ width: 30, height: 30, borderRadius: 8, cursor: "pointer", boxShadow: "0 3px 6px rgba(0,0,0,.5)" }} />}</div></td>}
                           </tr>
                         );
@@ -2259,7 +2259,7 @@ function SimpleReport({ title, badge, currentUser, sections, onClose }) {
       `}</style>
 
       <div className="np" style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 12 }}>
-        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1a73e8", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
+        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1AE85F", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
         <button onClick={onClose} style={{ padding: "8px 20px", background: "#eee", color: "#333", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>✕ إغلاق</button>
       </div>
 
@@ -2353,7 +2353,7 @@ function PrintReport({ session, siteName, barnName, currentUser, onClose, siteBr
         .a4footer{text-align:center;font-size:10px;color:#666;margin-top:20px;border-top:1px solid #000;padding-top:8px}
       `}</style>
       <div className="np" style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 12 }}>
-        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1a73e8", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
+        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1AE85F", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
         <button onClick={onClose} style={{ padding: "8px 20px", background: "#eee", color: "#333", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>✕ إغلاق</button>
       </div>
 
@@ -2635,23 +2635,23 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
     onUpdate(d);
   };
 
-  if (!session) return <div style={{ padding: 14, background: "#0A121B", minHeight: "100vh" }}><StartSession barnName={barnName} siteName={siteName} onStart={isAdmin ? startSession : null} onBack={onBack} defaultBreed={siteData.breed} defaultReceiveWeight={siteData.receiveWeight} /></div>;
+  if (!session) return <div style={{ padding: 14, background: "#12311D", minHeight: "100vh" }}><StartSession barnName={barnName} siteName={siteName} onStart={isAdmin ? startSession : null} onBack={onBack} defaultBreed={siteData.breed} defaultReceiveWeight={siteData.receiveWeight} /></div>;
 
 
   return (
-    <div style={{ padding: "14px 14px 20px", background: "#0A121B", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 20px", background: "#12311D", minHeight: "100vh" }}>
       {confirmAct && <Confirm msg={confirmAct.msg} onOk={() => { confirmAct.fn(); setConfirmAct(null); }} onCancel={() => setConfirmAct(null)} />}
       {showReport && <PrintReport session={session} siteName={siteName} barnName={barnName} currentUser={currentUser} onClose={() => setShowReport(false)} siteBreed={siteData.breed} siteReceiveWeight={siteData.receiveWeight} />}
 
-      <div style={{ background: "linear-gradient(160deg,#17356c,#0a1730)", border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 26, padding: 12, marginBottom: 12, color: "#fff", boxShadow: "0 14px 28px rgba(0,0,0,.6), 0 0 16px rgba(242,182,60,.2), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+      <div style={{ background: "linear-gradient(160deg,#176C33,#0F4923)", border: "1.5px solid rgba(190,255,190,.6)", borderRadius: 26, padding: 12, marginBottom: 12, color: "#fff", boxShadow: "0 14px 28px rgba(0,0,0,.6), 0 0 16px rgba(190,255,190,.2), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div onClick={onBack} style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(180deg,#154d27,#0a2a14)", border: "1.5px solid #33c24d", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, cursor: "pointer", flexShrink: 0, boxShadow: "0 4px 8px rgba(0,0,0,.5)" }}>→</div>
           <img src={ph("b-house.png")} alt="" style={{ width: 54, height: 54, objectFit: "contain", flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 22, fontWeight: 900 }}>{barnName}</div>
-            <div style={{ fontSize: 12, color: "#d5dde8", fontWeight: 600 }}>{siteName}</div>
+            <div style={{ fontSize: 12, color: "#D5E8DB", fontWeight: 600 }}>{siteName}</div>
           </div>
-          <div style={{ width: 2, alignSelf: "stretch", background: "linear-gradient(180deg,transparent,#F2B63C,transparent)" }} />
+          <div style={{ width: 2, alignSelf: "stretch", background: "linear-gradient(180deg,transparent,#FFE53B,transparent)" }} />
           <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 4px" }}>
             <div style={{ textAlign: "center" }}>
               <div style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.1, color: "#fff" }}>{calcAge(session.startDate)}</div>
@@ -2661,13 +2661,13 @@ function BarnPage({ siteId, barnName, data, onUpdate, canEdit, isAdmin, currentU
           </div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginTop: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1b3b78,#0c1d3f)", border: "1.5px solid rgba(120,160,230,.4)", borderRadius: 18, padding: "8px 10px", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1B783A,#105627)", border: "1.5px solid rgba(120,230,157,.4)", borderRadius: 18, padding: "8px 10px", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
             <img src={ph("b-cal2.png")} alt="" style={{ width: 28, height: 32, flexShrink: 0 }} />
-            <div style={{ minWidth: 0 }}><div style={{ fontSize: 11, color: "#d5dde8" }}>تاريخ البداية</div><div style={{ fontSize: 14, fontWeight: 900, color: "#F2B63C" }}>{session.startDate}</div></div>
+            <div style={{ minWidth: 0 }}><div style={{ fontSize: 11, color: "#D5E8DB" }}>تاريخ البداية</div><div style={{ fontSize: 14, fontWeight: 900, color: "#FFE53B" }}>{session.startDate}</div></div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1b3b78,#0c1d3f)", border: "1.5px solid rgba(120,160,230,.4)", borderRadius: 18, padding: "8px 10px", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#1B783A,#105627)", border: "1.5px solid rgba(120,230,157,.4)", borderRadius: 18, padding: "8px 10px", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
             <img src={ph("b-chick.png")} alt="" style={{ width: 40, height: 40, objectFit: "contain", flexShrink: 0 }} />
-            <div style={{ minWidth: 0 }}><div style={{ fontSize: 11, color: "#d5dde8" }}>عدد الطيور</div><div style={{ fontSize: 17, fontWeight: 900, color: "#F2B63C" }}>{num(session.birdCount).toLocaleString()}</div></div>
+            <div style={{ minWidth: 0 }}><div style={{ fontSize: 11, color: "#D5E8DB" }}>عدد الطيور</div><div style={{ fontSize: 17, fontWeight: 900, color: "#FFE53B" }}>{num(session.birdCount).toLocaleString()}</div></div>
           </div>
         </div>
         <div className="barn-actions" style={{ display: "flex", gap: 6, marginTop: 12, flexWrap: "wrap" }}>
@@ -3579,7 +3579,7 @@ function SiteReport({ siteId, data, currentUser, onClose }) {
       `}</style>
 
       <div className="np" style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 12 }}>
-        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1a73e8", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
+        <button onClick={() => window.print()} style={{ padding: "8px 20px", background: "#1AE85F", color: "#fff", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>🖨️ طباعة</button>
         <button onClick={onClose} style={{ padding: "8px 20px", background: "#eee", color: "#333", border: "none", borderRadius: 8, fontFamily: "Cairo", fontWeight: 700, cursor: "pointer" }}>✕ إغلاق</button>
       </div>
 
@@ -3698,11 +3698,11 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
 
   const rows = [...(gasStore.received || [])].sort((a, b) => a.date > b.date ? 1 : -1);
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
-  const panel = { background: "linear-gradient(160deg,#1d2e44,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
+  const panel = { background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
 
   return (
-    <div style={{ padding: "14px 14px 0", background: "#0A121B", color: "#fff", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 0", background: "#12311D", color: "#fff", minHeight: "100vh" }}>
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {editRec && (
         <div className="modal-bg">
@@ -3750,7 +3750,7 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
           <div style={{ flex: 1, textAlign: "center", fontSize: 15, fontWeight: 900, minWidth: 0 }}>خزان جاز {site.name} <img src={ph("g-title.png")} alt="" style={{ width: 20, height: 24, verticalAlign: "middle" }} /></div>
           <div onClick={onBack} style={{ padding: "8px 14px", borderRadius: 14, border: "1.5px solid #33c24d", background: "linear-gradient(180deg,#154d27,#0a2a14)", color: "#a8f0b4", fontSize: 12, fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 10px rgba(0,0,0,.5)", flexShrink: 0 }}>رجوع ←</div>
         </div>
-        <div style={{ fontSize: 10.5, color: "#c7d2de", textAlign: "center", marginTop: 8 }}>خزان جاز على مستوى الموقع — بالـ لتر — رصيد تراكمي (وارد فقط)</div>
+        <div style={{ fontSize: 10.5, color: "#C7DECF", textAlign: "center", marginTop: 8 }}>خزان جاز على مستوى الموقع — بالـ لتر — رصيد تراكمي (وارد فقط)</div>
       </div>
 
       {saved && <div className="alert alert-ok">✅ تم</div>}
@@ -3765,7 +3765,7 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
           if (!g || g.m !== m) { g = { m, total: 0, rows: [] }; months.push(g); }
           g.rows.push(r); g.total += num(r.qty);
         });
-        const tile = { display: "flex", alignItems: "center", gap: 8, justifyContent: "center", background: "linear-gradient(180deg,#16243a,#0b1522)", border: "1.5px solid rgba(120,160,230,.35)", borderRadius: 18, padding: "10px 6px", boxShadow: "0 6px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+        const tile = { display: "flex", alignItems: "center", gap: 8, justifyContent: "center", background: "linear-gradient(180deg,#1C4A2B,#12391F)", border: "1.5px solid rgba(120,230,157,.35)", borderRadius: 18, padding: "10px 6px", boxShadow: "0 6px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
         return (
           <>
             <div style={{ ...panel, padding: 0, marginBottom: 12, overflow: "hidden", position: "relative" }}>
@@ -3773,18 +3773,18 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
               <div style={{ position: "relative", padding: "14px 14px 0", textAlign: "right" }}>
                 <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>إجمالي الجاز الواصل</div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, justifyContent: "flex-start", height: 96 }}>
-                  <span style={{ fontSize: 40, fontWeight: 900, color: GOLD, textShadow: "0 3px 10px rgba(242,182,60,.45)" }}>{totalIn.toLocaleString()}</span>
+                  <span style={{ fontSize: 40, fontWeight: 900, color: GOLD, textShadow: "0 3px 10px rgba(190,255,190,.45)" }}>{totalIn.toLocaleString()}</span>
                   <span style={{ fontSize: 16, fontWeight: 800 }}>لتر</span>
                 </div>
               </div>
               <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, padding: "0 10px 12px" }}>
-                <div style={tile}><img src={ph("g-gauge.png")} alt="" style={{ width: 36, height: 28, objectFit: "contain" }} /><div style={{ textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 900 }}>{sortedRows[0] ? `${num(sortedRows[0].qty).toLocaleString()} لتر` : "-"}</div><div style={{ fontSize: 11, color: "#c7d2de" }}>كمية آخر شحنة</div></div></div>
-                <div style={tile}><img src={ph("g-cal.png")} alt="" style={{ width: 30, height: 32, objectFit: "contain" }} /><div style={{ textAlign: "center" }}><div style={{ fontSize: 14, fontWeight: 900 }}>{lastDate || "-"}</div><div style={{ fontSize: 11, color: "#c7d2de" }}>تاريخ آخر شحنة</div></div></div>
+                <div style={tile}><img src={ph("g-gauge.png")} alt="" style={{ width: 36, height: 28, objectFit: "contain" }} /><div style={{ textAlign: "center" }}><div style={{ fontSize: 15, fontWeight: 900 }}>{sortedRows[0] ? `${num(sortedRows[0].qty).toLocaleString()} لتر` : "-"}</div><div style={{ fontSize: 11, color: "#C7DECF" }}>كمية آخر شحنة</div></div></div>
+                <div style={tile}><img src={ph("g-cal.png")} alt="" style={{ width: 30, height: 32, objectFit: "contain" }} /><div style={{ textAlign: "center" }}><div style={{ fontSize: 14, fontWeight: 900 }}>{lastDate || "-"}</div><div style={{ fontSize: 11, color: "#C7DECF" }}>تاريخ آخر شحنة</div></div></div>
               </div>
             </div>
 
             {canEdit && (
-              <button onClick={() => setOpenForm(v => !v)} style={{ width: "100%", background: "linear-gradient(180deg,#1f3f6e,#0b1c36)", color: "#4dff6a", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 15, cursor: "pointer", marginBottom: 12, boxShadow: openForm ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>{openForm ? "✖ إغلاق" : "⊕ إضافة وارد جاز"}</button>
+              <button onClick={() => setOpenForm(v => !v)} style={{ width: "100%", background: "linear-gradient(180deg,#1F6E39,#104F25)", color: "#4dff6a", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 15, cursor: "pointer", marginBottom: 12, boxShadow: openForm ? "inset 0 4px 10px rgba(0,0,0,.5)" : "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>{openForm ? "✖ إغلاق" : "⊕ إضافة وارد جاز"}</button>
             )}
 
             {canEdit && openForm && (
@@ -3813,15 +3813,15 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
                         <span style={{ display: "flex", alignItems: "center", gap: 6 }}>{g.m}<img src={ph("g-calh.png")} alt="" style={{ width: 20, height: 22 }} /></span>
                       </div>
                       {g.rows.map(r => (
-                        <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px", marginBottom: 8, background: "linear-gradient(160deg,#101c2e,#070d15)", border: "1.5px solid rgba(242,182,60,.4)", borderRadius: 16, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+                        <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 8px", marginBottom: 8, background: "linear-gradient(160deg,#184527,#0F2C18)", border: "1.5px solid rgba(190,255,190,.4)", borderRadius: 16, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
                           <img src={ph("g-fire.png")} alt="" style={{ width: 38, height: 38, borderRadius: 10, flexShrink: 0 }} />
                           <div style={{ flex: 1, minWidth: 0, textAlign: "center" }}>
                             <div style={{ fontSize: 14, fontWeight: 800 }}>{r.date}</div>
-                            {r.notes && <div style={{ fontSize: 11, color: "#c7d2de", wordBreak: "break-word" }}>{r.notes}</div>}
+                            {r.notes && <div style={{ fontSize: 11, color: "#C7DECF", wordBreak: "break-word" }}>{r.notes}</div>}
                           </div>
                           <div style={{ textAlign: "center", flexShrink: 0, minWidth: 54 }}>
                             <div style={{ fontSize: 15, fontWeight: 900, color: "#33e05a" }}>{num(r.qty).toLocaleString()}+</div>
-                            <div style={{ fontSize: 11, color: "#c7d2de" }}>لتر</div>
+                            <div style={{ fontSize: 11, color: "#C7DECF" }}>لتر</div>
                           </div>
                           {canEdit && (
                             <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
@@ -3836,7 +3836,7 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
                 </div>
                 <div style={{ margin: "0 -14px", height: 90, overflow: "hidden", position: "relative" }}>
                   <img src={ph("g-banner.jpg")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#0A121B 0%,transparent 35%)" }} />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#12311D 0%,transparent 35%)" }} />
                 </div>
               </>
             )}
@@ -3922,13 +3922,13 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
   const totalByName = {};
   injections.forEach(r => { getMeds(r).forEach(m => { if (!m.name) return; totalByName[m.name] = (totalByName[m.name] || 0) + num(m.qty); }); });
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
-  const panel = { background: "linear-gradient(160deg,#1d2e44,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
+  const panel = { background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
   const listRows = rows.slice().reverse();
   const shownRows = search || showAll ? listRows : listRows.slice(0, 5);
 
   return (
-    <div style={{ padding: "14px 14px 20px", background: "#0A121B", color: "#fff", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 20px", background: "#12311D", color: "#fff", minHeight: "100vh" }}>
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {editRec && (
         <div className="modal-bg">
@@ -3992,33 +3992,33 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
           <img src={ph("i-syr.png")} alt="" style={{ width: 52, height: 52, objectFit: "contain", flexShrink: 0 }} />
           <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
             <div style={{ fontSize: 16, fontWeight: 900 }}>حقن وتقطير {site.name}</div>
-            <div style={{ fontSize: 11, color: "#c7d2de", marginTop: 3 }}>سجل مستحقات الحقن والتقطير بالفرخ</div>
+            <div style={{ fontSize: 11, color: "#C7DECF", marginTop: 3 }}>سجل مستحقات الحقن والتقطير بالفرخ</div>
           </div>
           <div onClick={onBack} style={{ padding: "8px 14px", borderRadius: 14, border: "1.5px solid #33c24d", background: "linear-gradient(180deg,#154d27,#0a2a14)", color: "#a8f0b4", fontSize: 12, fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 10px rgba(0,0,0,.5)", flexShrink: 0 }}>رجوع ←</div>
         </div>
       </div>
 
-      <div style={{ display: "flex", background: "linear-gradient(180deg,#0b141f,#16243a)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 22, padding: 4, marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6)" }}>
+      <div style={{ display: "flex", background: "linear-gradient(180deg,#13361F,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 22, padding: 4, marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6)" }}>
         {[["antibiotic", "💊 حقن مضاد حيوي"], ["vaccine", "💉 تحصينات"]].map(([k, l]) => (
-          <button key={k} onClick={() => switchCat(k)} style={{ flex: 1, border: "none", borderRadius: 18, padding: "9px 0", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer", background: cat === k ? `linear-gradient(180deg,#FFD36B,${GOLD2})` : "transparent", color: cat === k ? "#2a1b05" : "#9fb0c2", boxShadow: cat === k ? "0 4px 8px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.55)" : "none" }}>{l}</button>
+          <button key={k} onClick={() => switchCat(k)} style={{ flex: 1, border: "none", borderRadius: 18, padding: "9px 0", fontFamily: "Cairo", fontWeight: 800, fontSize: 13, cursor: "pointer", background: cat === k ? `linear-gradient(180deg,#FFF27A,${GOLD2})` : "transparent", color: cat === k ? "#2a1b05" : "#9FC2AB", boxShadow: cat === k ? "0 4px 8px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.55)" : "none" }}>{l}</button>
         ))}
       </div>
 
       {saved && <div className="alert alert-ok">✅ تم الحفظ</div>}
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#0b141f,#16243a)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#13361F,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 12, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
         <input style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#fff", fontFamily: "Cairo", fontSize: 14, padding: "11px 4px", minWidth: 0 }} placeholder="ابحث عن دواء..." value={search} onChange={e => setSearch(e.target.value)} />
         <span style={{ fontSize: 18, padding: "0 8px" }}>🔍</span>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: canEdit && rows.length > 0 ? "1fr 1fr" : "1fr", gap: 8, marginBottom: 12 }}>
-        {canEdit && <button onClick={() => setOpenForm(v => !v)} style={{ background: `linear-gradient(180deg, #FFD36B, ${GOLD2})`, color: "#2a1b05", border: "none", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: openForm ? "inset 0 4px 10px rgba(0,0,0,.45)" : "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)" }}>{openForm ? "✖ إغلاق" : "➕ تسجيل جديد"}</button>}
-        {rows.length > 0 && <button onClick={() => setShowReport(true)} style={{ background: "linear-gradient(180deg,#1f3f6e,#0b1c36)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>🖨️ طباعة تقرير</button>}
+        {canEdit && <button onClick={() => setOpenForm(v => !v)} style={{ background: `linear-gradient(180deg, #FFF27A, ${GOLD2})`, color: "#2a1b05", border: "none", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 900, fontSize: 14, cursor: "pointer", boxShadow: openForm ? "inset 0 4px 10px rgba(0,0,0,.45)" : "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)" }}>{openForm ? "✖ إغلاق" : "➕ تسجيل جديد"}</button>}
+        {rows.length > 0 && <button onClick={() => setShowReport(true)} style={{ background: "linear-gradient(180deg,#1F6E39,#104F25)", color: "#fff", border: "1.5px solid #4a86d8", borderRadius: 20, padding: "13px 4px", fontFamily: "Cairo", fontWeight: 800, fontSize: 14, cursor: "pointer", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3)" }}>🖨️ طباعة تقرير</button>}
       </div>
 
       <div style={{ margin: "0 -14px 14px", position: "relative", height: 150, overflow: "hidden" }}>
         <img src={ph("i-hero.jpg")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #0A121B 0%, transparent 22%, transparent 78%, #0A121B 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #12311D 0%, transparent 22%, transparent 78%, #12311D 100%)" }} />
       </div>
 
       {canEdit && openForm && (
@@ -4059,7 +4059,7 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
             <div style={{ padding: "6px 14px", borderRadius: 20, background: `linear-gradient(180deg, #FFC94D, ${GOLD2})`, color: "#2a1b05", fontWeight: 900, fontSize: 13, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.5)" }}>{rows.length} سجل</div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}><div style={{ fontSize: 17, fontWeight: 900 }}>سجل الحقن والتقطير</div><img src={ph("i-cal.png")} alt="" style={{ width: 30, height: 32, borderRadius: 6 }} /></div>
           </div>
-          <div style={{ background: "linear-gradient(180deg,#0e1826,#142034)", border: "1.5px solid rgba(255,255,255,.1)", borderRadius: 18, overflow: "hidden", boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
+          <div style={{ background: "linear-gradient(180deg,#163C23,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.1)", borderRadius: 18, overflow: "hidden", boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
             {shownRows.map((r, idx) => (
               <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 10px", borderTop: idx ? "1px solid rgba(255,255,255,.08)" : "none" }}>
                 {canEdit && (
@@ -4074,7 +4074,7 @@ function InjectionsPage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }
                   {getMeds(r).map((m, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 800, lineHeight: 1.4 }}>
                       <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#33e05a", boxShadow: "0 0 6px #33e05a", flexShrink: 0 }} />
-                      <span style={{ minWidth: 0, wordBreak: "break-word" }}>{m.name}{(m.qty || m.notes) && <span style={{ display: "block", fontSize: 11, color: "#c7d2de", fontWeight: 600 }}>({[m.qty, m.notes].filter(Boolean).join(" / ")})</span>}</span>
+                      <span style={{ minWidth: 0, wordBreak: "break-word" }}>{m.name}{(m.qty || m.notes) && <span style={{ display: "block", fontSize: 11, color: "#C7DECF", fontWeight: 600 }}>({[m.qty, m.notes].filter(Boolean).join(" / ")})</span>}</span>
                     </div>
                   ))}
                 </div>
@@ -4128,11 +4128,11 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
   const siteAvgWeight = birdsWithWeight ? (totalMeatKg * 1000 / birdsWithWeight).toFixed(0) : "-";
   const siteFCR = totalMeatKg > 0 ? (totalFeedConsumed / totalMeatKg).toFixed(2) : "-";
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
-  const panel = { background: "linear-gradient(160deg,#1d2e44,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
+  const panel = { background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, boxShadow: "0 14px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
 
   return (
-    <div style={{ padding: "14px 14px 0", background: "#0A121B", color: "#fff", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 0", background: "#12311D", color: "#fff", minHeight: "100vh" }}>
       {showReport && (
         <SimpleReport
           title={`تقارير ${site.name}`}
@@ -4200,17 +4200,17 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
         const maxMort = Math.max(0.0001, ...active.map(x => (x.birdsStart ? (x.mortality / x.birdsStart) * 100 : 0)));
         const maxW = Math.max(1, ...active.map(x => num(x.lastWeight)));
         const tile = (img, val, label) => (
-          <div style={{ background: "linear-gradient(160deg,#16243a,#0a121c)", border: `1.5px solid ${LINE}`, borderRadius: 18, padding: "10px 10px", display: "flex", gap: 8, alignItems: "center", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+          <div style={{ background: "linear-gradient(160deg,#1C4A2B,#12331D)", border: `1.5px solid ${LINE}`, borderRadius: 18, padding: "10px 10px", display: "flex", gap: 8, alignItems: "center", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
             <img src={ph(img)} alt="" style={{ width: 46, height: 46, objectFit: "contain", flex: "0 0 auto", borderRadius: 12 }} />
-            <div style={{ minWidth: 0, flex: 1, textAlign: "right" }}><div style={{ fontSize: 16, fontWeight: 900 }}>{val}</div><div style={{ fontSize: 11, color: "#c7d2de", lineHeight: 1.4 }}>{label}</div></div>
+            <div style={{ minWidth: 0, flex: 1, textAlign: "right" }}><div style={{ fontSize: 16, fontWeight: 900 }}>{val}</div><div style={{ fontSize: 11, color: "#C7DECF", lineHeight: 1.4 }}>{label}</div></div>
           </div>
         );
-        const pill = { display: "flex", alignItems: "center", gap: 5, background: "linear-gradient(180deg,#16243a,#0a121c)", border: "1px solid rgba(255,255,255,.2)", borderRadius: 18, padding: "4px 10px", fontSize: 12, fontWeight: 700 };
+        const pill = { display: "flex", alignItems: "center", gap: 5, background: "linear-gradient(180deg,#1C4A2B,#12331D)", border: "1px solid rgba(255,255,255,.2)", borderRadius: 18, padding: "4px 10px", fontSize: 12, fontWeight: 700 };
         return (
           <>
             <div style={{ background: "linear-gradient(160deg,#0f3d1f,#06210f)", border: "1.5px solid #8ad43a", borderRadius: 22, padding: 14, marginBottom: 12, boxShadow: "0 12px 24px rgba(0,0,0,.55), 0 0 14px rgba(138,212,58,.25), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#e5ebf2" }}><img src={ph("r-cal.png")} alt="" style={{ width: 24, height: 26 }} />{todayStr}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#E5F2E9" }}><img src={ph("r-cal.png")} alt="" style={{ width: 24, height: 26 }} />{todayStr}</div>
                 <div style={{ fontSize: 16, fontWeight: 900 }}>{site.name}</div>
               </div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10, justifyContent: "flex-end" }}>
@@ -4221,15 +4221,15 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
             </div>
 
             <div style={{ ...panel, padding: "14px 10px", marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
-              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 22, fontWeight: 900 }}>{totalBirdsStart.toLocaleString()}</div><div style={{ fontSize: 12, color: "#c7d2de", display: "flex", alignItems: "center", gap: 4, justifyContent: "center" }}>البداية <img src={ph("r-chick2.png")} alt="" style={{ width: 20, height: 20 }} /></div></div>
+              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 22, fontWeight: 900 }}>{totalBirdsStart.toLocaleString()}</div><div style={{ fontSize: 12, color: "#C7DECF", display: "flex", alignItems: "center", gap: 4, justifyContent: "center" }}>البداية <img src={ph("r-chick2.png")} alt="" style={{ width: 20, height: 20 }} /></div></div>
               <svg width="126" height="126" viewBox="0 0 112 112" role="img" aria-label={`الطيور الحية ${livePct.toFixed(1)}%`} style={{ flex: "0 0 auto" }}>
-                <circle cx="56" cy="56" r="52" fill="#0a121b" stroke="rgba(255,255,255,.08)" />
-                <circle cx="56" cy="56" r="46" fill="none" stroke="#F2B63C" strokeWidth="9" opacity=".9" />
+                <circle cx="56" cy="56" r="52" fill="#12311D" stroke="rgba(255,255,255,.08)" />
+                <circle cx="56" cy="56" r="46" fill="none" stroke="#FFE53B" strokeWidth="9" opacity=".9" />
                 <circle cx="56" cy="56" r="46" fill="none" stroke="#33c24d" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(livePct / 100) * circ} ${circ}`} transform="rotate(-90 56 56)" />
                 <text x="56" y="54" textAnchor="middle" fontSize="18" fontWeight="900" fill="#fff">{totalBirdsNow.toLocaleString()}</text>
-                <text x="56" y="71" textAnchor="middle" fontSize="10" fill="#c7d2de">الحالية</text>
+                <text x="56" y="71" textAnchor="middle" fontSize="10" fill="#C7DECF">الحالية</text>
               </svg>
-              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 22, fontWeight: 900, color: "#ff4d42" }}>{totalMortAll.toLocaleString()}</div><div style={{ fontSize: 11.5, color: "#c7d2de", display: "flex", alignItems: "center", gap: 4, justifyContent: "center" }}><img src={ph("r-skull.png")} alt="" style={{ width: 18, height: 20 }} />النافق ({mortRateAll}%)</div></div>
+              <div style={{ textAlign: "center", flex: 1 }}><div style={{ fontSize: 22, fontWeight: 900, color: "#ff4d42" }}>{totalMortAll.toLocaleString()}</div><div style={{ fontSize: 11.5, color: "#C7DECF", display: "flex", alignItems: "center", gap: 4, justifyContent: "center" }}><img src={ph("r-skull.png")} alt="" style={{ width: 18, height: 20 }} />النافق ({mortRateAll}%)</div></div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 12 }}>
@@ -4244,20 +4244,20 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
             {active.length > 1 && (
               <div style={{ ...panel, padding: 14, marginBottom: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                  <span style={{ fontSize: 13, color: "#c7d2de" }}>نسبة النافق</span>
+                  <span style={{ fontSize: 13, color: "#C7DECF" }}>نسبة النافق</span>
                   <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 16, fontWeight: 900 }}>مقارنة العنابر <img src={ph("r-bars.png")} alt="" style={{ width: 22, height: 26 }} /></span>
                 </div>
                 {active.map(x => { const v = x.birdsStart ? (x.mortality / x.birdsStart) * 100 : 0; return (
                   <div key={x.barn} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, direction: "rtl" }}>
                     <span style={{ width: 56, fontSize: 13, fontWeight: 800 }}>{x.barn}</span>
-                    <div style={{ flex: 1, height: 10, background: "linear-gradient(180deg,#3a4a5e,#56677c)", borderRadius: 6, boxShadow: "inset 0 2px 4px rgba(0,0,0,.5)", overflow: "hidden" }}><div style={{ width: `${(v / maxMort) * 100}%`, height: "100%", background: "linear-gradient(180deg,#ff6b5e,#c01f14)", borderRadius: 6, marginRight: 0 }} /></div>
+                    <div style={{ flex: 1, height: 10, background: "linear-gradient(180deg,#3A5E46,#567C63)", borderRadius: 6, boxShadow: "inset 0 2px 4px rgba(0,0,0,.5)", overflow: "hidden" }}><div style={{ width: `${(v / maxMort) * 100}%`, height: "100%", background: "linear-gradient(180deg,#ff6b5e,#c01f14)", borderRadius: 6, marginRight: 0 }} /></div>
                     <span style={{ width: 50, fontSize: 13, fontWeight: 800, textAlign: "left", direction: "ltr" }}>{v.toFixed(1)}%</span>
                   </div>); })}
-                <div style={{ fontSize: 12, color: "#c7d2de", margin: "12px 0 6px", textAlign: "center" }}>متوسط الوزن (جم)</div>
+                <div style={{ fontSize: 12, color: "#C7DECF", margin: "12px 0 6px", textAlign: "center" }}>متوسط الوزن (جم)</div>
                 {active.map(x => (
                   <div key={x.barn} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, direction: "rtl" }}>
                     <span style={{ width: 56, fontSize: 13, fontWeight: 800 }}>{x.barn}</span>
-                    <div style={{ flex: 1, height: 10, background: "linear-gradient(180deg,#3a4a5e,#56677c)", borderRadius: 6, boxShadow: "inset 0 2px 4px rgba(0,0,0,.5)", overflow: "hidden" }}><div style={{ width: `${(num(x.lastWeight) / maxW) * 100}%`, height: "100%", background: "linear-gradient(180deg,#5fe06f,#1e9a37)", borderRadius: 6 }} /></div>
+                    <div style={{ flex: 1, height: 10, background: "linear-gradient(180deg,#3A5E46,#567C63)", borderRadius: 6, boxShadow: "inset 0 2px 4px rgba(0,0,0,.5)", overflow: "hidden" }}><div style={{ width: `${(num(x.lastWeight) / maxW) * 100}%`, height: "100%", background: "linear-gradient(180deg,#5fe06f,#1e9a37)", borderRadius: 6 }} /></div>
                     <span style={{ width: 50, fontSize: 13, fontWeight: 800, textAlign: "left", direction: "ltr" }}>{x.lastWeight ? Math.round(x.lastWeight) : "-"}</span>
                   </div>
                 ))}
@@ -4269,14 +4269,14 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
 
       <div style={{ ...panel, padding: 12, marginBottom: 14 }}>
         <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 10 }}>🐔 تفاصيل العنابر</div>
-        <div style={{ overflowX: "auto", background: "linear-gradient(180deg,#0e1826,#142034)", borderRadius: 16, boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
+        <div style={{ overflowX: "auto", background: "linear-gradient(180deg,#163C23,#1C4A2B)", borderRadius: 16, boxShadow: "inset 0 4px 10px rgba(0,0,0,.45)" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, whiteSpace: "nowrap" }}>
             <thead><tr style={{ background: "linear-gradient(180deg,#8a5a10,#5c3b08)" }}>{["العنبر", "الحالة", "العمر", "طيور البداية", "الحالية", "النافق", "نسبة النافق", "العلف المستهلك", "جم / طائر", "آخر وزن"].map(t => <th key={t} style={{ padding: "8px 8px", fontWeight: 800 }}>{t}</th>)}</tr></thead>
             <tbody>
               {barnStats.map((b, i) => (
                 <tr key={i} style={{ borderTop: "1px solid rgba(255,255,255,.08)", textAlign: "center" }}>
                   <td style={{ padding: "8px", fontWeight: 800 }}>{b.barn}</td>
-                  <td style={{ padding: "8px", color: b.hasSession ? "#33e05a" : "#9fb0c2" }}>{b.hasSession ? "نشط" : "فارغ"}</td>
+                  <td style={{ padding: "8px", color: b.hasSession ? "#33e05a" : "#9FC2AB" }}>{b.hasSession ? "نشط" : "فارغ"}</td>
                   <td style={{ padding: "8px" }}>{b.hasSession ? `${b.age} يوم` : "-"}</td>
                   <td style={{ padding: "8px" }}>{b.hasSession ? b.birdsStart.toLocaleString() : "-"}</td>
                   <td style={{ padding: "8px" }}>{b.hasSession ? b.birds.toLocaleString() : "-"}</td>
@@ -4294,7 +4294,7 @@ function SiteReportsPage({ siteId, data, onBack, currentUser }) {
 
       <div style={{ margin: "0 -14px", height: 86, overflow: "hidden", position: "relative" }}>
         <img src={ph("r-banner.jpg")} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#0A121B 0%,transparent 35%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#12311D 0%,transparent 35%)" }} />
       </div>
     </div>
   );
@@ -4337,20 +4337,20 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
   const siteAlerts = getFarmAlerts(data).filter(a => a.siteId === siteId && userCanSeeBarn(currentUser, a.siteId, a.barn));
 
   if (showReportsPage) return <div><SiteReportsPage siteId={siteId} data={data} onBack={() => setShowReportsPage(false)} currentUser={currentUser} /></div>;
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", LINE = "rgba(242,182,60,.45)";
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", LINE = "rgba(190,255,190,.45)";
 
   return (
-    <div style={{ padding: "14px 14px 0", color: "#fff", background: "#0A121B", minHeight: "100vh" }}>
+    <div style={{ padding: "14px 14px 0", color: "#fff", background: "#12311D", minHeight: "100vh" }}>
       {confirm && <Confirm msg={confirm.msg} onOk={() => { confirm.fn(); setConfirm(null); }} onCancel={() => setConfirm(null)} />}
       {showReport && <SiteReport siteId={siteId} data={data} currentUser={currentUser} onClose={() => setShowReport(false)} />}
 
-      <div style={{ position: "relative", display: "flex", alignItems: "stretch", minHeight: 150, borderRadius: 30, overflow: "hidden", border: `1.5px solid ${LINE}`, background: "linear-gradient(135deg,#14202e,#070d14)", boxShadow: "0 14px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12)", marginBottom: 14 }}>
+      <div style={{ position: "relative", display: "flex", alignItems: "stretch", minHeight: 150, borderRadius: 30, overflow: "hidden", border: `1.5px solid ${LINE}`, background: "linear-gradient(135deg,#1D432A,#0F2B18)", boxShadow: "0 14px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12)", marginBottom: 14 }}>
         <div style={{ width: "50%", backgroundImage: "url(/farm-photos/s-hero.jpg)", backgroundSize: "cover", backgroundPosition: "center", clipPath: "polygon(0 0, 100% 0, 78% 100%, 0 100%)" }} />
         <div style={{ position: "absolute", left: 0, bottom: 0, width: "55%", height: 8, background: `linear-gradient(90deg, transparent, ${GOLD})`, transform: "skewX(-30deg)" }} />
         <div style={{ flex: 1, padding: "14px 14px 14px 10px", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, textAlign: "right" }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 21, fontWeight: 900, textShadow: "0 3px 8px rgba(0,0,0,.7)" }}>{site.name}</div>
-            <div style={{ fontSize: 12, color: "#c7d2de", fontWeight: 600, marginTop: 4 }}>{siteData.breed ? siteData.breed : "السلالة غير محددة"}{siteData.receiveWeight ? ` - استلام ${siteData.receiveWeight} جم` : ""}</div>
+            <div style={{ fontSize: 12, color: "#C7DECF", fontWeight: 600, marginTop: 4 }}>{siteData.breed ? siteData.breed : "السلالة غير محددة"}{siteData.receiveWeight ? ` - استلام ${siteData.receiveWeight} جم` : ""}</div>
           </div>
           <img src={ph("s-barnicon.png")} alt="" style={{ width: 52, height: 52, borderRadius: 12, flexShrink: 0, filter: "drop-shadow(0 4px 6px rgba(0,0,0,.6))" }} />
         </div>
@@ -4361,7 +4361,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
       </div>
 
       {showManage && (onArchiveSite || onDeleteSite) && (
-        <div style={{ background: "#111C29", border: `1px solid ${LINE}`, borderRadius: 16, padding: 10, marginBottom: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div style={{ background: "#1A3F26", border: `1px solid ${LINE}`, borderRadius: 16, padding: 10, marginBottom: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button onClick={() => { setShowManage(false); setShowReport(true); }} style={{ flex: "1 1 120px", background: C.accent, color: "#fff", border: "none", borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>🖨️ طباعة تقرير سريع</button>
           {onArchiveSite && activeBarns.length > 0 && <button onClick={() => { setShowManage(false); setConfirm({ msg: `هيتم أرشفة كل العنابر النشطة في "${site.name}" (${activeBarns.length} عنبر) دفعة واحدة، مع أرشفة مخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير وتقرير الموقع خلال فترة كل دورة. الدورات هتتقفل ومتقدرش تسجل عليها تاني. متابعة؟`, fn: () => onArchiveSite(siteId) }); }} style={{ flex: "1 1 120px", background: C.purple, color: "#fff", border: "none", borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>📦 أرشفة الموقع بالكامل</button>}
           {onDeleteSite && <button onClick={() => { setShowManage(false); setConfirm({ msg: `هتمسح كل دورات "${site.name}" ومخزن العلف ومخزن الدواء وخزان الجاز وسجل الحقن والتقطير نهائي!`, fn: () => onDeleteSite(siteId) }); }} style={{ flex: "1 1 120px", background: "rgba(180,55,43,.1)", color: C.red, border: `1px solid ${C.red}`, borderRadius: 11, padding: "9px 8px", cursor: "pointer", fontFamily: "Cairo", fontWeight: 800, fontSize: 11 }}>🗑️ حذف الكل</button>}
@@ -4385,11 +4385,11 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           { ico: ph("s-scale.png"), l: "إجمالي طيور الموقع الحالي", v: totalBirdsNow },
           { ico: ph("s-coins.png"), l: "إجمالي الطيور عند البدء", v: totalBirdsStart },
         ].map((t, i) => (
-          <div key={i} style={{ position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(145deg,#1a2a3d,#0a121b)", border: `1.5px solid ${LINE}`, borderRadius: 22, padding: "12px 10px", boxShadow: "0 10px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14)" }}>
+          <div key={i} style={{ position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(145deg,#1E482C,#12311D)", border: `1.5px solid ${LINE}`, borderRadius: 22, padding: "12px 10px", boxShadow: "0 10px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14)" }}>
             <div style={{ position: "absolute", left: -10, bottom: -12, width: "70%", height: 24, background: `linear-gradient(90deg, ${GOLD2}, transparent)`, transform: "skewX(-25deg)", opacity: .85 }} />
             <img src={t.ico} alt="" style={{ width: 46, height: 46, borderRadius: "50%", flexShrink: 0, position: "relative" }} />
             <div style={{ position: "relative", minWidth: 0 }}>
-              <div style={{ fontSize: 9.5, color: "#c7d2de", fontWeight: 700, lineHeight: 1.3 }}>{t.l}</div>
+              <div style={{ fontSize: 9.5, color: "#C7DECF", fontWeight: 700, lineHeight: 1.3 }}>{t.l}</div>
               <div style={{ fontSize: 22, fontWeight: 900, color: "#F7E3B0", textShadow: "0 3px 6px rgba(0,0,0,.6)" }}>{t.v.toLocaleString()}</div>
             </div>
           </div>
@@ -4405,14 +4405,14 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           { ico: "s-rep", l: "التقارير", fn: () => setShowReportsPage(true) },
           { ico: "s-arc", l: "الأرشيف", fn: () => onOpenArchive(siteId) },
         ].map(q => (
-          <div key={q.l} onClick={q.fn} style={{ textAlign: "center", cursor: "pointer", background: "linear-gradient(160deg,#1a2a3d,#0a121b)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 18, padding: "8px 2px 6px", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14)" }}>
+          <div key={q.l} onClick={q.fn} style={{ textAlign: "center", cursor: "pointer", background: "linear-gradient(160deg,#1E482C,#12311D)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 18, padding: "8px 2px 6px", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14)" }}>
             <img src={ph(`${q.ico}.png`)} alt="" style={{ width: 34, height: 34, objectFit: "contain", display: "block", margin: "0 auto 2px", filter: "drop-shadow(0 4px 5px rgba(0,0,0,.6))" }} />
             <div style={{ fontSize: 10, fontWeight: 800 }}>{q.l}</div>
           </div>
         ))}
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, margin: "4px 0 12px", background: `linear-gradient(270deg, rgba(242,182,60,.35), transparent)`, borderRadius: 20, padding: "6px 12px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, margin: "4px 0 12px", background: `linear-gradient(270deg, rgba(190,255,190,.35), transparent)`, borderRadius: 20, padding: "6px 12px" }}>
         <div style={{ fontSize: 17, fontWeight: 900 }}>اختر العنبر</div>
         <img src={ph("s-pick.png")} alt="" style={{ width: 32, height: 32, borderRadius: 8 }} />
       </div>
@@ -4427,7 +4427,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           const mortPct = startBirds ? ((totalMort / startBirds) * 100).toFixed(1) : "0";
           if (!hasSession) {
             return (
-              <div key={barn} onClick={() => onSelectBarn(siteId, barn)} style={{ gridColumn: "span 3", background: "linear-gradient(145deg,#14202e,#0a121b)", border: `1.5px dashed ${LINE}`, borderRadius: 18, padding: "12px", cursor: "pointer", textAlign: "center", color: "#c7d2de", fontSize: 13, fontWeight: 800 }}>
+              <div key={barn} onClick={() => onSelectBarn(siteId, barn)} style={{ gridColumn: "span 3", background: "linear-gradient(145deg,#1D432A,#12311D)", border: `1.5px dashed ${LINE}`, borderRadius: 18, padding: "12px", cursor: "pointer", textAlign: "center", color: "#C7DECF", fontSize: 13, fontWeight: 800 }}>
                 + {barn} فاضي، ابدأ دورة
               </div>
             );
@@ -4436,7 +4436,7 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
           const circ = 2 * Math.PI * 38;
           return (
             <div key={barn} onClick={() => onSelectBarn(siteId, barn)}
-              style={{ position: "relative", overflow: "hidden", background: "linear-gradient(160deg,#1a2a3d,#080e16)", border: `1.5px solid ${LINE}`, borderRadius: 24, padding: "10px 6px 8px", cursor: "pointer", textAlign: "center", boxShadow: "0 12px 24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.16)" }}>
+              style={{ position: "relative", overflow: "hidden", background: "linear-gradient(160deg,#1E482C,#102C1A)", border: `1.5px solid ${LINE}`, borderRadius: 24, padding: "10px 6px 8px", cursor: "pointer", textAlign: "center", boxShadow: "0 12px 24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.16)" }}>
               <div style={{ position: "absolute", top: 0, right: 0, width: 46, height: 36, background: `linear-gradient(225deg, ${GOLD2}, transparent)`, borderRadius: "0 24px 0 0", opacity: .8 }} />
               <div style={{ position: "relative", fontSize: 16, fontWeight: 900 }}>{barn.replace("عنبر", "عنبر")}</div>
               <svg width="84" height="84" viewBox="0 0 96 96" style={{ margin: "4px auto 0", display: "block", filter: "drop-shadow(0 6px 8px rgba(0,0,0,.6))" }}>
@@ -4447,8 +4447,8 @@ function SitePage({ siteId, data, onSelectBarn, onDeleteSite, onArchiveSite, onU
               </svg>
               <div style={{ fontSize: 13, fontWeight: 800, marginTop: -2 }}>يوم</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5, marginTop: 8 }}>
-                <div style={{ background: "linear-gradient(160deg,#16314f,#0c1c30)", border: "1px solid rgba(80,150,255,.3)", borderRadius: 10, padding: "4px 2px" }}><div style={{ fontSize: 13, fontWeight: 900 }}>{remaining.toLocaleString()}</div><div style={{ fontSize: 9, color: "#9fb0c2" }}>طائر</div></div>
-                <div style={{ background: "linear-gradient(160deg,#4a1b1b,#2a0e0e)", border: "1px solid rgba(255,90,90,.35)", borderRadius: 10, padding: "4px 2px" }}><div style={{ fontSize: 13, fontWeight: 900, color: "#ff6b63" }}>{mortPct}%</div><div style={{ fontSize: 9, color: "#9fb0c2" }}>نافق</div></div>
+                <div style={{ background: "linear-gradient(160deg,#165029,#124824)", border: "1px solid rgba(80,255,138,.3)", borderRadius: 10, padding: "4px 2px" }}><div style={{ fontSize: 13, fontWeight: 900 }}>{remaining.toLocaleString()}</div><div style={{ fontSize: 9, color: "#9FC2AB" }}>طائر</div></div>
+                <div style={{ background: "linear-gradient(160deg,#4a1b1b,#2a0e0e)", border: "1px solid rgba(255,90,90,.35)", borderRadius: 10, padding: "4px 2px" }}><div style={{ fontSize: 13, fontWeight: 900, color: "#ff6b63" }}>{mortPct}%</div><div style={{ fontSize: 9, color: "#9FC2AB" }}>نافق</div></div>
               </div>
             </div>
           );
@@ -4499,10 +4499,10 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
   if (activeOnly) sites = sites.filter(site => site.barns.some(b => data?.sites?.[site.id]?.sessions?.[b]));
   if (sortAlpha) sites = [...sites].sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
-  const GOLD = "#F2B63C", GOLD2 = "#D9951A", INK = "#0A121B", PANEL = "#111C29", LINE = "rgba(242,182,60,.45)";
+  const GOLD = "#FFE53B", GOLD2 = "#E6B800", INK = "#12311D", PANEL = "#1A3F26", LINE = "rgba(190,255,190,.45)";
   const farmPhoto = (id) => id === "qatour" ? ph("card-chicks.jpg") : id === "sayari" ? ph("card-barn.jpg") : SITE_PHOTOS[id];
   const statCards = [
-    { icon: ph("icon-bell.png"), n: alerts.length, l: "تنبيهات", g: "linear-gradient(160deg,#10305c,#0a1b34)", bd: "#2d8cff", click: alerts.length ? () => setShowAlertsList(v => !v) : null },
+    { icon: ph("icon-bell.png"), n: alerts.length, l: "تنبيهات", g: "linear-gradient(160deg,#105C29,#0F4E24)", bd: "#2DFF73", click: alerts.length ? () => setShowAlertsList(v => !v) : null },
     { icon: ph("icon-barn.png"), n: totalActiveBarns, l: "أعداد شغالة", g: "linear-gradient(160deg,#5a3a08,#2a1b05)", bd: GOLD },
     { icon: ph("icon-leaf.png"), n: allowedSites.length, l: "إجمالي المزارع", g: "linear-gradient(160deg,#124a22,#07220f)", bd: "#33c24d" },
   ];
@@ -4514,12 +4514,12 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
       </div>
 
       <div style={{ padding: "0 14px 0", marginTop: -14, position: "relative" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, background: `linear-gradient(160deg, #1d2e44, #080e16)`, border: `1.5px solid ${LINE}`, borderRadius: 26, padding: "8px 12px 8px 14px", boxShadow: "0 14px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, background: `linear-gradient(160deg, #1E482C, #102C1A)`, border: `1.5px solid ${LINE}`, borderRadius: 26, padding: "8px 12px 8px 14px", boxShadow: "0 14px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
           <img src={ph("dark-illus.png")} alt="" style={{ width: 112, height: 70, objectFit: "cover", borderRadius: 18, flexShrink: 0, filter: "drop-shadow(0 6px 8px rgba(0,0,0,.6))" }} />
           <div style={{ width: 2, alignSelf: "stretch", margin: "4px 0", background: `linear-gradient(180deg, transparent, ${GOLD}, transparent)` }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 20, fontWeight: 900 }}>لوحة التحكم</div>
-            <div style={{ fontSize: 11, color: "#9fb0c2", fontWeight: 600, marginTop: 2 }}>اختر موقعنا للبدء</div>
+            <div style={{ fontSize: 11, color: "#9FC2AB", fontWeight: 600, marginTop: 2 }}>اختر موقعنا للبدء</div>
           </div>
           <div style={{ width: 44, height: 44, borderRadius: "50%", background: `linear-gradient(135deg, ${GOLD}, ${GOLD2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 900, color: "#fff", flexShrink: 0, boxShadow: "0 6px 14px rgba(217,149,26,.6), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -3px 6px rgba(120,60,0,.5)" }}>‹</div>
         </div>
@@ -4530,7 +4530,7 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
               <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 7, background: `linear-gradient(90deg, transparent, ${t.bd}, transparent)` }} />
               <img src={t.icon} alt="" style={{ width: 44, height: 44, borderRadius: "50%", display: "block", margin: "0 auto 2px", filter: "drop-shadow(0 5px 6px rgba(0,0,0,.6))" }} />
               <div style={{ fontSize: 27, fontWeight: 900, lineHeight: 1.1, textShadow: "0 3px 6px rgba(0,0,0,.6)" }}>{t.n}</div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: "#d6dde6" }}>{t.l}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, color: "#D6E6DB" }}>{t.l}</div>
             </div>
           ))}
         </div>
@@ -4538,60 +4538,60 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
         {showAlertsList && alerts.length > 0 && (
           <div style={{ marginBottom: 12 }}>
             {alerts.map((a, i) => (
-              <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.18)" : "rgba(220,150,30,.18)", border: `1px solid ${a.type === "mortality" ? "rgba(255,110,110,.5)" : "rgba(242,182,60,.5)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
+              <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.18)" : "rgba(220,150,30,.18)", border: `1px solid ${a.type === "mortality" ? "rgba(255,110,110,.5)" : "rgba(190,255,190,.5)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
                 <span style={{ fontSize: 13 }}>{a.type === "mortality" ? "🚨" : "⚠️"}</span>
                 <span style={{ flex: 1 }}><strong>{a.siteName} — {a.barn}:</strong> {a.message}</span>
-                <span style={{ fontSize: 12, color: "#9fb0c2" }}>‹</span>
+                <span style={{ fontSize: 12, color: "#9FC2AB" }}>‹</span>
               </div>
             ))}
           </div>
         )}
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#0b141f,#16243a)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 10, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(180deg,#13361F,#1C4A2B)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 10, boxShadow: "inset 0 4px 10px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.1)" }}>
           <input style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#fff", fontFamily: "Cairo", fontSize: 14, padding: "10px 4px", minWidth: 0 }} placeholder="ابحث عن مزرعة..." value={search} onChange={e => setSearch(e.target.value)} />
           <span style={{ fontSize: 18, padding: "0 8px" }}>🔍</span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 14 }}>
-          <div onClick={() => setActiveOnly(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: activeOnly ? `linear-gradient(160deg, rgba(242,182,60,.35), rgba(120,70,0,.3))` : "linear-gradient(160deg,#1b2b40,#0b141f)", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>▾</span>{activeOnly ? "النشطة فقط" : "جميع المزارع"}</div>
-          <div onClick={() => setSortAlpha(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: sortAlpha ? `linear-gradient(160deg, rgba(242,182,60,.35), rgba(120,70,0,.3))` : "linear-gradient(160deg,#1b2b40,#0b141f)", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>⏷</span>الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</div>
+          <div onClick={() => setActiveOnly(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: activeOnly ? `linear-gradient(160deg, rgba(190,255,190,.35), rgba(120,70,0,.3))` : "linear-gradient(160deg,#1E482C,#13361F)", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>▾</span>{activeOnly ? "النشطة فقط" : "جميع المزارع"}</div>
+          <div onClick={() => setSortAlpha(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: sortAlpha ? `linear-gradient(160deg, rgba(190,255,190,.35), rgba(120,70,0,.3))` : "linear-gradient(160deg,#1E482C,#13361F)", boxShadow: "0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>⏷</span>الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</div>
         </div>
 
         {sites.length === 0 ? (
-          <div style={{ textAlign: "center", color: "#9fb0c2", padding: 30 }}>لا توجد مزارع مطابقة</div>
+          <div style={{ textAlign: "center", color: "#9FC2AB", padding: 30 }}>لا توجد مزارع مطابقة</div>
         ) : sites.map(site => {
           const sd = data?.sites?.[site.id];
           const active = site.barns.filter(b => sd?.sessions?.[b]).length;
           const isPickerOpen = openBarnPicker === site.id;
           return (
-            <div key={site.id} style={{ background: `linear-gradient(160deg, #1d2e44, #080e16)`, border: `1.5px solid ${LINE}`, borderRadius: 26, overflow: "hidden", marginBottom: 14, boxShadow: "0 16px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+            <div key={site.id} style={{ background: `linear-gradient(160deg, #1E482C, #102C1A)`, border: `1.5px solid ${LINE}`, borderRadius: 26, overflow: "hidden", marginBottom: 14, boxShadow: "0 16px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
               <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "stretch" }}>
                 <div style={{ width: "36%", minHeight: 130, flexShrink: 0, backgroundImage: `url(${farmPhoto(site.id)})`, backgroundSize: "cover", backgroundPosition: "center", clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)", borderLeft: `3px solid ${GOLD}`, boxShadow: "inset -10px 0 18px rgba(0,0,0,.45)" }} />
                 <div style={{ flex: 1, minWidth: 0, padding: "12px 14px 12px 6px", display: "flex", flexDirection: "column", gap: 7, alignItems: "flex-start" }}>
                   <div style={{ fontSize: 19, fontWeight: 900, textShadow: "0 3px 6px rgba(0,0,0,.7)" }}>{site.name}</div>
                   <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 12px", borderRadius: 16, background: "linear-gradient(160deg, rgba(51,194,77,.35), rgba(10,70,25,.5))", border: "1px solid #33c24d", color: "#a8f0b4", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25), 0 3px 8px rgba(0,0,0,.4)" }}>{active > 0 ? "● دورة نشطة" : "✔ لا توجد دورة نشطة"}</span>
-                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ fontSize: 12, color: "#c7d2de", fontWeight: 600, cursor: "pointer" }}>🏚️ {site.barns.length} عنابر | {active} دورات شغالة <span style={{ color: GOLD, fontSize: 10 }}>{isPickerOpen ? "▲" : "▼"}</span></div>
+                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ fontSize: 12, color: "#C7DECF", fontWeight: 600, cursor: "pointer" }}>🏚️ {site.barns.length} عنابر | {active} دورات شغالة <span style={{ color: GOLD, fontSize: 10 }}>{isPickerOpen ? "▲" : "▼"}</span></div>
                 </div>
               </div>
               {isPickerOpen && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "0 12px 10px" }}>
                   {site.barns.map(b => (
-                    <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} style={{ padding: "6px 12px", borderRadius: 14, fontSize: 12, fontWeight: 800, cursor: "pointer", background: sd?.sessions?.[b] ? "rgba(51,194,77,.2)" : "rgba(255,255,255,.08)", border: `1px solid ${sd?.sessions?.[b] ? "#33c24d" : "rgba(255,255,255,.2)"}`, color: sd?.sessions?.[b] ? "#8be39a" : "#c7d2de" }}>{b}</span>
+                    <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} style={{ padding: "6px 12px", borderRadius: 14, fontSize: 12, fontWeight: 800, cursor: "pointer", background: sd?.sessions?.[b] ? "rgba(51,194,77,.2)" : "rgba(255,255,255,.08)", border: `1px solid ${sd?.sessions?.[b] ? "#33c24d" : "rgba(255,255,255,.2)"}`, color: sd?.sessions?.[b] ? "#8be39a" : "#C7DECF" }}>{b}</span>
                   ))}
                 </div>
               )}
               <div style={{ padding: "0 12px 12px" }}>
-                <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", padding: "11px 10px", borderRadius: 18, border: "none", background: `linear-gradient(180deg, #FFD36B, ${GOLD2})`, color: "#2a1b05", fontFamily: "'Cairo',sans-serif", fontSize: 15, fontWeight: 900, cursor: "pointer", boxShadow: "0 8px 16px rgba(217,149,26,.5), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.5)" }}>دخول المزرعة ⇥</button>
+                <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", padding: "11px 10px", borderRadius: 18, border: "none", background: `linear-gradient(180deg, #FFF27A, ${GOLD2})`, color: "#2a1b05", fontFamily: "'Cairo',sans-serif", fontSize: 15, fontWeight: 900, cursor: "pointer", boxShadow: "0 8px 16px rgba(217,149,26,.5), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.5)" }}>دخول المزرعة ⇥</button>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 18px 22px", background: "linear-gradient(180deg, #0A121B, #03080d)", borderTop: `1px solid ${LINE}`, borderRadius: "26px 26px 0 0", marginTop: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 18px 22px", background: "linear-gradient(180deg, #12311D, #092612)", borderTop: `1px solid ${LINE}`, borderRadius: "26px 26px 0 0", marginTop: 14 }}>
         <img src={ph("ft-leaf.png")} alt="" style={{ width: 34, height: 34, objectFit: "contain" }} />
         <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
-        <div style={{ fontSize: 13, fontWeight: 700, color: "#e5ebf2" }}>معاً .. نحو إنتاج أفضل</div>
+        <div style={{ fontSize: 13, fontWeight: 700, color: "#E5F2E9" }}>معاً .. نحو إنتاج أفضل</div>
         <div style={{ flex: 1, height: 1, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
         <img src={ph("ft-tractor.png")} alt="" style={{ width: 38, height: 34, objectFit: "contain" }} />
       </div>
