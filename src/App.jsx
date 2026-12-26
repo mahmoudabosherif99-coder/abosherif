@@ -491,6 +491,14 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 
 .tabs{display:flex;gap:8px;margin-bottom:14px;padding:4px 2px 8px;overflow-x:auto;flex-wrap:nowrap}
 .tabs::-webkit-scrollbar{display:none}
+.app.home-dark{background:#0A121B}
+.app.home-dark .topbar{background:linear-gradient(180deg,#05090e,#0A121B);border-bottom:2px solid #F2B63C;border-radius:0;box-shadow:none;height:72px}
+.app.home-dark .topbar .logo{color:#fff}
+.app.home-dark .topbar .logo-sub{color:#F2B63C;letter-spacing:2px}
+.app.home-dark .topbar .menu-btn{background:#111C29;border:1.5px solid rgba(255,255,255,.18)}
+.app.home-dark .topbar .btn-n{background:#111C29;color:#F2B63C;border:1.5px solid rgba(242,182,60,.5);box-shadow:none}
+.app.home-dark .content{background:#0A121B;padding:0 !important}
+.app.home-dark .logo img{border:2px solid #F2B63C;border-radius:50%;background:#fff;padding:2px;width:52px !important;height:52px !important}
 .barn-actions .btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none;flex:1;justify-content:center}
 .barn-actions .btn-d{background:rgba(180,55,43,.9);border-color:transparent}
 .tab{padding:9px 16px;border-radius:20px;border:1.5px solid ${C.border};font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;background:#fff;color:${C.accentD};white-space:nowrap;flex-shrink:0;box-shadow:0 3px 8px rgba(${hexToRgb(C.accentD)},.1)}
@@ -4173,50 +4181,37 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
   if (activeOnly) sites = sites.filter(site => site.barns.some(b => data?.sites?.[site.id]?.sessions?.[b]));
   if (sortAlpha) sites = [...sites].sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
-  const rg = (c) => hexToRgb(c);
+  const GOLD = "#F2B63C", GOLD2 = "#D9951A", INK = "#0A121B", PANEL = "#111C29", LINE = "rgba(242,182,60,.45)";
+  const farmPhoto = (id) => id === "qatour" ? "/farm-photos/card-chicks.jpg" : id === "sayari" ? "/farm-photos/card-barn.jpg" : SITE_PHOTOS[id];
+  const statCards = [
+    { icon: "/farm-photos/icon-bell.png", n: alerts.length, l: "تنبيهات", g: "linear-gradient(160deg,#10305c,#0a1b34)", bd: "#2d8cff", click: alerts.length ? () => setShowAlertsList(v => !v) : null },
+    { icon: "/farm-photos/icon-barn.png", n: totalActiveBarns, l: "أعداد شغالة", g: "linear-gradient(160deg,#5a3a08,#2a1b05)", bd: GOLD },
+    { icon: "/farm-photos/icon-leaf.png", n: allowedSites.length, l: "إجمالي المزارع", g: "linear-gradient(160deg,#124a22,#07220f)", bd: "#33c24d" },
+  ];
   return (
-    <div style={{ margin: "-18px -18px 0", paddingBottom: 0 }}>
-      {/* صورة المزرعة بإطار منحني */}
-      <div style={{ padding: "14px 16px 0" }}>
-        <div style={{
-          height: 150, borderRadius: 26, position: "relative", overflow: "hidden",
-          backgroundImage: "url(/farm-photos/hero.jpg)", backgroundSize: "cover", backgroundPosition: "center 30%",
-          boxShadow: `0 8px 22px rgba(${rg(C.accentD)},.28)`, border: "3px solid #fff",
-        }}>
-          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, transparent 45%, rgba(${rg(C.accentD)},.55))` }} />
-        </div>
+    <div style={{ margin: 0, background: INK, minHeight: "100vh", color: "#fff" }}>
+      <div style={{ position: "relative" }}>
+        <img src="/farm-photos/dark-hero.jpg" alt="" style={{ width: "100%", display: "block", maxHeight: 250, objectFit: "cover" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 36, background: `linear-gradient(180deg, transparent, ${INK})` }} />
       </div>
 
-      <div style={{ padding: "0 16px" }}>
-        {/* كرت العنوان */}
-        <div style={{
-          background: C.card, borderRadius: 22, padding: "12px 16px", marginTop: 12, position: "relative",
-          boxShadow: `0 8px 22px rgba(${rg(C.accentD)},.16)`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
-        }}>
-          <div>
-            <div style={{ fontSize: 19, fontWeight: 900, color: C.accentD }}>لوحة التحكم</div>
-            <div style={{ fontSize: 11, color: C.muted, fontWeight: 600, marginTop: 2 }}>اختر موقعنا للبدء</div>
+      <div style={{ padding: "0 14px 0", marginTop: -14, position: "relative" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, background: `linear-gradient(135deg, #14202e, #0c1621)`, border: `1.5px solid ${LINE}`, borderRadius: 26, padding: "8px 12px 8px 14px", boxShadow: "0 8px 22px rgba(0,0,0,.5)" }}>
+          <img src="/farm-photos/dark-illus.png" alt="" style={{ width: 112, height: 70, objectFit: "cover", borderRadius: 18, flexShrink: 0 }} />
+          <div style={{ width: 2, alignSelf: "stretch", margin: "4px 0", background: `linear-gradient(180deg, transparent, ${GOLD}, transparent)` }} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 20, fontWeight: 900 }}>لوحة التحكم</div>
+            <div style={{ fontSize: 11, color: "#9fb0c2", fontWeight: 600, marginTop: 2 }}>اختر موقعنا للبدء</div>
           </div>
-          <div style={{ width: 48, height: 48, borderRadius: 16, background: `rgba(${rg(C.green)},.12)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>🏡</div>
+          <div style={{ width: 44, height: 44, borderRadius: "50%", background: `linear-gradient(135deg, ${GOLD}, ${GOLD2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 900, color: "#fff", flexShrink: 0, boxShadow: "0 4px 12px rgba(217,149,26,.5)" }}>‹</div>
         </div>
 
-        {/* البحث */}
-        <div style={{ display: "flex", gap: 8, margin: "14px 0 12px", alignItems: "center" }}>
-          <input className="inp" style={{ flex: 1, borderRadius: 24, padding: "11px 16px", background: "#fff", border: `1.5px solid ${C.border}` }} placeholder="ابحث عن مزرعة..." value={search} onChange={e => setSearch(e.target.value)} />
-          <div style={{ width: 44, height: 44, borderRadius: "50%", background: C.accent, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0, boxShadow: `0 4px 12px rgba(${rg(C.accent)},.4)` }}>🔍</div>
-        </div>
-
-        {/* الإحصائيات */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 9, marginBottom: 12 }}>
-          {[
-            { ico: "🔔", n: alerts.length, l: "تنبيهات", col: alerts.length ? C.red : C.accent, click: alerts.length ? () => setShowAlertsList(v => !v) : null },
-            { ico: "🏚️", n: totalActiveBarns, l: "أعداد شغالة", col: C.green },
-            { ico: "🌿", n: allowedSites.length, l: "إجمالي المزارع", col: C.accent },
-          ].map((t, i) => (
-            <div key={i} onClick={t.click || undefined} style={{ background: "#fff", borderRadius: 18, padding: "11px 6px", textAlign: "center", cursor: t.click ? "pointer" : "default", boxShadow: `0 4px 14px rgba(${rg(C.accentD)},.10)`, border: `1px solid ${t.col === C.red ? C.red : C.border}` }}>
-              <div style={{ width: 34, height: 34, borderRadius: "50%", margin: "0 auto 4px", background: `rgba(${rg(t.col)},.12)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>{t.ico}</div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: t.col, lineHeight: 1.1 }}>{t.n}</div>
-              <div style={{ fontSize: 10, color: C.muted, fontWeight: 700 }}>{t.l}{t.click ? (showAlertsList ? " ▲" : " ▼") : ""}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, margin: "14px 0" }}>
+          {statCards.map((t, i) => (
+            <div key={i} onClick={t.click || undefined} style={{ background: t.g, border: `1.5px solid ${t.bd}`, borderRadius: 20, padding: "8px 4px 10px", textAlign: "center", cursor: t.click ? "pointer" : "default", boxShadow: `0 6px 16px rgba(0,0,0,.45)` }}>
+              <img src={t.icon} alt="" style={{ width: 40, height: 40, borderRadius: "50%", display: "block", margin: "0 auto 2px" }} />
+              <div style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.1 }}>{t.n}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, color: "#d6dde6" }}>{t.l}</div>
             </div>
           ))}
         </div>
@@ -4224,69 +4219,62 @@ function HomePage({ data, onSelectSite, onSelectBarn, allowedSites, onOpenSettin
         {showAlertsList && alerts.length > 0 && (
           <div style={{ marginBottom: 12 }}>
             {alerts.map((a, i) => (
-              <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.1)" : "rgba(220,150,30,.12)", border: `1px solid ${a.type === "mortality" ? "rgba(200,60,60,.35)" : "rgba(220,150,30,.4)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
+              <div key={i} onClick={() => onSelectBarn(a.siteId, a.barn)} style={{ display: "flex", alignItems: "center", gap: 6, background: a.type === "mortality" ? "rgba(200,60,60,.18)" : "rgba(220,150,30,.18)", border: `1px solid ${a.type === "mortality" ? "rgba(255,110,110,.5)" : "rgba(242,182,60,.5)"}`, borderRadius: 12, padding: "8px 10px", marginBottom: 5, fontSize: 11, cursor: "pointer" }}>
                 <span style={{ fontSize: 13 }}>{a.type === "mortality" ? "🚨" : "⚠️"}</span>
                 <span style={{ flex: 1 }}><strong>{a.siteName} — {a.barn}:</strong> {a.message}</span>
-                <span style={{ fontSize: 12, color: C.muted }}>‹</span>
+                <span style={{ fontSize: 12, color: "#9fb0c2" }}>‹</span>
               </div>
             ))}
           </div>
         )}
 
-        {/* الفلاتر */}
-        <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
-          <div onClick={() => setSortAlpha(v => !v)} style={{ padding: "7px 14px", borderRadius: 20, fontSize: 11, fontWeight: 800, cursor: "pointer", background: sortAlpha ? C.accent : "#fff", color: sortAlpha ? "#fff" : C.accentD, border: `1.5px solid ${sortAlpha ? C.accent : C.border}` }}>↕️ الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</div>
-          <div onClick={() => setActiveOnly(v => !v)} style={{ padding: "7px 14px", borderRadius: 20, fontSize: 11, fontWeight: 800, cursor: "pointer", background: activeOnly ? C.accent : "#fff", color: activeOnly ? "#fff" : C.accentD, border: `1.5px solid ${activeOnly ? C.accent : C.border}` }}>{activeOnly ? "النشطة فقط" : "جميع المزارع"} ▾</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: PANEL, border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 26, padding: "4px 6px 4px 16px", marginBottom: 10 }}>
+          <input style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#fff", fontFamily: "Cairo", fontSize: 14, padding: "10px 4px", minWidth: 0 }} placeholder="ابحث عن مزرعة..." value={search} onChange={e => setSearch(e.target.value)} />
+          <span style={{ fontSize: 18, padding: "0 8px" }}>🔍</span>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, marginBottom: 14 }}>
+          <div onClick={() => setActiveOnly(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: activeOnly ? `rgba(242,182,60,.18)` : PANEL, fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>▾</span>{activeOnly ? "النشطة فقط" : "جميع المزارع"}</div>
+          <div onClick={() => setSortAlpha(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 8px", borderRadius: 22, border: `1.5px solid ${LINE}`, background: sortAlpha ? `rgba(242,182,60,.18)` : PANEL, fontSize: 12, fontWeight: 800, cursor: "pointer" }}><span style={{ color: GOLD }}>⏷</span>الترتيب {sortAlpha ? "(أبجدي)" : "(افتراضي)"}</div>
         </div>
 
         {sites.length === 0 ? (
-          <div className="empty"><div className="ico">🔍</div><p>لا توجد مزارع مطابقة</p></div>
+          <div style={{ textAlign: "center", color: "#9fb0c2", padding: 30 }}>لا توجد مزارع مطابقة</div>
         ) : sites.map(site => {
           const sd = data?.sites?.[site.id];
           const active = site.barns.filter(b => sd?.sessions?.[b]).length;
-          const theme = siteTheme(site.id);
           const isPickerOpen = openBarnPicker === site.id;
           return (
-            <div key={site.id} style={{ background: "#fff", borderRadius: 20, padding: 10, marginBottom: 12, boxShadow: `0 6px 18px rgba(${rg(C.accentD)},.12)`, border: `1px solid ${C.border}` }}>
-              <div style={{ display: "flex", gap: 12, alignItems: "stretch", flexDirection: "row-reverse" }}>
-                <div style={{
-                  width: 84, minHeight: 84, borderRadius: 16, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34,
-                  backgroundImage: SITE_PHOTOS[site.id] ? `url(${SITE_PHOTOS[site.id]})` : `linear-gradient(135deg, ${theme.g1}, ${theme.g2})`,
-                  backgroundSize: "cover", backgroundPosition: "center",
-                }}>{!SITE_PHOTOS[site.id] && theme.icon}</div>
-                <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontWeight: 900, fontSize: 14, color: C.accentD }}>{site.name}</div>
-                  <div>
-                    <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 10px", borderRadius: 13, background: active > 0 ? `rgba(${rg(C.green)},.15)` : C.cardAlt, color: active > 0 ? C.green : C.muted }}>{active > 0 ? "● دورة نشطة" : "لا توجد دورة نشطة"}</span>
-                  </div>
-                  <div style={{ fontSize: 10, color: C.muted, fontWeight: 600 }}>{site.barns.length} عنابر | {active} دورات شغالة</div>
-                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.input, border: `1px solid ${C.border}`, borderRadius: 10, padding: "6px 10px", cursor: "pointer", fontSize: 11, fontWeight: 700, color: C.text }}>
-                    <span>🏚️ عنبر</span><span style={{ fontSize: 9 }}>{isPickerOpen ? "▲" : "▼"}</span>
-                  </div>
+            <div key={site.id} style={{ background: `linear-gradient(135deg, #14202e, #0c1621)`, border: `1.5px solid ${LINE}`, borderRadius: 24, overflow: "hidden", marginBottom: 12, boxShadow: "0 8px 20px rgba(0,0,0,.45)" }}>
+              <div style={{ display: "flex", flexDirection: "row-reverse", alignItems: "stretch" }}>
+                <div style={{ width: "36%", minHeight: 130, flexShrink: 0, backgroundImage: `url(${farmPhoto(site.id)})`, backgroundSize: "cover", backgroundPosition: "center", clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)", borderLeft: `3px solid ${GOLD}` }} />
+                <div style={{ flex: 1, minWidth: 0, padding: "12px 14px 12px 6px", display: "flex", flexDirection: "column", gap: 7, alignItems: "flex-start" }}>
+                  <div style={{ fontSize: 18, fontWeight: 900 }}>{site.name}</div>
+                  <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 12px", borderRadius: 16, background: "rgba(51,194,77,.2)", border: "1px solid #33c24d", color: "#8be39a" }}>{active > 0 ? "● دورة نشطة" : "✔ لا توجد دورة نشطة"}</span>
+                  <div onClick={() => setOpenBarnPicker(isPickerOpen ? null : site.id)} style={{ fontSize: 12, color: "#c7d2de", fontWeight: 600, cursor: "pointer" }}>🏚️ {site.barns.length} عنابر | {active} دورات شغالة <span style={{ color: GOLD, fontSize: 10 }}>{isPickerOpen ? "▲" : "▼"}</span></div>
                 </div>
               </div>
               {isPickerOpen && (
-                <div style={{ marginTop: 8, display: "flex", gap: 5, flexWrap: "wrap", background: C.input, borderRadius: 12, padding: 8 }}>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "0 12px 10px" }}>
                   {site.barns.map(b => (
-                    <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} className={`btag ${sd?.sessions?.[b] ? "on" : ""}`}><span className="dot" />{b}</span>
+                    <span key={b} onClick={() => { setOpenBarnPicker(null); onSelectBarn(site.id, b); }} style={{ padding: "6px 12px", borderRadius: 14, fontSize: 12, fontWeight: 800, cursor: "pointer", background: sd?.sessions?.[b] ? "rgba(51,194,77,.2)" : "rgba(255,255,255,.08)", border: `1px solid ${sd?.sessions?.[b] ? "#33c24d" : "rgba(255,255,255,.2)"}`, color: sd?.sessions?.[b] ? "#8be39a" : "#c7d2de" }}>{b}</span>
                   ))}
                 </div>
               )}
-              <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", marginTop: 8, padding: "9px 10px", borderRadius: 12, border: "none", background: `linear-gradient(135deg, ${C.green}, ${C.accentD})`, color: "#fff", fontFamily: "'Cairo',sans-serif", fontSize: 13, fontWeight: 900, cursor: "pointer", boxShadow: `0 5px 14px rgba(${rg(C.accent)},.4)` }}>دخول المزرعة ←</button>
+              <div style={{ padding: "0 12px 12px" }}>
+                <button onClick={() => onSelectSite(site.id)} style={{ width: "100%", padding: "11px 10px", borderRadius: 18, border: "none", background: `linear-gradient(135deg, ${GOLD}, ${GOLD2})`, color: "#2a1b05", fontFamily: "'Cairo',sans-serif", fontSize: 15, fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 14px rgba(217,149,26,.45)" }}>دخول المزرعة ⇥</button>
+              </div>
             </div>
           );
         })}
       </div>
 
-      {/* الفوتر الأخضر */}
-      <div style={{ background: `linear-gradient(135deg, ${C.accent}, ${C.accentD})`, borderRadius: "28px 28px 0 0", padding: "14px 20px 16px", marginTop: 18, borderTop: `3px solid ${C.gold}`, display: "flex", justifyContent: "space-around", alignItems: "center", color: "#fff" }}>
-        <div onClick={() => alerts.length && setShowAlertsList(v => !v)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, cursor: alerts.length ? "pointer" : "default", fontSize: 10, fontWeight: 700, opacity: alerts.length ? 1 : .8 }}>
-          <span style={{ fontSize: 20 }}>🔔</span>التنبيهات{alerts.length > 0 ? ` (${alerts.length})` : ""}
-        </div>
-        <div style={{ fontSize: 34 }}>🐔</div>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 10, fontWeight: 800, color: "#E9D98A" }}>
-          <span style={{ fontSize: 20 }}>🏠</span>الرئيسية
-        </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 18px 22px", background: "linear-gradient(180deg, #0A121B, #03080d)", borderTop: `1px solid ${LINE}`, borderRadius: "26px 26px 0 0", marginTop: 14 }}>
+        <img src="/farm-photos/ft-leaf.png" alt="" style={{ width: 34, height: 34, objectFit: "contain" }} />
+        <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+        <div style={{ fontSize: 13, fontWeight: 700, color: "#e5ebf2" }}>معاً .. نحو إنتاج أفضل</div>
+        <div style={{ flex: 1, height: 1, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
+        <img src="/farm-photos/ft-tractor.png" alt="" style={{ width: 38, height: 34, objectFit: "contain" }} />
       </div>
     </div>
   );
@@ -4611,8 +4599,9 @@ export default function App() {
 
   if (!currentUser) return <Login onLogin={handleLogin} />;
 
+  const isHome = !showAiChat && !showSettings && !selectedSite;
   return (
-    <div className="app">
+    <div className={`app ${isHome ? "home-dark" : ""}`}>
       <style>{css}</style>
       {sidebarOpen && <div onClick={() => setSidebarOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.5)", zIndex: 200 }} />}
 
