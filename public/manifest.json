@@ -4,8 +4,8 @@
   "description": "Mazarie Abo Sherif - Poultry Management",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F1F6F2",
-  "theme_color": "#1E6B3A",
+  "background_color": "#0A121B",
+  "theme_color": "#0A121B",
   "orientation": "portrait",
   "icons": [
     {
