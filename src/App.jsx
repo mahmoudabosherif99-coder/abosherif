@@ -800,7 +800,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
         const fade = { WebkitMaskImage: "linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)", maskImage: "linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)" };
         const arrow = { width: 44, height: 44, borderRadius: "50%", border: `2px solid ${GOLD}`, background: "linear-gradient(180deg,#16294f,#0a1730)", color: "#fff", fontSize: 22, fontWeight: 900, cursor: "pointer", flexShrink: 0, boxShadow: "0 5px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" };
         const goldTab = (txt, img) => (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px 7px 30px", background: `linear-gradient(180deg,#FFD36B,${GOLD2})`, color: "#2a1b05", fontWeight: 900, fontSize: 16, borderRadius: "0 0 0 0", boxShadow: "0 4px 8px rgba(0,0,0,.4)" }}>{txt}<img src={ph(img)} alt="" style={{ width: 28, height: 28, objectFit: "contain" }} /></div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px 7px 30px", background: `linear-gradient(180deg,#FFD36B,${GOLD2})`, color: "#2a1b05", fontWeight: 900, fontSize: 16, borderRadius: "0 0 0 22px", boxShadow: "0 4px 8px rgba(0,0,0,.4)" }}>{txt}<img src={ph(img)} alt="" style={{ width: 28, height: 28, objectFit: "contain" }} /></div>
         );
         const blueTab = (txt, img) => (
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px 6px 30px", background: "linear-gradient(180deg,#14305f,#0a1730)", border: `1.5px solid ${GOLD}`, borderRadius: 18, color: "#fff", fontWeight: 900, fontSize: 16 }}>{txt}<img src={ph(img)} alt="" style={{ width: 26, height: 26, objectFit: "contain" }} /></div>
@@ -809,16 +809,16 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
           <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: "0 10px 12px" }}>
             {!hideFeed && (
               <div style={{ position: "relative", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "1.5px solid #5fe06f", borderRadius: 18, padding: "8px 8px", minHeight: 92, overflow: "hidden", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.3)" }}>
-                <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "100%", ...fade }} />
-                <div style={{ position: "relative", textAlign: "center", marginRight: "0" }}>
+                <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+                <div style={{ position: "relative", textAlign: "center", paddingLeft: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}>
                   <div style={{ fontSize: 13, fontWeight: 800 }}>علف (كجم)</div>
                   <input type="number" placeholder="0" value={form[sh].feed} onChange={e => setShift(sh, "feed", e.target.value)} style={{ width: "70%", background: "transparent", border: "none", borderBottom: "1px solid rgba(255,255,255,.35)", outline: "none", textAlign: "center", color: "#fff", fontFamily: "Cairo", fontSize: 26, fontWeight: 900, padding: 0 }} />
                 </div>
               </div>
             )}
             <div style={{ position: "relative", background: "linear-gradient(180deg,#d1281d,#7a0f09)", border: "1.5px solid #ff6b63", borderRadius: 18, padding: "8px 8px", minHeight: 92, overflow: "hidden", boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.3)" }}>
-              <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "100%", ...fade }} />
-              <div style={{ position: "relative", textAlign: "center" }}>
+              <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", right: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+              <div style={{ position: "relative", textAlign: "center", paddingRight: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}>
                 <div style={{ fontSize: 13, fontWeight: 800 }}>نافق</div>
                 <input type="number" placeholder="0" value={form[sh].mortality} onChange={e => setShift(sh, "mortality", e.target.value)} style={{ width: "70%", background: "transparent", border: "none", borderBottom: "1px solid rgba(255,255,255,.35)", outline: "none", textAlign: "center", color: "#fff", fontFamily: "Cairo", fontSize: 26, fontWeight: 900, padding: 0 }} />
               </div>
@@ -829,7 +829,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
         const banner = (bg, h, children) => (
           <div style={{ position: "relative", height: h, background: "#0a1730", marginBottom: 6 }}>
             <img src={ph(bg)} alt="" style={{ position: "absolute", left: 0, top: 0, width: "75%", height: "100%", objectFit: "cover", ...fade }} />
-            <div style={{ position: "absolute", right: 0, top: 0, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, width: "62%" }}>{children}</div>
+            <div style={{ position: "absolute", right: 0, top: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, width: "66%" }}>{children}</div>
           </div>
         );
         const tile = (img, label, value, color) => (
@@ -856,7 +856,7 @@ function DailyTab({ session, siteId, onUpdate, feedStore, medStore, onSaveRecord
             </div>
 
             <div style={card}>
-              {banner("d-nightbg.jpg", 112, <>{goldTab("تسجيل يومي جديد", "b-t2.png")}<div style={{ marginRight: 10 }}>{blueTab("شفت الليل", "b-moon.png")}</div></>)}
+              {banner("d-nightbg.jpg", 112, <>{goldTab("تسجيل يومي جديد", "b-t2.png")}<div style={{ marginRight: 8 }}>{blueTab("شفت الليل", "b-moon.png")}</div></>)}
               {tileInputs("night")}
             </div>
             <div style={card}>
@@ -1039,22 +1039,24 @@ function WeightTab({ session, onUpdate, isAdmin, siteBreed, siteReceiveWeight })
         return (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-              <div style={{ position: "relative", background: "linear-gradient(160deg,#17408a,#0a1a3c)", border: "1.5px solid rgba(120,160,230,.6)", borderRadius: 24, padding: "10px 10px", minHeight: 120, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
-                <img src={ph("w-chick.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "88%" }} />
-                <img src={ph("w-scale.png")} alt="" style={{ position: "absolute", left: 4, top: 6, width: 46, height: 46, objectFit: "contain" }} />
-                <div style={{ position: "relative", textAlign: "center", paddingRight: 36, paddingLeft: 18 }}>
+              <div style={{ position: "relative", background: "linear-gradient(160deg,#17408a,#0a1a3c)", border: "1.5px solid rgba(120,160,230,.6)", borderRadius: 24, padding: "10px 10px", minHeight: 140, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+
+
+                <div style={{ position: "relative", textAlign: "center" }}>
                   <div style={{ fontSize: 12, fontWeight: 800 }}>آخر وزن (يوم {la})</div>
                   <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 14, textShadow: "0 2px 8px rgba(242,182,60,.4)" }}>{lw.avgWeight} <span style={{ fontSize: 16 }}>جم</span></div>
                 </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 6 }}><img src={ph("w-scale.png")} alt="" style={{ width: 40, height: 40, objectFit: "contain" }} /><img src={ph("w-chick.png")} alt="" style={{ height: 62, objectFit: "contain" }} /></div>
               </div>
-              <div style={{ position: "relative", background: "linear-gradient(160deg,#1f9a3a,#0a4a1a)", border: "1.5px solid #8ad43a", borderRadius: 24, padding: "10px 10px", minHeight: 120, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
-                <img src={ph("w-scale.png")} alt="" style={{ position: "absolute", left: 4, top: 6, width: 46, height: 46, objectFit: "contain" }} />
-                <img src={ph("w-trend.png")} alt="" style={{ position: "absolute", left: 4, bottom: 6, width: 50, height: 44, objectFit: "contain" }} />
-                <div style={{ position: "relative", textAlign: "center", paddingLeft: 40 }}>
+              <div style={{ position: "relative", background: "linear-gradient(160deg,#1f9a3a,#0a4a1a)", border: "1.5px solid #8ad43a", borderRadius: 24, padding: "10px 10px", minHeight: 140, overflow: "hidden", color: "#fff", boxShadow: "0 10px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)" }}>
+
+
+                <div style={{ position: "relative", textAlign: "center" }}>
                   <div style={{ fontSize: 13, fontWeight: 800 }}>المتوقع</div>
                   <div style={{ fontSize: 30, fontWeight: 900, color: GOLD, marginTop: 4, textShadow: "0 2px 8px rgba(242,182,60,.4)" }}>{ex != null ? ex.toFixed(0) : "-"} <span style={{ fontSize: 16 }}>جم</span></div>
                   {dif !== null && <div style={{ fontSize: 12, fontWeight: 800, color: dif >= 0 ? "#b6ffc0" : "#ffd2cd", marginTop: 2 }}>{dif >= 0 ? "+" : "-"} {Math.abs(dif).toFixed(0)} {dif >= 0 ? "فوق" : "تحت"} المتوقع</div>}
                 </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 6 }}><img src={ph("w-trend.png")} alt="" style={{ width: 46, height: 40, objectFit: "contain" }} /><img src={ph("w-scale.png")} alt="" style={{ width: 40, height: 40, objectFit: "contain" }} /></div>
               </div>
             </div>
           </>
@@ -1380,13 +1382,13 @@ function DaySummaryTab({ session, hideFeed }) {
       <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: "0 10px 12px" }}>
         {!hideFeed && (
           <div style={{ position: "relative", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "1.5px solid #5fe06f", borderRadius: 18, padding: "10px 8px", minHeight: 78, boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.3)", overflow: "hidden" }}>
-            <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "100%", ...fade }} />
-            <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 22, fontWeight: 900 }}>{feed || 0} <span style={{ fontSize: 14 }}>كجم</span></div><div style={{ fontSize: 13, fontWeight: 800, color: "#e8ffe8" }}>علف {title.replace("شفت ", "")}</div></div>
+            <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+            <div style={{ position: "relative", textAlign: "center", paddingLeft: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 22, fontWeight: 900 }}>{feed || 0} <span style={{ fontSize: 14 }}>كجم</span></div><div style={{ fontSize: 13, fontWeight: 800, color: "#e8ffe8" }}>علف {title.replace("شفت ", "")}</div></div>
           </div>
         )}
         <div style={{ position: "relative", background: "linear-gradient(180deg,#d1281d,#7a0f09)", border: "1.5px solid #ff6b63", borderRadius: 18, padding: "10px 8px", minHeight: 78, boxShadow: "0 6px 12px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.3)", overflow: "hidden" }}>
-          <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "100%", ...fade }} />
-          <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 24, fontWeight: 900 }}>{mort || 0}</div><div style={{ fontSize: 13, fontWeight: 800, color: "#ffe3e0" }}>نافق {title.replace("شفت ", "")}</div></div>
+          <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", right: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+          <div style={{ position: "relative", textAlign: "center", paddingRight: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 24, fontWeight: 900 }}>{mort || 0}</div><div style={{ fontSize: 13, fontWeight: 800, color: "#ffe3e0" }}>نافق {title.replace("شفت ", "")}</div></div>
         </div>
       </div>
     </div>
@@ -1415,13 +1417,13 @@ function DaySummaryTab({ session, hideFeed }) {
             <div style={{ display: "grid", gridTemplateColumns: hideFeed ? "1fr" : "1fr 1fr", gap: 8, padding: 10, background: "linear-gradient(180deg,#D9951A,#a86f0e)", borderRadius: "0 0 24px 24px" }}>
               {!hideFeed && (
                 <div style={{ position: "relative", background: "linear-gradient(180deg,#1f9a3a,#0d5a1f)", border: "1.5px solid #5fe06f", borderRadius: 18, padding: "12px 8px", minHeight: 84, overflow: "hidden", color: "#fff", boxShadow: "inset 0 2px 0 rgba(255,255,255,.3)" }}>
-                  <img src={ph("b-sackbig.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "100%", ...fade }} />
-                  <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 24, fontWeight: 900 }}>{num(record.night.feed) + num(record.day.feed)} <span style={{ fontSize: 14 }}>كجم</span></div><div style={{ fontSize: 13, fontWeight: 800 }}>إجمالي العلف</div></div>
+                  <img src={ph("b-sackbig.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+                  <div style={{ position: "relative", textAlign: "center", paddingLeft: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 24, fontWeight: 900 }}>{num(record.night.feed) + num(record.day.feed)} <span style={{ fontSize: 14 }}>كجم</span></div><div style={{ fontSize: 13, fontWeight: 800 }}>إجمالي العلف</div></div>
                 </div>
               )}
               <div style={{ position: "relative", background: "linear-gradient(180deg,#d1281d,#7a0f09)", border: "1.5px solid #ff6b63", borderRadius: 18, padding: "12px 8px", minHeight: 84, overflow: "hidden", color: "#fff", boxShadow: "inset 0 2px 0 rgba(255,255,255,.3)" }}>
-                <img src={ph("b-deadbig.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "100%", ...fade }} />
-                <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 26, fontWeight: 900 }}>{num(record.night.mortality) + num(record.day.mortality)}</div><div style={{ fontSize: 13, fontWeight: 800 }}>إجمالي النافق</div></div>
+                <img src={ph("b-deadbig.png")} alt="" style={{ position: "absolute", right: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+                <div style={{ position: "relative", textAlign: "center", paddingRight: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 26, fontWeight: 900 }}>{num(record.night.mortality) + num(record.day.mortality)}</div><div style={{ fontSize: 13, fontWeight: 800 }}>إجمالي النافق</div></div>
               </div>
             </div>
           </div>
@@ -1497,26 +1499,30 @@ function FeedPerBirdTab({ session, barnName, siteName, currentUser }) {
       )}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
         <div style={{ ...big, padding: "10px 12px", minHeight: 92 }}>
-          <img src={ph("p-chart.png")} alt="" style={{ position: "absolute", left: 6, bottom: 6, width: 52, height: 52, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 11, fontWeight: 800 }}>حتى اليوم (إجمالي العلف ÷ الطيور)</div><div style={{ fontSize: 26, fontWeight: 900, color: GOLD, marginTop: 6 }}>{fmtG(cycleAvg)}</div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}><div style={{ fontSize: 11, fontWeight: 800 }}>حتى اليوم (إجمالي العلف ÷ الطيور)</div><div style={{ fontSize: 24, fontWeight: 900, color: GOLD, marginTop: 6 }}>{fmtG(cycleAvg)}</div></div>
+            <img src={ph("p-chart.png")} alt="" style={{ width: 44, height: 44, objectFit: "contain", flexShrink: 0 }} />
+          </div>
         </div>
         <div style={{ ...big, padding: "10px 12px", minHeight: 92 }}>
-          <img src={ph("p-scale.png")} alt="" style={{ position: "absolute", left: 4, bottom: 0, width: 60, height: 80, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 12, fontWeight: 800 }}>آخر يوم مسجل</div><div style={{ fontSize: 26, fontWeight: 900, color: GOLD, marginTop: 6 }}>{todayRow ? fmtG(todayRow.g) : "-"}</div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}><div style={{ fontSize: 12, fontWeight: 800 }}>آخر يوم مسجل</div><div style={{ fontSize: 24, fontWeight: 900, color: GOLD, marginTop: 6 }}>{todayRow ? fmtG(todayRow.g) : "-"}</div></div>
+            <img src={ph("p-scale.png")} alt="" style={{ width: 44, height: 58, objectFit: "contain", flexShrink: 0 }} />
+          </div>
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 14 }}>
-        <div style={{ ...big, borderRadius: 20, padding: "8px 10px", minHeight: 76 }}>
-          <img src={ph("p-cal.png")} alt="" style={{ position: "absolute", left: 4, top: 6, width: 30, height: 38, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>العمر الحالي</div><div style={{ fontSize: 24, fontWeight: 900 }}>{ageNow}</div></div>
+        <div style={{ ...big, borderRadius: 20, padding: "8px 6px", minHeight: 76 }}>
+          <img src={ph("p-cal.png")} alt="" style={{ display: "block", margin: "0 auto 2px", width: 28, height: 34, objectFit: "contain" }} />
+          <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>العمر الحالي</div><div style={{ fontSize: 24, fontWeight: 900 }}>{ageNow}</div></div>
         </div>
-        <div style={{ ...big, borderRadius: 20, padding: "8px 10px", minHeight: 76 }}>
-          <img src={ph("p-hen.png")} alt="" style={{ position: "absolute", left: 2, bottom: 2, width: 40, height: 44, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>الطيور الحية</div><div style={{ fontSize: 19, fontWeight: 900 }}>{birdsNow.toLocaleString()}</div></div>
+        <div style={{ ...big, borderRadius: 20, padding: "8px 6px", minHeight: 76 }}>
+          <img src={ph("p-hen.png")} alt="" style={{ display: "block", margin: "0 auto 2px", width: 36, height: 40, objectFit: "contain" }} />
+          <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>الطيور الحية</div><div style={{ fontSize: 19, fontWeight: 900 }}>{birdsNow.toLocaleString()}</div></div>
         </div>
-        <div style={{ ...big, background: "linear-gradient(160deg,#1f9a3a,#0a4a1a)", border: "1.5px solid #8ad43a", borderRadius: 20, padding: "8px 10px", minHeight: 76 }}>
-          <img src={ph("p-sack.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, width: 50, height: 50, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>إجمالي العلف</div><div style={{ fontSize: 19, fontWeight: 900 }}>{totalFeed.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div></div>
+        <div style={{ ...big, background: "linear-gradient(160deg,#1f9a3a,#0a4a1a)", border: "1.5px solid #8ad43a", borderRadius: 20, padding: "8px 6px", minHeight: 76 }}>
+          <img src={ph("p-sack.png")} alt="" style={{ display: "block", margin: "0 auto 2px", width: 44, height: 40, objectFit: "contain" }} />
+          <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 11.5, fontWeight: 800 }}>إجمالي العلف</div><div style={{ fontSize: 19, fontWeight: 900 }}>{totalFeed.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div></div>
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
@@ -1532,7 +1538,7 @@ function FeedPerBirdTab({ session, barnName, siteName, currentUser }) {
             <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(90deg,#102a58,#0a1730)", border: "1.5px solid rgba(242,182,60,.6)", borderRadius: 18, overflow: "hidden", padding: "6px 10px 6px 0", boxShadow: "0 6px 12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.35)", color: "#fff" }}>
               <div style={{ minWidth: 92, alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", background: "linear-gradient(180deg,#ffffff,#dfe6ef)", color: "#14213a", borderRadius: "0 14px 14px 0", padding: "4px 8px" }}>
                 <div style={{ fontSize: 16, fontWeight: 900 }}>{fmtG(r.g)}</div>
-                <div style={{ fontSize: 11, fontWeight: 900, color: diff === null ? "#667" : diff >= 0 ? "#d1281d" : "#1e8a3a" }}>{diff === null ? "-" : `${Math.abs(diff).toFixed(1)} عن أمس ${diff >= 0 ? "↑" : "↓"}`}</div>
+                <div style={{ fontSize: 11, fontWeight: 900, color: diff === null ? "#667" : diff >= 0 ? "#1e8a3a" : "#d1281d" }}>{diff === null ? "-" : `${Math.abs(diff).toFixed(1)} عن أمس ${diff >= 0 ? "↑" : "↓"}`}</div>
               </div>
               <div style={{ flex: 1, minWidth: 0, textAlign: "right" }}>
                 <div style={{ fontSize: 14, fontWeight: 900 }}>{r.date}</div>
@@ -1582,20 +1588,24 @@ function SummaryTab({ session }) {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
         <div style={{ ...box, background: "linear-gradient(180deg,#d1281d,#7a0f09)", border: "1.5px solid #ff6b63", minHeight: 108, padding: "10px 12px" }}>
-          <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "62%", ...fadeL }} />
-          <div style={{ position: "relative", textAlign: "right" }}><div style={{ fontSize: 14, fontWeight: 900 }}>إجمالي النافق</div><div style={{ fontSize: 30, fontWeight: 900 }}>{totalMort.toLocaleString()}</div><div style={{ fontSize: 15, fontWeight: 900, color: GOLD }}>{mortRate}%</div></div>
+          <img src={ph("b-dead.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+          <div style={{ position: "relative", textAlign: "right", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 14, fontWeight: 900 }}>إجمالي النافق</div><div style={{ fontSize: 30, fontWeight: 900 }}>{totalMort.toLocaleString()}</div><div style={{ fontSize: 15, fontWeight: 900, color: GOLD }}>{mortRate}%</div></div>
         </div>
         <div style={{ ...box, background: "linear-gradient(180deg,#1f9a3a,#0a4a1a)", border: "1.5px solid #8ad43a", minHeight: 108, padding: "10px 12px" }}>
-          <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 0, bottom: 0, height: "75%", ...fadeL }} />
-          <div style={{ position: "relative", textAlign: "center", paddingLeft: 30 }}><div style={{ fontSize: 14, fontWeight: 900 }}>إجمالي العلف</div><div style={{ fontSize: 28, fontWeight: 900 }}>{totalFeed.toFixed(0)}</div><div style={{ fontSize: 14, fontWeight: 900, color: GOLD }}>كجم</div></div>
+          <img src={ph("b-sack.png")} alt="" style={{ position: "absolute", left: 4, bottom: 4, height: "80%", width: "38%", objectFit: "contain", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.5))" }} />
+          <div style={{ position: "relative", textAlign: "center", paddingLeft: "38%", textShadow: "0 2px 4px rgba(0,0,0,.55)" }}><div style={{ fontSize: 14, fontWeight: 900 }}>إجمالي العلف</div><div style={{ fontSize: 28, fontWeight: 900 }}>{totalFeed.toFixed(0)}</div><div style={{ fontSize: 14, fontWeight: 900, color: GOLD }}>كجم</div></div>
         </div>
         <div style={{ ...box, minHeight: 92, padding: "10px 12px" }}>
-          <img src={ph("s2-gauge.png")} alt="" style={{ position: "absolute", left: 6, bottom: 8, width: 56, height: 44, objectFit: "contain" }} />
-          <div style={{ position: "relative", textAlign: "center" }}><div style={{ fontSize: 14, fontWeight: 900 }}>معامل التحويل FCR</div><div style={{ fontSize: 28, fontWeight: 900, marginTop: 4 }}>{fcr}</div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ flex: 1, minWidth: 0, textAlign: "center" }}><div style={{ fontSize: 13, fontWeight: 900 }}>معامل التحويل FCR</div><div style={{ fontSize: 28, fontWeight: 900, marginTop: 4 }}>{fcr}</div></div>
+            <img src={ph("s2-gauge.png")} alt="" style={{ width: 46, height: 38, objectFit: "contain", flexShrink: 0 }} />
+          </div>
         </div>
         <div style={{ ...box, minHeight: 92, padding: "10px 12px" }}>
-          <img src={ph("s2-sack.png")} alt="" style={{ position: "absolute", right: 0, bottom: 0, height: "88%", ...fadeR }} />
-          <div style={{ position: "relative", textAlign: "center", paddingRight: 30 }}><div style={{ fontSize: 13, fontWeight: 900 }}>متوسط استهلاك الطائر</div><div style={{ fontSize: 24, fontWeight: 900, marginTop: 4 }}>{fmtG(feedPerBirdG(totalFeed, remaining))}</div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <img src={ph("s2-sack.png")} alt="" style={{ width: 46, height: 50, objectFit: "contain", flexShrink: 0 }} />
+            <div style={{ flex: 1, minWidth: 0, textAlign: "center" }}><div style={{ fontSize: 12.5, fontWeight: 900 }}>متوسط استهلاك الطائر</div><div style={{ fontSize: 22, fontWeight: 900, marginTop: 4 }}>{fmtG(feedPerBirdG(totalFeed, remaining))}</div></div>
+          </div>
         </div>
       </div>
       {lastW && (
@@ -3759,7 +3769,7 @@ function GasStorePage({ siteId, data, onUpdate, isAdmin, currentUser, onBack }) 
         return (
           <>
             <div style={{ ...panel, padding: 0, marginBottom: 12, overflow: "hidden", position: "relative" }}>
-              <img src={ph("g-nozzle.jpg")} alt="" style={{ position: "absolute", top: 0, left: 0, width: "52%", height: 150, objectFit: "cover", WebkitMaskImage: "linear-gradient(90deg,#000 55%,transparent)", maskImage: "linear-gradient(90deg,#000 55%,transparent)" }} />
+              <img src={ph("g-nozzle.jpg")} alt="" style={{ position: "absolute", top: 0, left: 0, width: "40%", height: 150, objectFit: "cover", WebkitMaskImage: "linear-gradient(90deg,#000 55%,transparent)", maskImage: "linear-gradient(90deg,#000 55%,transparent)" }} />
               <div style={{ position: "relative", padding: "14px 14px 0", textAlign: "right" }}>
                 <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>إجمالي الجاز الواصل</div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, justifyContent: "flex-start", height: 96 }}>
