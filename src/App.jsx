@@ -412,9 +412,45 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .topbar{background:linear-gradient(135deg,${C.accentD},${C.accent});border-bottom:3px solid ${C.gold};border-radius:0 0 26px 26px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 6px 18px rgba(20,82,43,.28);color:#fff}
 .topbar .btn-n{background:#fff;color:${C.accentL};border:none;border-radius:12px;padding:8px 12px;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .topbar .menu-btn{background:rgba(255,255,255,.16);border-radius:12px;color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
-.logo img{background:none;border-radius:10px;padding:0;width:46px !important;height:46px !important;object-fit:contain}
+.logo img{background:none;border-radius:50%;padding:0;width:46px !important;height:46px !important;object-fit:contain}
 .logo{font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;letter-spacing:1.5px}
 .logo-sub{font-size:10px;color:#E9D98A;font-weight:600}
+@keyframes lgPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.12) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes lgRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+@keyframes lgUp{0%{transform:translateY(34px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes lgPanel{0%{transform:translateY(90px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes lgSheen{0%{left:-60%}55%,100%{left:130%}}
+@keyframes lgFade{0%{opacity:0}100%{opacity:1}}
+.lg-logo{animation:lgPop .9s cubic-bezier(.2,.9,.3,1.2) both,lgFloat 3.4s ease-in-out 1s infinite}
+.lg-ring{position:absolute;inset:0;border-radius:50%;border:3px solid #FFE53B;animation:lgRing 2.2s ease-out .9s infinite}
+.lg-panel{animation:lgPanel .75s cubic-bezier(.2,.8,.2,1) .15s both}
+.lg-in{animation:lgUp .6s cubic-bezier(.2,.8,.2,1) both}
+.lg-btn{position:relative;overflow:hidden}
+.lg-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:lgSheen 3s ease-in-out 1.6s infinite}
+.app.home-dark .content > *{animation:lgUp .45s cubic-bezier(.2,.8,.2,1) backwards}
+.app.home-dark .content > *:nth-child(2){animation-delay:.06s}
+.app.home-dark .content > *:nth-child(3){animation-delay:.12s}
+.app.home-dark .content > *:nth-child(4){animation-delay:.18s}
+.app.home-dark .content > *:nth-child(5){animation-delay:.24s}
+.app.home-dark .content > *:nth-child(n+6){animation-delay:.3s}
+.app.home-dark .topbar{animation:lgFade .6s both}
+@keyframes spOut{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes spBar{0%{width:0}100%{width:100%}}
+@keyframes spLetter{0%{letter-spacing:12px;opacity:0}100%{letter-spacing:3px;opacity:1}}
+@keyframes spGlow{0%,100%{box-shadow:0 0 22px rgba(255,229,59,.25)}50%{box-shadow:0 0 52px rgba(255,229,59,.65)}}
+.sp-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 42%,#1c7a39 0%,#125428 45%,#0c2a17 100%);animation:spOut 2.3s ease-in-out both;overflow:hidden}
+.sp-logo{position:relative;width:170px;height:170px;border-radius:50%;animation:lgPop 1s cubic-bezier(.2,.9,.3,1.2) .1s both,spGlow 1.6s ease-in-out 1s infinite}
+.sp-logo img{width:100%;height:100%;border-radius:50%;border:4px solid #FFE53B;box-sizing:border-box;display:block}
+.sp-r1,.sp-r2{position:absolute;inset:0;border-radius:50%;border:3px solid #FFE53B;opacity:0;animation:lgRing 1.8s ease-out 1s infinite}
+.sp-r2{animation-delay:1.6s}
+.sp-name{font-size:30px;font-weight:900;color:#fff;animation:lgUp .7s cubic-bezier(.2,.8,.2,1) 1s both}
+.sp-sub{font-size:13px;font-weight:800;color:#FFE53B;animation:spLetter 1s ease-out 1.2s both}
+.sp-bar{width:150px;height:5px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:10px;animation:lgFade .4s ease 1.2s both}
+.sp-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#FFF27A,#E6B800);animation:spBar 1.1s ease-in-out 1.2s both}
+@media (prefers-reduced-motion:reduce){.sp-wrap,.sp-logo,.sp-r1,.sp-r2,.sp-name,.sp-sub,.sp-bar,.sp-bar i{animation:none !important}.sp-r1,.sp-r2{display:none}}
+@media (prefers-reduced-motion:reduce){.lg-logo,.lg-ring,.lg-panel,.lg-in,.lg-btn::after,.app.home-dark .content > *{animation:none !important}}
+
 .menu-btn{background:none;border:none;color:${C.text};font-size:22px;cursor:pointer;padding:4px 8px}
 
 .main{display:flex;min-height:calc(100vh - 56px)}
@@ -505,7 +541,7 @@ input,select,textarea{font-family:'Cairo',sans-serif;direction:rtl}
 .app.home-dark.padded .content{padding:14px !important}
 .app.home-dark .sidebar{background:linear-gradient(160deg,#1D492C,#12391F);border-left:1.5px solid rgba(190,255,190,.4)}
 .app.home-dark .card{border-radius:22px;box-shadow:0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);border:1.5px solid rgba(190,255,190,.45)}
-.app.home-dark .logo img{border:2px solid #FFE53B;border-radius:50%;background:#fff;padding:2px;width:52px !important;height:52px !important}
+.app.home-dark .logo img{border:2px solid #FFE53B;border-radius:50%;background:transparent;padding:0;box-sizing:border-box;width:52px !important;height:52px !important}
 .barn-actions .btn{background:linear-gradient(180deg,#2457b0,#0d2a5e);color:#fff;border:1.5px solid #4a86d8;border-radius:18px;font-size:14px;font-weight:900;padding:9px 6px;box-shadow:0 6px 12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.3);flex:1;justify-content:center}
 .barn-actions .btn-d{background:linear-gradient(180deg,#e0352b,#8a120c);border-color:#ff6b63}
 .tab{padding:9px 16px;border-radius:20px;border:1.5px solid ${C.border};font-family:'Cairo',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;background:#fff;color:${C.accentL};white-space:nowrap;flex-shrink:0;box-shadow:0 3px 8px rgba(${hexToRgb(C.accentD)},.1)}
@@ -578,11 +614,31 @@ function Confirm({ msg, onOk, onCancel }) {
 }
 
 // ========== LOGIN ==========
+
+// صوت الديك: بيشتغل من الملف public/rooster.mp3 (لو الملف مش موجود مفيش صوت). المتصفح بيمنع الصوت قبل أول لمسة، فلو اتمنع بيشتغل عند أول لمسة
+let _roosterAudio = null, _roosterDone = false;
+const playRooster = () => {
+  if (_roosterDone) return;
+  try {
+    if (!_roosterAudio) { _roosterAudio = new Audio("/rooster.mp3"); _roosterAudio.preload = "auto"; _roosterAudio.volume = 0.9; }
+    const a = _roosterAudio;
+    const evs = ["pointerdown", "touchstart", "click", "keydown"];
+    const arm = () => {
+      const once = () => { evs.forEach(e => window.removeEventListener(e, once, true)); if (_roosterDone) return; a.play().then(() => { _roosterDone = true; }).catch(() => {}); };
+      evs.forEach(e => window.addEventListener(e, once, true));
+    };
+    const p = a.play();
+    if (p && p.then) p.then(() => { _roosterDone = true; }).catch(arm); else _roosterDone = true;
+  } catch (e) {}
+};
+
 function Login({ onLogin }) {
   const [username, setUsername] = useState("");
   const [pass, setPass] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
+  const [splash, setSplash] = useState(true);
+  useEffect(() => { playRooster(); const t = setTimeout(() => setSplash(false), 2300); return () => clearTimeout(t); }, []);
 
   const go = async () => {
     if (!username || !pass) return;
@@ -601,6 +657,16 @@ function Login({ onLogin }) {
   const lblStyle = { display: "block", fontSize: 12, fontWeight: 800, color: C.muted, letterSpacing: .5, marginBottom: 8, textAlign: "right" };
   const inpStyle = { width: "100%", padding: "14px 16px", borderRadius: 16, border: "1.5px solid rgba(190,255,190,.5)", background: "linear-gradient(180deg,#13361F,#1C4A2B)", boxShadow: "inset 0 4px 10px rgba(0,0,0,.6)", fontSize: 14, color: "#fff", outline: "none", fontFamily: "Cairo" };
 
+  if (splash) return (
+    <div className="sp-wrap">
+      <style>{css}</style>
+      <div className="sp-logo"><div className="sp-r1" /><div className="sp-r2" /><img src="/logo-round.png" alt="مزارع أبوشريف" /></div>
+      <div className="sp-name">مزارع أبوشريف</div>
+      <div className="sp-sub">MAZARIE ABO SHERIF</div>
+      <div className="sp-bar"><i /></div>
+    </div>
+  );
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: C.input }}>
       <style>{css}</style>
@@ -610,30 +676,31 @@ function Login({ onLogin }) {
         background: "linear-gradient(180deg,#176C33 0%,#125428 50%,#12311D 100%)", borderBottom: "2px solid #FFE53B",
         minHeight: "34vh", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 30, paddingBottom: 60,
       }}>
-        <div style={{ width: 118, height: 118, borderRadius: 30, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,.28)" }}>
-          <img src="/logo.png" alt="مزارع أبوشريف" style={{ width: 88, height: 88, objectFit: "contain" }} onError={e => { e.target.style.display = 'none'; }} />
+        <div className="lg-logo" style={{ width: 118, height: 118, borderRadius: "50%", position: "relative", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
+          <div className="lg-ring" />
+          <img src="/logo-round.png" alt="مزارع أبوشريف" style={{ width: 118, height: 118, objectFit: "contain", borderRadius: "50%", border: "3px solid #FFE53B", boxSizing: "border-box" }} onError={e => { e.target.style.display = 'none'; }} />
         </div>
       </div>
 
       {/* اللوحة الفاتحة بحواف دائرية */}
-      <div style={{ flex: 1, background: C.input, borderRadius: "34px 34px 0 0", marginTop: -40, padding: "44px 26px 30px", boxShadow: "0 -4px 20px rgba(0,0,0,.4)", border: "1.5px solid rgba(190,255,190,.35)", borderBottom: "none" }}>
+      <div className="lg-panel" style={{ flex: 1, background: C.input, borderRadius: "34px 34px 0 0", marginTop: -40, padding: "44px 26px 30px", boxShadow: "0 -4px 20px rgba(0,0,0,.4)", border: "1.5px solid rgba(190,255,190,.35)", borderBottom: "none" }}>
         <div style={{ maxWidth: 380, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", fontSize: 28, fontWeight: 900, color: C.accentL, marginBottom: 6 }}>تسجيل الدخول</div>
-          <div style={{ textAlign: "center", fontSize: 14, color: C.muted, marginBottom: 30, lineHeight: 1.7 }}>دخول آمن لنظام إدارة مزارع أبوشريف</div>
+          <div className="lg-in" style={{ animationDelay: ".45s", textAlign: "center", fontSize: 28, fontWeight: 900, color: C.accentL, marginBottom: 6 }}>تسجيل الدخول</div>
+          <div className="lg-in" style={{ animationDelay: ".55s", textAlign: "center", fontSize: 14, color: C.muted, marginBottom: 30, lineHeight: 1.7 }}>دخول آمن لنظام إدارة مزارع أبوشريف</div>
 
           {err && <div className="alert alert-err" style={{ marginBottom: 14 }}>{err}</div>}
 
-          <div style={{ marginBottom: 20 }}>
+          <div className="lg-in" style={{ animationDelay: ".7s", marginBottom: 20 }}>
             <label style={lblStyle}>اسم المستخدم</label>
             <input style={inpStyle} placeholder="اسم المستخدم" value={username} onChange={e => setUsername(e.target.value)} onKeyDown={e => e.key === "Enter" && go()} autoFocus />
           </div>
-          <div style={{ marginBottom: 28 }}>
+          <div className="lg-in" style={{ animationDelay: ".85s", marginBottom: 28 }}>
             <label style={lblStyle}>كلمة المرور</label>
             <input style={inpStyle} type="password" placeholder="كلمة المرور" value={pass} onChange={e => setPass(e.target.value)} onKeyDown={e => e.key === "Enter" && go()} />
           </div>
 
-          <button onClick={go} disabled={loading} style={{
-            width: "100%", padding: "15px", borderRadius: 14, border: "none", cursor: "pointer",
+          <button className="lg-btn lg-in" onClick={go} disabled={loading} style={{
+            animationDelay: "1s", width: "100%", padding: "15px", borderRadius: 14, border: "none", cursor: "pointer",
             background: "linear-gradient(180deg,#FFF27A,#E6B800)", color: "#2a1b05", fontSize: 16, fontWeight: 900, fontFamily: "Cairo",
             boxShadow: "0 8px 16px rgba(217,149,26,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(130,70,0,.45)", opacity: loading ? .7 : 1,
           }}>{loading ? "جاري التحقق..." : "دخول"}</button>
@@ -2265,7 +2332,7 @@ function SimpleReport({ title, badge, currentUser, sections, onClose }) {
 
       <div className="a4page printable-report">
         <div className="a4head">
-          <img src="/logo.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
+          <img src="/logo-round.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
           <div style={{ flex: 1 }}>
             <div className="a4title">{title}</div>
             <div className="a4sub">مزارع أبوشريف</div>
@@ -2359,7 +2426,7 @@ function PrintReport({ session, siteName, barnName, currentUser, onClose, siteBr
 
       <div className="a4page printable-report">
         <div className="a4head">
-          <img src="/logo.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
+          <img src="/logo-round.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
           <div style={{ flex: 1 }}>
             <div className="a4title">تقرير دورة تسمين</div>
             <div className="a4sub">مزارع أبوشريف</div>
@@ -3585,7 +3652,7 @@ function SiteReport({ siteId, data, currentUser, onClose }) {
 
       <div className="a4page printable-report">
         <div className="a4head">
-          <img src="/logo.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
+          <img src="/logo-round.png" alt="logo" style={{ width: 70, height: 70, objectFit: "contain" }} onError={e => { e.target.style.display = "none"; }} />
           <div style={{ flex: 1 }}>
             <div className="a4title">تقرير متابعة المزرعة</div>
             <div className="a4sub">مزارع أبوشريف</div>
@@ -4910,7 +4977,7 @@ export default function App() {
   if (loading) return (
     <div style={{ minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 14 }}>
       <style>{css}</style>
-      <img src="/logo.png" alt="logo" style={{ width: 150, height: 150, objectFit: "contain" }} onError={e => { e.target.style.display='none'; }} />
+      <img src="/logo-round.png" alt="logo" style={{ width: 150, height: 150, objectFit: "contain" }} onError={e => { e.target.style.display='none'; }} />
       <div style={{ fontSize: 23, fontWeight: 800, color: C.accent, letterSpacing: 2 }}>مزارع أبوشريف</div>
       <div style={{ fontSize: 12, color: C.muted }}>جاري التحميل...</div>
     </div>
@@ -4929,7 +4996,7 @@ export default function App() {
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button className="menu-btn" onClick={() => setSidebarOpen(o => !o)}>☰</button>
           <div className="logo">
-            <img src="/logo.png" alt="logo" style={{ width: 42, height: 42, objectFit: "contain", borderRadius: 6 }} onError={e => { e.target.style.display='none'; }} />
+            <img src="/logo-round.png" alt="logo" style={{ width: 42, height: 42, objectFit: "contain", borderRadius: "50%" }} onError={e => { e.target.style.display='none'; }} />
             <div><div>مزارع أبوشريف</div><div className="logo-sub">MAZARIE ABO SHERIF</div></div>
           </div>
         </div>
